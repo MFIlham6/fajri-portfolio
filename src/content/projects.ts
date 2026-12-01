@@ -89,6 +89,8 @@ const tag = {
   systems: t("Systems Analysis", "Analisis Sistem"),
   powerbi: t("Power BI", "Power BI"),
   viz: t("Data Visualization", "Visualisasi Data"),
+  capacity: t("Capacity Planning", "Perencanaan Kapasitas"),
+  budget: t("Budget Allocation", "Alokasi Anggaran"),
 };
 /** Business areas, shared so the field filter groups projects under one label. */
 const field = {
@@ -99,6 +101,7 @@ const field = {
   hr: t("Human resources", "SDM"),
   supplyChain: t("Supply chain & inventory", "Rantai pasok & persediaan"),
   operations: t("Service operations", "Operasional layanan"),
+  manufacturing: t("Manufacturing & operations", "Manufaktur & operasi"),
   risk: t("Risk & fraud", "Risiko & fraud"),
   product: t("Product analytics", "Analitik produk"),
   reporting: t("Performance reporting", "Pelaporan kinerja"),
@@ -106,7 +109,7 @@ const field = {
 };
 const windata = t("Windata Academy", "Windata Academy");
 const windataMeta = [windata, t("October 2026", "Oktober 2026"), t("Simulated data", "Data simulasi")];
-const vizMeta = [windata, t("November 2026", "November 2026"), t("Simulated data", "Data simulasi")];
+const windataNov = [windata, t("November 2026", "November 2026"), t("Simulated data", "Data simulasi")];
 const img = (folder: string, file: string) => `/studi-kasus/${folder}/images/${file}`;
 const folderNote = (en: string, id: string) => t(en, id);
 
@@ -306,6 +309,97 @@ const builtInProjects: Project[] = [
     ],
   },
 
+  {
+    slug: "case-21",
+    code: "CASE 21",
+    name: t("Fifth Warehouse Capacity Projection", "Proyeksi Kapasitas Gudang Kelima"),
+    industry: t("Cold-chain logistics", "Logistik rantai dingin"),
+    field: field.supplyChain,
+    tools: ["Power BI"],
+    category: "data",
+    featured: true,
+    title: t("The April 2027 full date is one of three scenarios", "Tanggal penuh April 2027 ternyata satu dari tiga skenario"),
+    sentence: t("Separating fact from forecast before a Rp 48 billion warehouse decision", "Memisahkan fakta dari tebakan sebelum keputusan gudang Rp 48 miliar"),
+    tags: [tag.powerbi, tag.viz, tag.forecasting],
+    info: [t("Power BI", "Power BI"), ...windataNov],
+    figure: { src: img("garis-belum-terjadi", "gambar-5.png"), label: t("Figure 5: the one-page Power BI dashboard", "Gambar 5: dashboard Power BI satu halaman") },
+    summary: t(
+      "An investment committee was weighing a fifth warehouse worth Rp 48 billion with a 14-month build, based on a chart that showed it full by April 2027. I redrew that chart without changing its numbers, separating 30 months of actual demand from 12 months of projection and showing the planning team's three growth scenarios.",
+      "Komite investasi harus memutuskan gudang kelima senilai Rp 48 miliar yang butuh 14 bulan sampai siap, berdasarkan grafik yang bilang gudang penuh April 2027. Saya menggambar ulang grafik itu tanpa mengubah angkanya, memisahkan 30 bulan data asli dari 12 bulan proyeksi, dan menampilkan tiga skenario laju dari tim perencanaan.",
+    ),
+    data: t(
+      "42 months of warehouse orders (30 actual, 12 projected in three scenarios from the planning team), capacity, last year's forecast, and the board target.",
+      "42 bulan pesanan gudang (30 asli, 12 proyeksi dalam tiga skenario dari tim perencanaan), kapasitas, ramalan tahun lalu, dan target direksi.",
+    ),
+    decisions: [
+      t("A dated boundary line at June 2026 and dashed projection lines, because dashes alone disappear when the chart is shrunk.", "Garis batas bertanggal di Juni 2026 dan garis proyeksi putus-putus, karena garis putus-putus saja hilang kalau grafiknya diperkecil."),
+      t("All three scenarios are shown, because the meeting chart only used the medium one.", "Ketiga skenario ditampilkan, karena grafik rapat hanya memakai skenario sedang."),
+      t("Installed capacity is separated from extra racks that aren't installed yet.", "Kapasitas terpasang dipisahkan dari rak tambahan yang belum dipasang."),
+    ],
+    findings: [
+      t("Capacity runs out in February 2027 (fast) or April 2027 (medium). The slow scenario stays within capacity through June 2027 only if the planned racks are installed; without them it also runs out in June 2027.", "Kapasitas terlampaui Februari 2027 (cepat) dan April 2027 (sedang). Skenario pelan belum terlampaui sampai Juni 2027 jika rak tambahan terpasang; tanpa rak itu, skenario pelan pun terlampaui Juni 2027."),
+      t("A forecast made a year earlier was 17.1% too high on average, more than the 13.7% gap between the medium and slow scenarios in April 2027.", "Ramalan yang dibuat setahun sebelumnya rata-rata 17,1% terlalu tinggi, lebih besar dari jarak skenario sedang dan pelan di April 2027 (13,7%)."),
+      t("A warehouse decided in July 2026 is ready after June 2027, so up to then the medium scenario needs about 3 months of emergency rent (Rp 5.7 billion) and the fast one 5 months (Rp 9.5 billion).", "Gudang yang diputuskan Juli 2026 baru siap setelah Juni 2027, jadi sampai saat itu skenario sedang butuh sekitar 3 bulan sewa darurat (Rp 5,7 miliar) dan skenario cepat 5 bulan (Rp 9,5 miliar)."),
+    ],
+    recommendation: t(
+      "No build call, as the mandate asked. The analysis shows the consequence of each scenario, the July to September 2026 orders that will separate them, and a third option: start work that is cheap to cancel (permits, design, site selection) while waiting for the data.",
+      "Tidak memberi keputusan bangun atau tidak, sesuai mandat. Analisis menunjukkan akibat tiap skenario, pesanan Juli sampai September 2026 yang akan memisahkannya, dan opsi ketiga: memulai pekerjaan yang murah kalau batal (izin, desain, pemilihan lahan) sambil menunggu data.",
+    ),
+    limits: t(
+      "The three rates come from the planning team and aren't judged for likelihood. 17.1% is how far a past forecast overshot, not a statistical range. Rent is counted to June 2027 only, so it is a lower bound.",
+      "Ketiga laju dari tim perencanaan dan tidak dinilai mana yang paling mungkin. 17,1% adalah kelebihan ramalan di masa lalu, tidak sama dengan rentang ketidakpastian statistik. Biaya sewa dihitung sampai Juni 2027 saja, jadi batas bawah.",
+    ),
+    files: [
+      { label: t("CASE 21 folder", "Folder CASE 21"), href: "https://drive.google.com/drive/folders/1PvX-B1ly-Fcafq6_kds5Z9JRw26iFyu8", note: folderNote("Power BI dashboard, design decisions, validation notes, and investment committee memo", "dashboard Power BI, catatan keputusan desain, catatan validasi, dan memo komite investasi") },
+    ],
+    fullCase: "garis-belum-terjadi",
+  },
+  {
+    slug: "case-22",
+    code: "CASE 22",
+    name: t("Sixth Line Capacity Analysis", "Analisis Kapasitas Lini Keenam"),
+    industry: t("Food manufacturing", "Manufaktur makanan"),
+    field: field.manufacturing,
+    tools: ["Spreadsheet"],
+    category: "data",
+    featured: true,
+    title: t("A sixth line, or capacity that hasn't been seen yet?", "Lini keenam atau kapasitas yang belum terlihat?"),
+    sentence: t("Investigating production capacity losses and testing alternatives before a proposed Rp 68 billion line investment", "Menelusuri kapasitas produksi yang hilang dan menguji alternatif sebelum usulan investasi lini Rp 68 miliar"),
+    tags: [tag.spreadsheet, tag.capacity, tag.supplyChain],
+    info: [t("Google Sheets, Python (charts)", "Google Sheets, Python (grafik)"), t("Solo", "Dikerjakan sendiri"), ...windataNov],
+    figure: { src: img("lini-keenam", "gambar-1.png"), srcEn: img("lini-keenam", "figure-1.png"), label: t("Figure 1: where the 46,000 scheduled hours go", "Gambar 1: penguraian 46.000 jam terjadwal") },
+    summary: t(
+      "A food manufacturer's board was close to signing Rp 68 billion for a sixth production line after 18 months of unmet orders. I broke down 46,000 scheduled hours across five lines over 24 months. SKU changeovers took 18.3% (recorded) and unrecorded short stops an estimated 8.7%, two losses a new line doesn't remove on its own.",
+      "Direksi hampir menandatangani lini produksi keenam senilai Rp 68 miliar karena pesanan tidak terpenuhi selama 18 bulan. Saya mengurai 46.000 jam terjadwal kelima lini selama 24 bulan. Pergantian SKU memakai 18,3% (tercatat) dan henti pendek tak tercatat diperkirakan 8,7%, dua hal yang tidak otomatis selesai dengan lini baru.",
+    ),
+    data: t(
+      "Daily production (3,655 rows, 731 days), five line descriptions, monthly orders (44 rows), and 34 products. No disruption types, third-shift costs, orders per customer, or next year's orders.",
+      "Produksi harian (3.655 baris, 731 hari), keterangan lima lini, pesanan bulanan (44 baris), dan 34 produk. Tidak ada jenis gangguan, biaya shift ketiga, pesanan per pelanggan, dan pesanan tahun depan.",
+    ),
+    decisions: [
+      t("Scheduled hours were broken down until they added up exactly to 46,000, instead of stopping at how much capacity is short.", "Jam terjadwal diurai sampai menjumlah tepat 46.000, tidak berhenti di berapa kapasitas yang kurang."),
+      t("Lines weren't compared by availability, because three of them record stops by hand.", "Lini tidak dibandingkan lewat ketersediaan, karena tiga di antaranya mencatat henti dengan tangan."),
+      t("Demand wasn't projected, because the busiest months fall within a contract that has ended. The shortfall was calculated on three period bases instead.", "Permintaan tidak diproyeksikan, karena bulan tersibuk jatuh di masa kontrak yang sudah berakhir. Kekurangannya dihitung pada tiga dasar periode."),
+    ],
+    findings: [
+      t("27.1% of scheduled hours go to SKU changeovers (18.3%, recorded) and estimated unrecorded short stops (8.7%). Not all of that time can be recovered.", "Sebanyak 27,1% jam terjadwal terpakai untuk pergantian SKU (18,3%, tercatat) dan henti pendek tak tercatat (8,7%, estimasi). Belum tentu seluruhnya bisa dipulihkan."),
+      t("The largest shortfall, 450 t a month, occurred during a private-label contract that has ended; in the last six months it was 51 t.", "Kekurangan terbesar, 450 ton per bulan, terjadi selama kontrak private label yang sudah berakhir; di enam bulan terakhir tinggal 51 ton."),
+      t("Against nominal capacity, manually recorded lines run 19.9 points below sensor lines. That is an observed difference, not proof of cause and effect.", "Laju terhadap kapasitas nominal lini catat manual 19,9 poin di bawah lini sensor. Ini perbedaan yang teramati, belum bukti sebab-akibat."),
+    ],
+    recommendation: t(
+      "Delay signing by two quarters and run three tests on the existing lines: an automatic stop counter, dedicated lines per SKU group, and a third shift on one line, each with its own measure. Sign if a contract of 855 t a month arrives before the end of March 2027, or if confirmed orders need capacity before a delayed sixth line could run. If the tests fail, reopen the evaluation.",
+      "Tunda tanda tangan dua kuartal dan jalankan tiga uji di lini yang ada: penghitung henti otomatis, lini khusus per kelompok SKU, dan shift ketiga di satu lini, masing-masing dengan ukuran. Tanda tangan diteruskan kalau kontrak 855 ton per bulan masuk sebelum akhir Maret 2027, atau kalau pesanan terkonfirmasi butuh kapasitas sebelum lini keenam yang ditunda bisa beroperasi. Kalau uji gagal, evaluasi dibuka kembali.",
+    ),
+    limits: t(
+      "The 4,021 hours of unrecorded stops are a conditional estimate using a 93% reference rate. Machine condition, third-shift cost, and next year's orders aren't in the data, and this isn't a full investment analysis: there is no NPV or payback.",
+      "4.021 jam henti tak tercatat adalah estimasi bersyarat dengan laju acuan 93%. Kondisi mesin, biaya shift ketiga, dan pesanan tahun depan tidak ada di data, dan ini bukan analisis investasi lengkap: belum ada NPV atau payback.",
+    ),
+    files: [
+      { label: t("CASE 22 folder", "Folder CASE 22"), href: "https://drive.google.com/drive/folders/1wSidaRVf16rEgK9_DR_779ItImdZOxhH", note: folderNote("workbook, memo, evidence appendix, and deck", "workbook, memo, lampiran bukti, dan deck") },
+    ],
+    fullCase: "lini-keenam",
+  },
+
   /* ---------------- CASE 1–8 (full case studies available) ---------------- */
   {
     slug: "case-1",
@@ -321,30 +415,30 @@ const builtInProjects: Project[] = [
     info: [t("Spreadsheet", "Spreadsheet"), ...windataMeta],
     figure: { src: img("penjualan-ritel", "gambar-2.png"), label: t("Figure 2: clean 2025 net sales by branch", "Gambar 2: penjualan bersih 2025 per cabang") },
     summary: t(
-      "A ten-branch retail chain needed to decide which branches to prepare first for its biggest shopping period. Its POS export also contained 2026 transactions, so 2025 sales read 23.6% too high. After cleaning, only the top two branches led clearly enough to be prioritized.",
-      "Jaringan ritel sepuluh cabang perlu menentukan cabang mana yang disiapkan lebih dulu untuk periode belanja terbesarnya. Ekspor kasirnya ikut memuat transaksi 2026, sehingga penjualan 2025 terbaca 23,6% terlalu tinggi. Setelah dibersihkan, hanya dua cabang teratas yang unggul cukup jelas untuk diprioritaskan.",
+      "A ten-branch retail chain needed to decide which branches to prepare first for its biggest shopping period. Its POS export also contained 2026 transactions, so the total was 23.6% higher than the 2025 total before row cleaning. Two branches lead clearly on full-year sales, but that isn't enough to set Lebaran stock and staff, because the Ramadan order is different.",
+      "Jaringan ritel sepuluh cabang perlu menentukan cabang mana yang disiapkan lebih dulu untuk periode belanja terbesarnya. Ekspor kasirnya ikut memuat transaksi 2026, sehingga totalnya 23,6% lebih tinggi daripada total 2025 sebelum pembersihan baris. Dua cabang unggul jelas dari penjualan setahun, tapi itu belum cukup untuk menentukan stok dan staf Lebaran, karena urutan di bulan Ramadan berbeda.",
     ),
     data: t(
-      "5,145 POS export rows, 4,112 clean 2025 transactions. 1,000 rows fell outside the period (Rp 4.78 billion), and 7 rows had negative Qty or Price worth Rp 144.3 million.",
-      "5.145 baris ekspor kasir, 4.112 transaksi bersih 2025. Sebanyak 1.000 baris jatuh di luar periode (Rp 4,78 miliar), dan 7 baris punya Qty atau Price minus senilai Rp 144,3 juta.",
+      "5,145 POS export rows, 4,112 clean 2025 rows. 1,000 rows fell outside the period (Rp 4.78 billion), and 7 rows had negative Qty or Price worth Rp 144.3 million.",
+      "5.145 baris ekspor kasir, 4.112 baris bersih 2025. Sebanyak 1.000 baris jatuh di luar periode (Rp 4,78 miliar), dan 7 baris punya Qty atau Price minus senilai Rp 144,3 juta.",
     ),
     decisions: [
       t("The period was limited first, because out-of-period transactions added 23.6% to the total while the broken rows were only 1.09%.", "Periode dibatasi lebih dulu, karena transaksi di luar periode menambah total 23,6%, sedangkan baris rusak hanya 1,09%."),
       t("Anomalies were checked from Qty × Price. The TotalSales column held no negative values at all, even though seven rows were wrong.", "Anomali dicek dari Qty × Price. Kolom TotalSales tidak memuat satu pun nilai minus, padahal tujuh barisnya bermasalah."),
-      t("Months were compared on the average per calendar day, because February has only 28 days.", "Bulan dibandingkan dengan rata-rata per hari kalender, karena Februari hanya 28 hari."),
+      t("Every conclusion was tested again: start of month against five other date windows, months by median and daily spread, and branch order in March 2025 (Ramadan).", "Setiap kesimpulan diuji ulang: awal bulan dengan lima jendela tanggal lain, bulan dengan median dan sebaran harian, dan urutan cabang di Maret 2025 (Ramadan)."),
     ],
     findings: [
       t("Yogyakarta and Medan lead third place by Rp 321.9 million, while the next five branches sit within Rp 119.4 million of each other.", "Yogyakarta dan Medan unggul Rp 321,9 juta dari peringkat 3, sedangkan lima cabang berikutnya hanya terpaut Rp 119,4 juta."),
-      t("Cleaning moved the total by only 1.09%, but that was enough to swap two pairs of branch rankings.", "Pembersihan hanya mengubah total 1,09%, tapi cukup untuk menukar dua pasang peringkat cabang."),
-      t("February ranks 9th by monthly total but 2nd by daily average. The 13.7% start-of-month surge comes almost entirely from February and November.", "Februari ada di peringkat 9 menurut total bulanan, tapi peringkat 2 menurut rata-rata harian. Lonjakan awal bulan 13,7% hampir seluruhnya berasal dari Februari dan November."),
+      t("In March 2025 (Ramadan), Semarang leads, followed by Yogyakarta and Medan, though each branch has only 29 to 40 rows that month.", "Di Maret 2025 (Ramadan), Semarang teratas, disusul Yogyakarta dan Medan, meski tiap cabang hanya punya 29 sampai 40 baris di bulan itu."),
+      t("Days 1 to 5 (+11.2%) and days 21 to 25 (+10.2%) are almost equally strong, and the start-of-month gap isn't proven significant (p = 0.11).", "Tanggal 1 sampai 5 (+11,2%) dan 21 sampai 25 (+10,2%) hampir sama kuat, dan selisih awal bulan belum terbukti signifikan (p = 0,11)."),
     ],
     recommendation: t(
-      "Prioritize the top two branches and treat the five middle branches as equal. A start-of-month promotion is worth a trial, but not yet a rule, because the surge happened in only two months.",
-      "Prioritaskan dua cabang teratas dan perlakukan lima cabang tengah setara. Promo awal bulan layak diuji coba, tapi belum dijadikan aturan, karena lonjakannya hanya terjadi di dua bulan.",
+      "Make the top two branches the first priority in the Lebaran evaluation and treat the five middle branches as equal. Don't derive stock and staff from this ranking yet. Test days 1 to 5 and days 21 to 25 together before making either a promotion rule.",
+      "Jadikan dua cabang teratas prioritas awal evaluasi Lebaran dan perlakukan lima cabang tengah setara. Jangan turunkan stok dan staf dari peringkat ini dulu. Uji tanggal 1 sampai 5 dan 21 sampai 25 bersamaan sebelum salah satunya dijadikan aturan promo.",
     ),
     limits: t(
-      "There is no cost data or promotion flag, and only one year of data. If the negative rows are valid returns, Surabaya East drops from 4th to 7th; the top two branches don't change.",
-      "Tidak ada data biaya dan penanda promo, dan data hanya satu tahun. Kalau baris minus ternyata retur sah, Surabaya East turun dari peringkat 4 ke 7; dua cabang teratas tidak berubah.",
+      "There is no cost, promotion, stock, or transaction ID data, and only one year. If the inconsistent rows are valid returns, Surabaya East drops from 4th to 7th; the top two branches don't change.",
+      "Tidak ada data biaya, promo, stok, atau ID transaksi, dan data hanya satu tahun. Kalau baris tidak konsisten ternyata retur sah, Surabaya East turun dari peringkat 4 ke 7; dua cabang teratas tidak berubah.",
     ),
     files: [
       { label: t("CASE 1 folder", "Folder CASE 1"), href: "https://drive.google.com/drive/folders/1o_GxkwEQzL3tGqDM0sd5p1mxmnrChTwD", note: folderNote("workbook, memo, and decision log", "workbook, memo, dan catatan keputusan") },
@@ -365,30 +459,30 @@ const builtInProjects: Project[] = [
     info: [t("Spreadsheet", "Spreadsheet"), ...windataMeta],
     figure: { src: img("retensi-karyawan", "gambar-1.png"), label: t("Figure 1: resignation range across five ways of grouping", "Gambar 1: rentang resign pada lima cara pengelompokan") },
     summary: t(
-      "A tech company wanted to split its retention budget between two departments. All seven departments sit within 7.3 points, a gap that can still arise by chance. Working hours and satisfaction separate employees 7.6 and 9.4 times more sharply.",
-      "Sebuah perusahaan teknologi ingin membagi anggaran retensi ke dua departemen. Ketujuh departemen berada dalam rentang 7,3 poin, selisih yang masih bisa muncul secara kebetulan. Jam kerja dan kepuasan memisahkan karyawan 7,6 dan 9,4 kali lebih tajam.",
+      "A tech company's retention budget only covers two departments. Resignation rates across all seven differ by only 7.3 points, not strong enough to set priorities. Working hours and satisfaction separate rates 7.6 and 9.4 times more sharply, so I proposed a cross-department pilot with 158 active long-hours employees as candidates.",
+      "Anggaran retensi sebuah perusahaan teknologi hanya cukup untuk dua departemen. Tingkat resign ketujuhnya hanya berselisih 7,3 poin, belum cukup kuat untuk dijadikan dasar prioritas. Jam kerja dan kepuasan membedakan tingkat resign 7,6 dan 9,4 kali lebih tajam, jadi saya mengusulkan percontohan lintas departemen dengan 158 karyawan aktif berjam kerja panjang sebagai calon sasaran.",
     ),
     data: t(
-      "2,010 rows of HR data, 1,980 clean employees, snapshot as of 1 April 2026. Five employees were recorded working 26 to 29 hours a day, and 240 promotion dates fell after the reference date.",
-      "2.010 baris data kepegawaian, 1.980 karyawan bersih, potret per 1 April 2026. Lima karyawan tercatat bekerja 26 sampai 29 jam sehari, dan 240 tanggal promosi jatuh setelah tanggal acuan.",
+      "2,010 rows of HR data, 1,980 clean employees (352 resigned, 1,628 active), snapshot as of 1 April 2026. Five employees were recorded working 26 to 29 hours a day, and 240 promotion dates fell after the reference date.",
+      "2.010 baris data kepegawaian, 1.980 karyawan bersih (352 resign, 1.628 aktif), potret per 1 April 2026. Lima karyawan tercatat bekerja 26 sampai 29 jam sehari, dan 240 tanggal promosi jatuh setelah tanggal acuan.",
     ),
     decisions: [
-      t("Rows with an empty promotion date were kept, because empty means never promoted. Dropping them would remove 32.0% of employees.", "Baris dengan tanggal promosi kosong dipertahankan, karena kosong berarti belum pernah dipromosikan. Membuangnya akan menghapus 32,0% karyawan."),
-      t("The per-department analysis was still done in full, tested with chi-square, then compared with four other groupings.", "Analisis per departemen tetap dikerjakan lengkap, diuji dengan chi-square, lalu dibandingkan dengan empat pengelompokan lain."),
+      t("Rows with an empty promotion date were kept, because empty is assumed to mean never promoted. Dropping them would remove 32.0% of employees.", "Baris dengan tanggal promosi kosong dipertahankan, karena kosong diasumsikan berarti belum pernah dipromosikan. Membuangnya akan menghapus 32,0% karyawan."),
+      t("The per-department analysis was done first and tested with chi-square, then five ways of grouping were compared and the two strongest crossed.", "Analisis per departemen dikerjakan lebih dulu dan diuji dengan chi-square, lalu lima cara pengelompokan dibandingkan dan dua yang terkuat disilangkan."),
     ],
     findings: [
-      t("Resignation by department ranges from 14.2% to 21.5% (chi-square p = 0.30). Just 22 people with a different status would move HR from the top to the bottom.", "Resign per departemen berkisar 14,2% sampai 21,5% (chi-square p = 0,30). Cukup 22 orang berbeda status untuk memindahkan HR dari posisi teratas ke terbawah."),
-      t("Of the 263 employees working under 8 hours a day, none resigned.", "Dari 263 karyawan yang bekerja di bawah 8 jam sehari, tidak ada yang resign."),
+      t("Resignation by department ranges from 14.2% to 21.5%, without sufficient evidence that the rates differ (chi-square p = 0.30).", "Resign per departemen berkisar 14,2% sampai 21,5%, tanpa bukti yang cukup bahwa tingkatnya berbeda (chi-square p = 0,30)."),
+      t("The 360 employees working 11 hours or more are 18.2% of staff and 57.4% of resignations. 202 of them have already resigned, leaving 158 active.", "360 karyawan berjam kerja 11 jam ke atas adalah 18,2% karyawan dan 57,4% resign. Sebanyak 202 di antaranya sudah resign, tersisa 158 yang aktif."),
       t("Among employees working 11 hours or more, satisfaction below 3.0 goes with 68.1% resignation, versus 20.0%.", "Pada karyawan yang bekerja 11 jam ke atas, kepuasan di bawah 3,0 berkaitan dengan resign 68,1%, dibanding 20,0%."),
-      t("Performance scores and salary don't distinguish who resigns.", "Skor performa dan gaji tidak membedakan siapa yang resign."),
+      t("Performance scores and salary barely separate who resigns.", "Skor performa dan gaji hampir tidak membedakan siapa yang resign."),
     ],
     recommendation: t(
-      "Target the 360 employees who work 11 hours or more: 18.2% of staff, 57.4% of resignations, present in every department. One program is enough, starting with low satisfaction. Test whether shorter hours lower resignations in one group first, and add a range check on working-hours input.",
-      "Sasar 360 karyawan yang bekerja 11 jam ke atas: 18,2% karyawan, 57,4% resign, ada di setiap departemen. Cukup satu program, dimulai dari kepuasan rendah. Uji dulu di satu kelompok apakah jam kerja yang lebih pendek menurunkan resign, dan tambahkan pemeriksaan batas pada input jam kerja.",
+      "Measure working hours and satisfaction again before choosing participants, then run a three-month pilot with 86 active employees whose satisfaction is below 3.0: 43 participants and 43 in a comparison group, drawn at random within departments. The result decides whether to extend it.",
+      "Ukur ulang jam kerja dan kepuasan sebelum peserta dipilih, lalu jalankan percontohan tiga bulan pada 86 karyawan aktif dengan kepuasan di bawah 3,0: 43 peserta dan 43 pembanding, diacak dengan departemen sebagai strata. Hasilnya menentukan apakah program diperluas.",
     ),
     limits: t(
-      "The data is a single snapshot, so it shows association only, not cause and effect. There are no exit interviews or direct-manager data.",
-      "Data adalah potret satu waktu, jadi yang terlihat hanya kaitan, belum sebab akibat. Tidak ada wawancara keluar maupun data atasan langsung.",
+      "The data is a single snapshot, so it shows association only and doesn't predict who will leave. It doesn't say when the hours and satisfaction of resigned employees were recorded, and has no program cost per person.",
+      "Data adalah potret satu waktu, jadi yang terlihat hanya kaitan dan tidak meramalkan siapa yang akan keluar. Berkas tidak menyebut kapan jam kerja dan kepuasan karyawan yang resign dicatat, dan tidak memuat biaya program per orang.",
     ),
     files: [
       { label: t("CASE 2 folder", "Folder CASE 2"), href: "https://drive.google.com/drive/folders/1SIBIEpJSDc2486DC2OuuOqIV4GWfMd3r", note: folderNote("workbook, memo, and decision log", "workbook, memo, dan catatan keputusan") },
@@ -837,7 +931,7 @@ const builtInProjects: Project[] = [
     ],
   },
 
-  /* ---------------- CASE 15–21 (visualization) ---------------- */
+  /* ---------------- CASE 15–20 (visualization) and 23 ---------------- */
   {
     slug: "case-15",
     code: "CASE 15",
@@ -849,7 +943,7 @@ const builtInProjects: Project[] = [
     title: t("Satisfaction scores rose while the intent to leave rose too", "Skor kepuasan naik, niat berhenti ikut naik"),
     sentence: t("Rebuilding a board-meeting screen from 4,723 survey responses before a Rp 4.8 billion technician decision", "Menyusun ulang layar rapat dari 4.723 respons survei sebelum keputusan teknisi Rp 4,8 miliar"),
     tags: [tag.powerbi, tag.viz, tag.dashboard],
-    info: [t("Power BI", "Power BI"), ...vizMeta],
+    info: [t("Power BI", "Power BI"), ...windataNov],
     figure: { src: img("suara-pelanggan", "gambar-6.png"), label: t("Figure 6: the Overview page of the Power BI dashboard", "Gambar 6: halaman Overview dashboard Power BI") },
     summary: t(
       "A home internet provider was about to spend Rp 4.8 billion a year on 40 field technicians, assuming customers leave because of the network. The meeting screen only showed the overall score going up. I rebuilt that screen from the same survey data until it showed which dimension sets apart the customers who intend to leave.",
@@ -893,7 +987,7 @@ const builtInProjects: Project[] = [
     title: t("78.2% of the extra time appears in the dispatch queue, so the 12-van proposal targets a stage that barely changed", "78,2% tambahan waktu muncul di antrean dispatch, jadi usulan 12 van menyasar tahap yang hampir tidak berubah"),
     sentence: t("Diagnosing an on-time drop before a Rp 2.1 billion van lease", "Mendiagnosis turunnya ketepatan waktu sebelum sewa van Rp 2,1 miliar"),
     tags: [tag.powerbi, tag.viz, tag.supplyChain],
-    info: [t("Power BI", "Power BI"), ...vizMeta],
+    info: [t("Power BI", "Power BI"), ...windataNov],
     figure: { src: img("pengiriman-same-day", "gambar-4.png"), label: t("Figure 4: extra minutes per order by process stage", "Gambar 4: tambahan menit per order menurut tahap proses") },
     summary: t(
       "A same-day delivery operator was about to lease 12 vans worth Rp 2.1 billion a year after on-time fell from 94.2% to 82.6%. The extra time turns out to appear before the vehicles leave: the dispatch queue accounts for 78.2%, last mile for 3.8%.",
@@ -937,7 +1031,7 @@ const builtInProjects: Project[] = [
     title: t("The cheapest closure list would close fifteen outlets that are still growing", "Daftar penutupan termurah ternyata menutup lima belas gerai yang sedang tumbuh"),
     sentence: t("Choosing 20 of 180 coffee outlets to close from 24 months of revenue", "Memilih 20 dari 180 gerai kopi yang ditutup dari pendapatan 24 bulan"),
     tags: [tag.powerbi, tag.viz, tag.dashboard],
-    info: [t("Power BI", "Power BI"), ...vizMeta],
+    info: [t("Power BI", "Power BI"), ...windataNov],
     figure: { src: img("gerai-ditutup", "gambar-1.png"), label: t("Figure 1: who each ranking method picks, by trajectory group", "Gambar 1: siapa yang dipilih tiap cara mengurutkan, menurut kelompok lintasan") },
     summary: t(
       "A coffee chain had to close 20 of 180 outlets at a fixed cost of Rp 17 billion. The proposed list held the 20 outlets with the lowest latest-month revenue. Splitting that list by each outlet's 24-month trajectory showed 15 of the 20 were newly opened outlets still growing.",
@@ -981,7 +1075,7 @@ const builtInProjects: Project[] = [
     title: t("Combined margin rose 4.84 points while all seven categories fell", "Margin gabungan naik 4,84 poin sementara ketujuh kategori turun"),
     sentence: t("Splitting a combined margin before a Rp 34 billion incentive and a fee increase", "Memecah margin gabungan sebelum insentif Rp 34 miliar dan kenaikan biaya layanan"),
     tags: [tag.powerbi, tag.viz, tag.finance],
-    info: [t("Power BI", "Power BI"), ...vizMeta],
+    info: [t("Power BI", "Power BI"), ...windataNov],
     figure: { src: img("margin-kategori", "gambar-5.png"), label: t("Figure 5: breaking down the +4.84-point rise", "Gambar 5: penguraian kenaikan +4,84 poin") },
     summary: t(
       "A marketplace was about to pay a Rp 34 billion incentive to its pricing team and raise seller fees in every category, because combined gross margin rose from 15.58% to 20.43%. That figure is correct. Split by category without changing a number, all seven category margins moved the other way.",
@@ -1025,7 +1119,7 @@ const builtInProjects: Project[] = [
     title: t("The target-achievement winner ranks 17th of 24 in rupiah", "Juara pencapaian target berada di peringkat 17 dari 24 dalam rupiah"),
     sentence: t("Rereading 24 branches from the same zero before a Rp 6 billion bonus and a Rp 12 billion budget", "Membaca ulang 24 cabang dari nol yang sama sebelum bonus Rp 6 miliar dan anggaran Rp 12 miliar"),
     tags: [tag.powerbi, tag.viz, tag.kpi],
-    info: [t("Power BI", "Power BI"), ...vizMeta],
+    info: [t("Power BI", "Power BI"), ...windataNov],
     figure: { src: img("acuan-cabang", "gambar-5.png"), label: t("Figure 5: the 24-branch table on the same zero", "Gambar 5: tabel 24 cabang pada nol yang sama") },
     summary: t(
       "An auto parts distributor rated 24 branches by percent of target to split a Rp 6 billion bonus and a Rp 12 billion marketing budget. Each bar was measured from the branch's own target, and the largest target is 46 times the smallest. I re-presented the same branches on references with the same zero for all.",
@@ -1069,7 +1163,7 @@ const builtInProjects: Project[] = [
     title: t("The number two channel by volume is at the bottom in efficiency", "Kanal nomor dua dalam volume berada di dasar dalam efisiensi"),
     sentence: t("Re-presenting six acquisition channels for an Rp 14.4 billion budget meeting", "Menyajikan ulang enam kanal akuisisi untuk rapat anggaran Rp 14,4 miliar"),
     tags: [tag.powerbi, tag.viz, tag.marketing],
-    info: [t("Power BI", "Power BI"), ...vizMeta],
+    info: [t("Power BI", "Power BI"), ...windataNov],
     figure: { src: img("dua-sistem", "gambar-3.png"), label: t("Figure 3: revenue per session by channel, two ways", "Gambar 3: pendapatan per sesi per kanal, dua cara hitung") },
     summary: t(
       "A software company was about to reallocate its marketing budget, and the meeting opened with a dual-axis chart showing traffic and revenue rising together. Over 24 months, organic sessions rose 2.4× while deal value rose 1.3×, and the ad channel with the second-most visits produced the lowest value per visit. I re-presented the same figures with a frame that separates the three recording systems.",
@@ -1103,49 +1197,50 @@ const builtInProjects: Project[] = [
     fullCase: "dua-sistem",
   },
   {
-    slug: "case-21",
-    code: "CASE 21",
-    name: t("Fifth Warehouse Capacity Projection", "Proyeksi Kapasitas Gudang Kelima"),
-    industry: t("Cold-chain logistics", "Logistik rantai dingin"),
-    field: field.supplyChain,
-    tools: ["Power BI"],
+    slug: "case-23",
+    code: "CASE 23",
+    name: t("Two Lists, One Budget", "Dua Daftar, Satu Anggaran"),
+    industry: t("Pharmacy retail", "Ritel apotek"),
+    field: field.sales,
+    tools: ["Spreadsheet"],
     category: "data",
-    title: t("The meeting chart said the warehouse fills in April 2027, but that date is still a guess", "Grafik rapat bilang gudang penuh April 2027, padahal tanggal itu masih tebakan"),
-    sentence: t("Separating fact from forecast before a Rp 48 billion warehouse decision", "Memisahkan fakta dari tebakan sebelum keputusan gudang Rp 48 miliar"),
-    tags: [tag.powerbi, tag.viz, tag.forecasting],
-    info: [t("Power BI", "Power BI"), ...vizMeta],
-    figure: { src: img("garis-belum-terjadi", "gambar-2.png"), label: t("Figure 2: the same chart after redrawing, with three forecast versions", "Gambar 2: grafik yang sama setelah digambar ulang, dengan tiga versi tebakan") },
+    title: t("Two priority lists, both correct", "Dua daftar prioritas yang sama-sama benar"),
+    sentence: t("Choosing which pharmacy stores to renovate within a Rp 26 billion budget", "Memilih gerai apotek yang direnovasi dengan anggaran Rp 26 miliar"),
+    tags: [tag.spreadsheet, tag.budget, tag.stats],
+    info: [t("Google Sheets, Python (charts)", "Google Sheets, Python (grafik)"), t("Solo", "Dikerjakan sendiri"), ...windataNov],
+    figure: { src: img("dua-daftar", "komposisi-format.png"), srcEn: img("dua-daftar", "format-mix.png"), label: t("Store format mix of the candidates and the three priority lists", "Komposisi format gerai calon dan ketiga daftar prioritas") },
     summary: t(
-      "A cold-storage company was about to build a new Rp 48 billion warehouse. The meeting chart showed the warehouse full in April 2027, though real data only ran to June 2026 and the rest was a guess. I redrew the chart without changing a figure, so the committee can see what is fact and what is still a guess.",
-      "Sebuah perusahaan gudang berpendingin hendak membangun gudang baru seharga Rp 48 miliar. Grafik di rapat menunjukkan gudang penuh April 2027, padahal data asli hanya sampai Juni 2026 dan sisanya tebakan. Saya menggambar ulang grafiknya tanpa mengubah angka, supaya komite bisa melihat mana yang fakta dan mana yang tebakan.",
+      "Two directors of a 240-store pharmacy chain brought two priority lists of 45 stores each from the same 191 candidates, yet only 13 names matched, and the Rp 26 billion budget couldn't cover them all. I set the goal first, higher sales per m², read 49 past renovations, and recommended 24 stores as conditional priorities.",
+      "Dua direktur jaringan apotek dengan 240 gerai membawa dua daftar 45 gerai prioritas renovasi dari 191 calon yang sama, tetapi hanya 13 nama yang sama, dan anggaran Rp 26 miliar tidak cukup untuk semuanya. Saya menetapkan tujuan lebih dulu, yaitu penjualan per m² naik, membaca 49 renovasi terdahulu, lalu merekomendasikan 24 gerai sebagai prioritas bersyarat.",
     ),
     data: t(
-      "42 months of warehouse orders (30 real, 12 guessed in three versions), capacity, last year's forecast, and the board target. Simulated data.",
-      "42 bulan pesanan gudang (30 asli, 12 tebakan dalam tiga versi), kapasitas, ramalan tahun lalu, dan target direksi. Data simulasi.",
+      "240 store descriptions, 5,760 rows of monthly sales over 24 months, and 49 past renovations with cause, cost, and sales before and after. The cause isn't recorded for the 191 candidates.",
+      "Keterangan 240 gerai, 5.760 baris penjualan bulanan selama 24 bulan, dan 49 renovasi terdahulu dengan sebab, biaya, serta penjualan sebelum dan sesudah. Sebab tertinggal tidak tercatat untuk 191 calon.",
     ),
     decisions: [
-      t("A dated boundary line at June 2026 and dashed guess lines, because dashes alone disappear when the chart is shrunk.", "Garis batas bertanggal di Juni 2026 dan garis tebakan putus-putus, karena garis putus-putus saja hilang kalau grafiknya diperkecil."),
-      t("All three guess versions are shown, because the meeting chart only used the medium one.", "Ketiga versi tebakan ditampilkan, karena grafik rapat hanya memakai versi sedang."),
-      t("Existing capacity is separated from extra racks that aren't installed yet.", "Kapasitas yang sudah ada dipisahkan dari rak tambahan yang belum dipasang."),
+      t("The goal was set before the list. A weighted combined score was rejected because the choice of criteria only moves into the weights.", "Tujuan ditetapkan sebelum daftarnya. Skor gabungan berbobot ditolak karena pilihan kriteria hanya pindah ke bobotnya."),
+      t("The list length of 45 wasn't read as the number of stores to renovate; the whole list needs Rp 42.34 billion.", "Panjang daftar 45 tidak dibaca sebagai jumlah gerai yang direnovasi; seluruh daftar butuh Rp 42,34 miliar."),
+      t("Costs were estimated from floor area (Rp 5.13 million per m² plus Rp 168 million) and tested leave-one-out, with a 10.4% average error.", "Biaya ditaksir dari luas (Rp 5,13 juta per m² ditambah Rp 168 juta) dan diuji leave-one-out, dengan rata-rata meleset 10,4%."),
     ],
     findings: [
-      t("The warehouse fills in February 2027 (fast), April 2027 (medium), or isn't full by June 2027 (slow).", "Gudang penuh Februari 2027 (versi cepat), April 2027 (versi sedang), atau belum penuh sampai Juni 2027 (versi pelan)."),
-      t("If the extra racks are cancelled, even the slow version fills in June 2027.", "Kalau rak tambahan batal, versi pelan pun penuh di Juni 2027."),
-      t("Last year's similar forecast was too high by 17.1% on average, more than the gap between the medium and slow versions.", "Ramalan sejenis tahun lalu terlalu tinggi rata-rata 17,1%, lebih besar dari jarak versi sedang dan versi pelan."),
+      t("Sales per m² ranks the format: kiosks produce Rp 100.7 million per m² and large stores Rp 42.2 million, so the lowest-per-m² list has no kiosks at all.", "Penjualan per m² memeringkat format: kios Rp 100,7 juta per m² dan gerai besar Rp 42,2 juta, sehingga daftar per m² terendah tidak memuat satu kios pun."),
+      t("After renovation, sales rose 19.4% on average where the problem was inside the store and 2.7% where it was outside. This compares before and after, so it isn't proof of cause.", "Setelah renovasi, penjualan naik rata-rata 19,4% bila masalahnya di dalam gerai dan 2,7% bila di luar. Ini perbandingan sebelum dan sesudah, belum bukti sebab-akibat."),
+      t("The same budget fits 24 stores in priority order (an estimated Rp 25.13 billion) or 32 cheapest first, which would skip 9 of the top 24 priorities.", "Anggaran yang sama memuat 24 gerai menurut urutan prioritas (taksiran Rp 25,13 miliar) atau 32 gerai termurah dulu, yang melewati 9 dari 24 prioritas teratas."),
     ],
     recommendation: t(
-      "The committee no longer only chooses between signing and postponing. A third option: start work that is cheap to cancel, such as permits and site selection, while waiting three more months of data to see which version is happening.",
-      "Komite tidak lagi hanya memilih tanda tangan atau tunda. Ada pilihan ketiga: mulai pekerjaan yang murah kalau dibatalkan, seperti izin dan pemilihan lahan, sambil menunggu tiga bulan data untuk melihat versi mana yang terjadi.",
+      "Approve the 24 stores with the lowest sales per m² conditionally: record each store's cause before work starts, postpone stores whose cause is outside the store, and keep the deepest-decline list as a watch list.",
+      "Setujui 24 gerai dengan penjualan per m² terendah secara bersyarat: sebab tertinggal tiap gerai dicatat sebelum dikerjakan, gerai bersebab di luar gerai ditunda, dan daftar penurunan terdalam jadi daftar pantauan.",
     ),
     limits: t(
-      "This work doesn't judge which guess is most likely; the gap between versions is not a statistical range. The emergency rental figures stop at June 2027 because the data does.",
-      "Pekerjaan ini tidak menilai versi tebakan mana yang paling mungkin; jarak antarversi bukan rentang statistik. Hitungan sewa darurat berhenti di Juni 2027 karena datanya berhenti di situ.",
+      "Only 6 of the 49 past renovations were large stores, while 19 of the 24 recommended ones are. The potential Rp 2.14 to 15.22 billion a year is sales, not profit; there is no margin or operating cost data.",
+      "Hanya 6 dari 49 renovasi terdahulu adalah gerai besar, padahal 19 dari 24 gerai rekomendasi gerai besar. Potensi Rp 2,14 sampai 15,22 miliar setahun adalah penjualan, belum laba; tidak ada data margin atau biaya operasional.",
     ),
     files: [
-      { label: t("CASE 21 folder", "Folder CASE 21"), href: "https://drive.google.com/drive/folders/1PvX-B1ly-Fcafq6_kds5Z9JRw26iFyu8", note: folderNote("Power BI dashboard, design decisions, validation notes, and investment committee memo", "dashboard Power BI, catatan keputusan desain, catatan validasi, dan memo komite investasi") },
+      { label: t("CASE 23 folder", "Folder CASE 23"), href: "https://drive.google.com/drive/folders/1j7WpuGa-3436R8fLsFYNi-se_eIvBZdB", note: folderNote("workbook, memo, evidence appendix, and deck", "workbook, memo, lampiran bukti, dan deck") },
     ],
-    fullCase: "garis-belum-terjadi",
+    fullCase: "dua-daftar",
   },
+
   /* ---------------- Q-Commerce & DataCo ---------------- */
   {
     slug: "q-commerce",

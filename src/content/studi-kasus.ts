@@ -20,17 +20,17 @@ export const studiKasus: CaseStudy[] = [
     title: "Menentukan Prioritas Cabang dari Data Kasir yang Belum Bersih",
     titleEn: "Setting Branch Priorities from Point-of-Sale Data That Had Not Been Cleaned",
     summary:
-      "Ekspor kasir ikut memuat transaksi 2026 sehingga total 2025 terbaca 23,6% terlalu tinggi; setelah dibersihkan, hanya dua cabang teratas yang unggul cukup jelas untuk diprioritaskan.",
+      "Ekspor kasir ikut memuat transaksi 2026; dua cabang unggul jelas dari penjualan setahun, tapi urutan Ramadan berbeda sehingga stok dan staf Lebaran belum bisa diturunkan dari peringkat itu.",
     tool: "Spreadsheet",
     images: ["gambar-1.png", "gambar-2.png", "gambar-3.png", "gambar-4.png"],
   },
   {
     no: 2,
     slug: "retensi-karyawan",
-    title: "Anggaran Retensi Hendak Dibagi ke Dua Departemen, Padahal Ketujuhnya Hanya Berselisih 7,3 Poin",
-    titleEn: "The Retention Budget Was About to Be Split Between Two Departments, Yet All Seven Differ by Only 7.3 Points",
+    title: "Anggaran Retensi Akan Dibagi ke Dua Departemen, Padahal Selisih Tingkat Resign Ketujuhnya Hanya 7,3 Poin",
+    titleEn: "The Retention Budget Will Be Split Between Two Departments, Yet Resignation Rates Across All Seven Differ by Only 7.3 Points",
     summary:
-      "Tingkat resign tujuh departemen hanya berselisih 7,3 poin dan tidak melampaui kebetulan (p = 0,30), sedangkan jam kerja dan kepuasan memisahkan 7,6 dan 9,4 kali lebih tajam.",
+      "Selisih tingkat resign tujuh departemen belum cukup kuat untuk dasar prioritas; usulannya percontohan lintas departemen dengan 158 karyawan aktif berjam kerja panjang sebagai calon sasaran.",
     tool: "Spreadsheet",
     images: ["gambar-1.png", "gambar-2.png", "gambar-3.png"],
   },
@@ -223,6 +223,26 @@ export const studiKasus: CaseStudy[] = [
       "Grafik rapat menunjukkan gudang penuh April 2027 dari satu versi tebakan; digambar ulang, tanggal penuhnya berkisar Februari 2027 sampai tidak penuh, dan jawaban tidak penuh bergantung pada rak yang belum dipasang.",
     tool: "Power BI",
     images: ["gambar-1.png", "gambar-2.png", "gambar-3.png", "gambar-4.png", "gambar-5.png"],
+  },
+  {
+    no: 26,
+    slug: "lini-keenam",
+    title: "Lini produksi baru atau kapasitas yang belum terlihat?",
+    titleEn: "A new production line, or capacity that hasn't been seen yet?",
+    summary:
+      "Dari 46.000 jam terjadwal, 27,1% terpakai untuk pergantian produk dan estimasi henti pendek tak tercatat; usulannya tunda lini keenam dua kuartal dan jalankan tiga uji.",
+    tool: "Spreadsheet",
+    images: ["gambar-1.png", "figure-1.png"],
+  },
+  {
+    no: 27,
+    slug: "dua-daftar",
+    title: "Dua daftar prioritas yang sama-sama benar",
+    titleEn: "Two priority lists, both correct",
+    summary:
+      "Dua daftar 45 gerai hanya berbagi 13 nama karena menjawab pertanyaan berbeda; 24 gerai dengan penjualan per m² terendah diusulkan sebagai prioritas bersyarat.",
+    tool: "Spreadsheet",
+    images: ["gambar-1.png", "figure-1.png"],
   },
   {
     no: 15,
