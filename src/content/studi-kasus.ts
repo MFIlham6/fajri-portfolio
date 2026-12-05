@@ -17,8 +17,8 @@ export const studiKasus: CaseStudy[] = [
   {
     no: 1,
     slug: "penjualan-ritel",
-    title: "Menentukan Prioritas Cabang dari Data Kasir yang Belum Bersih",
-    titleEn: "Setting Branch Priorities from Point-of-Sale Data That Had Not Been Cleaned",
+    title: "Prioritas Cabang Lebaran Hendak Disusun dari Ekspor Kasir, Padahal Totalnya Membengkak 23,6%",
+    titleEn: "Eid Branch Priorities Were About to Come from a POS Export, Yet Its Total Was 23.6% Too High",
     summary:
       "Ekspor kasir ikut memuat transaksi 2026; dua cabang unggul jelas dari penjualan setahun, tapi urutan Ramadan berbeda sehingga stok dan staf Lebaran belum bisa diturunkan dari peringkat itu.",
     tool: "Spreadsheet",

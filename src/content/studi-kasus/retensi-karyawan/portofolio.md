@@ -2,13 +2,13 @@
 
 Analisis retensi karyawan, perusahaan teknologi menengah, Spreadsheet, 1.980 karyawan bersih dari 2.010 baris mentah, waktu pengerjaan: 24 jam
 
-Mochamad Fajri Ilham Nurdin, dikerjakan Oktober 2026, direvisi November 2026, mfajriilhamn@gmail.com
+Mochamad Fajri Ilham Nurdin, dikerjakan Oktober 2026, direvisi Desember 2026, mfajriilhamn@gmail.com
 
 *Catatan data: angka di bawah dihitung dari dataset simulasi yang meniru pola kepegawaian perusahaan teknologi. Ini bukan data perusahaan sungguhan, dan tidak disajikan sebagai pengalaman kerja di perusahaan mana pun.*
 
 ## Ringkasan
 
-Anggaran retensi sebuah perusahaan teknologi menengah hanya cukup untuk dua departemen. Data 1.980 karyawan menunjukkan perbedaan tingkat resign antar-departemen belum cukup kuat untuk dijadikan dasar prioritas. Dua karakteristik lain, jam kerja dan kepuasan, membedakan tingkat resign jauh lebih tajam: rentangnya 7,6 dan 9,4 kali rentang antar-departemen. Usulannya adalah program percontohan lintas departemen, dengan 158 karyawan aktif berjam kerja panjang sebagai calon sasaran.
+Anggaran retensi sebuah perusahaan teknologi menengah hanya cukup untuk dua departemen. Data 1.980 karyawan menunjukkan perbedaan tingkat resign antar-departemen belum cukup kuat untuk dijadikan dasar prioritas. Dua karakteristik lain, jam kerja dan kepuasan, membedakan tingkat resign jauh lebih tajam: rentangnya 56,1 dan 69,0 poin, dibanding 7,3 poin antar-departemen. Usulannya adalah program percontohan lintas departemen, dengan 158 karyawan aktif berjam kerja panjang sebagai calon sasaran.
 
 ## Kenapa laporan ini ada
 
@@ -46,16 +46,16 @@ Dua keputusan data ikut memengaruhi hasil. Baris dengan tanggal promosi kosong d
 
 1. Tingkat resign ketujuh departemen berkisar 14,2% sampai 21,5%, dan uji chi-square tidak menemukan bukti yang cukup bahwa tingkatnya berbeda (p = 0,30). Bila 22 dari 62 karyawan HR yang resign ternyata bertahan, HR pindah dari peringkat teratas ke terbawah.
 2. Rentang tingkat resign menurut jam kerja mencapai 56,1 poin persen, dan menurut kepuasan 69,0 poin. Dari 263 karyawan berjam kerja di bawah delapan jam, tidak seorang pun resign.
-3. Kedua faktor terkuat bergerak bersama, tetapi tidak saling menggantikan: pada karyawan berjam kerja 11 jam ke atas, kepuasan di bawah 3,0 berkaitan dengan tingkat resign 48,1 poin lebih tinggi (68,1% dibanding 20,0%).
+3. Kedua faktor terkuat bergerak bersama, tetapi tidak saling menggantikan: pada karyawan berjam kerja 11 jam ke atas, kepuasan di bawah 3,0 berkaitan dengan tingkat resign historis 48,1 poin lebih tinggi (68,1% dibanding 20,0%).
 4. Performa dan gaji hampir tidak membedakan tingkat resign, jadi keduanya kurang berguna untuk memilih sasaran. Karyawan dengan skor performa di atas 4,0 resign 17,2%, dekat dengan tingkat keseluruhan 17,8%. Kelompok gaji terendah dan tertinggi resign 19,0% dan 18,0%.
 
 ## Keputusan yang diusulkan
 
-Permintaan awalnya membagi anggaran ke dua departemen berdasarkan peringkat. Usulan analisis ini memilih menurut jam kerja. Kelompok 11 jam ke atas berisi 18,2% karyawan, menyumbang 57,4% resign, dan ada di setiap departemen (16,1% sampai 20,7% karyawannya).
+Permintaan awalnya membagi anggaran ke dua departemen berdasarkan peringkat. Usulan analisis ini memilih menurut jam kerja. Kelompok 11 jam ke atas berisi 18,2% karyawan, menyumbang 57,4% dari seluruh resign, dan ada di setiap departemen (16,1% sampai 20,7% karyawannya).
 
 Dari 360 orang di kelompok itu, 202 sudah resign. Calon sasarannya adalah 158 orang yang masih aktif, lebih sedikit daripada 472 karyawan aktif di HR dan Marketing yang akan dijangkau kalau anggaran mengikuti peringkat. Biaya program per orang tidak ada di data, jadi kecukupan anggaran masih perlu dihitung.
 
-Sebelum peserta dipilih, jam kerja dan kepuasan karyawan aktif diukur ulang pada periode yang sama, dan isian jam kerja diberi batas. Angka 158 dan 86 berasal dari data per 1 April 2026, jadi bisa berubah setelah pengukuran itu. Program lalu dimulai sebagai percontohan tiga bulan pada 86 orang dengan kepuasan di bawah 3,0, dibagi secara acak menjadi 43 peserta dan 43 pembanding dengan departemen sebagai strata. Ukuran utamanya perubahan jam kerja dan kepuasan, resign menjadi pendamping, dan beban kerja tim menjadi pengaman supaya pekerjaan tidak hanya berpindah ke rekan tim. Desain ini usulan analis; hasilnya menentukan apakah program diperluas ke karyawan aktif yang memenuhi kriteria pengukuran terbaru.
+Sebelum peserta dipilih, jam kerja dan kepuasan karyawan aktif diukur ulang pada periode yang sama, dan isian jam kerja diberi batas. Angka 158 dan 86 berasal dari data per 1 April 2026, jadi bisa berubah setelah pengukuran itu. Program lalu dimulai sebagai percontohan tiga bulan pada 86 karyawan aktif berjam kerja 11 jam per hari ke atas dengan kepuasan di bawah 3,0, dibagi secara acak menjadi 43 peserta dan 43 pembanding dengan departemen sebagai strata. Peserta mendapat pengaturan ulang beban kerja: pembagian tugasnya ditinjau, sumber jam berlebih dicari, dan pekerjaan dibagi ulang bila memungkinkan. Kedua kelompok menjalani pengukuran awal yang sama, termasuk wawancara alasan bertahan, tanpa tindak lanjut khusus. Ukuran utamanya perubahan jam kerja dan kepuasan, resign menjadi pendamping, dan beban kerja tim menjadi pengaman supaya pekerjaan tidak hanya berpindah ke rekan tim. Batas 11 jam menjadi indikator pantauan, belum target jam kerja. Desain ini usulan analis; hasilnya menentukan apakah program diperluas ke karyawan aktif yang memenuhi kriteria pengukuran terbaru.
 
 ## Batas
 

@@ -741,6 +741,7 @@ section[id] { scroll-margin-top: 20px; }
 .proj-sec h2 { margin: 0; font-family: var(--f-display); font-weight: 400; font-size: clamp(1.5rem, calc(0.99rem + 1.1vw), 2rem); letter-spacing: -0.04em; line-height: 1.05; }
 .proj-sec__body { max-width: 70ch; font-size: 1.05rem; line-height: 1.7; }
 .proj-sec__body p { margin: 0; }
+.proj-sec__body > p + p { margin-top: 14px; }
 .proj-sec__body > p, .proj-sec__body > ul li, .proj-sec__body > ol li { text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
 .proj-sec__body ul { margin: 0; padding-left: 1.15em; display: grid; gap: 10px; list-style: disc; }
 .proj-sec__body li::marker { color: var(--accent-ink); }

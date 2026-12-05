@@ -37,6 +37,8 @@ export default async function ProjectPage({ params }: { params: Promise<{ lang: 
   const next = siblings[(siblings.indexOf(p) + 1) % siblings.length];
 
   const list = (items: L[]) => <ul>{items.map((d) => <li key={d.en}><Rich text={d[lang]} /></li>)}</ul>;
+  // A blank line in a field starts a new paragraph.
+  const paras = (text: string) => text.split(/\n\s*\n/).map((x) => <p key={x}><Rich text={x} /></p>);
   const table = (rows: BsaRow[], head: [string, string]) => (
     <div className="md-table proj-table">
       <table>
@@ -111,7 +113,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ lang: 
     { id: "data", label: t.data, body: <p><Rich text={p.data[lang]} /></p> },
     { id: "decisions", label: t.decisions, body: list(p.decisions) },
     { id: "findings", label: t.findings, body: list(p.findings) },
-    { id: "recommendation", label: t.recommendation, body: <p><Rich text={p.recommendation[lang]} /></p> },
+    { id: "recommendation", label: t.recommendation, body: <>{paras(p.recommendation[lang])}</> },
     { id: "limits", label: t.limits, body: <p><Rich text={p.limits[lang]} /></p> },
   ];
 
