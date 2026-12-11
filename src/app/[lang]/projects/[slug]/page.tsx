@@ -109,7 +109,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ lang: 
     },
     { id: "limits", label: t.limits, body: <p><Rich text={p.limits[lang]} /></p> },
   ] : [
-    { id: "summary", label: t.summary, body: <p><Rich text={p.summary[lang]} /></p> },
+    { id: "summary", label: t.summary, body: <>{paras(p.summary[lang])}</> },
     { id: "data", label: t.data, body: <p><Rich text={p.data[lang]} /></p> },
     { id: "decisions", label: t.decisions, body: list(p.decisions) },
     { id: "findings", label: t.findings, body: list(p.findings) },
