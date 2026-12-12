@@ -90,7 +90,7 @@ export const studiKasus: CaseStudy[] = [
     title: "Segmentasi Pelanggan Marketplace: Anggaran Retensi Dibagi Rata ke 5.000 Orang, Padahal 8% Memegang 28,7% Nilai",
     titleEn: "Marketplace Customer Segmentation: The Retention Budget Is Split Evenly Across 5,000 People, Yet 8% Hold 28.7% of Value",
     summary:
-      "400 Champions (8%) memegang 28,7% nilai dan 900 At Risk membawa Rp 2,74 miliar nilai historis; anggaran retensi dipusatkan ke apresiasi Champions dan uji win-back terukur.",
+      "400 Champions (8%) memegang 28,7% nilai dan 900 At Risk membawa Rp 2,74 miliar nilai historis; anggaran dipusatkan ke apresiasi Champions dan uji win-back dengan pembanding acak.",
     tool: "SQL",
     images: ["gambar-1.png", "gambar-2.png", "gambar-3.png", "gambar-4.png"],
   },

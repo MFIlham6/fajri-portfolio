@@ -98,6 +98,8 @@ const tag = {
   roas: t("ROAS Analysis", "ROAS Analysis"),
   healthOps: t("Healthcare Operations Analytics", "Healthcare Operations Analytics"),
   statTesting: t("Statistical Testing", "Statistical Testing"),
+  customerAnalytics: t("Customer Analytics", "Customer Analytics"),
+  customerSegmentation: t("Customer Segmentation", "Customer Segmentation"),
 };
 /** Business areas, shared so the field filter groups projects under one label. */
 const field = {
@@ -732,37 +734,39 @@ const builtInProjects: Project[] = [
     tools: ["SQL"],
     category: "data",
     title: t("8% of customers hold 28.7% of value, yet the retention budget is split evenly", "8% pelanggan memegang 28,7% nilai, tapi anggaran retensi dibagi rata"),
-    sentence: t("RFM segmentation for an Rp 150 million quarterly retention budget", "Segmentasi RFM untuk anggaran retensi Rp 150 juta per kuartal"),
-    tags: [tag.sql, tag.segmentation],
+    sentence: t("RFM segmentation in SQL to guide the allocation of a quarterly Rp 150 million retention budget", "Segmentasi RFM dengan SQL untuk memutuskan ke mana anggaran retensi Rp 150 juta per kuartal dipusatkan"),
+    tags: [tag.sql, tag.customerAnalytics, tag.customerSegmentation],
     info: [t("SQL", "SQL"), ...windataMeta],
     figure: { src: img("segmentasi-rfm", "gambar-1.png"), label: t("Figure 1: customer share and value share by segment", "Gambar 1: pangsa pelanggan dan pangsa nilai per segmen") },
     summary: t(
-      "The Rp 150 million quarterly retention budget had been split evenly across 5,000 customers, about Rp 30,000 each. RFM segmentation shows 400 customers hold 28.7% of transaction value, and 900 customers who used to be regulars have not transacted for more than a quarter.",
-      "Anggaran retensi Rp 150 juta per kuartal selama ini dibagi rata ke 5.000 pelanggan, sekitar Rp 30.000 per orang. Segmentasi RFM menunjukkan 400 pelanggan memegang 28,7% nilai transaksi, dan 900 pelanggan yang dulu rajin sudah lebih dari satu kuartal tidak bertransaksi.",
+      "According to the CRM team, the Rp 150 million quarterly retention budget had been split evenly across 5,000 customers, about Rp 30,000 each. RFM segmentation in SQL shows that 400 customers (8%) hold 28.7% of transaction value, and that 900 previously frequent customers have not transacted for more than a quarter.\n\nThe recommendation concentrates the budget on two programs: appreciation for the most valuable customers, and a win-back test with a random comparison group for the customers drifting away.",
+      "Menurut tim CRM, anggaran retensi Rp 150 juta per kuartal selama ini dibagi rata ke 5.000 pelanggan, sekitar Rp 30.000 per orang. Segmentasi RFM dengan SQL menunjukkan 400 pelanggan (8%) memegang 28,7% nilai transaksi, dan 900 pelanggan yang dulu rajin sudah lebih dari satu kuartal tidak bertransaksi.\n\nRekomendasinya memusatkan anggaran pada dua program: apresiasi untuk pelanggan paling bernilai, dan uji win-back dengan kelompok pembanding acak untuk pelanggan yang mulai menjauh.",
     ),
     data: t(
-      "50,980 transaction rows, 48,130 clean. Dropped: 2,400 duplicates, 350 empty values, 50 non-positive values, and 50 rows after 31 March 2026.",
-      "50.980 baris transaksi, 48.130 bersih. Yang dibuang: 2.400 duplikat, 350 nilai kosong, 50 nilai tidak positif, dan 50 baris setelah 31 Maret 2026.",
+      "50,980 transaction rows from 5,000 customers, January 2025 to March 2026. 48,130 rows pass cleaning. Dropped: 2,400 duplicates, 350 empty values, 50 zero or negative values, and 50 rows after 31 March 2026. The negative rows can't be confirmed as refunds, so the Rp 11.10 billion total is called transaction value after cleaning.",
+      "50.980 baris transaksi dari 5.000 pelanggan, Januari 2025 sampai Maret 2026. 48.130 baris lolos pembersihan. Yang dibuang: 2.400 duplikat, 350 nilai kosong, 50 nilai nol atau negatif, dan 50 baris setelah 31 Maret 2026. Baris negatif tidak bisa dipastikan sebagai refund, jadi total Rp 11,10 miliar disebut nilai transaksi setelah pembersihan.",
     ),
     decisions: [
       t("The reference date is locked at 31 March 2026 so the results can be reproduced.", "Tanggal acuan dikunci di 31 Maret 2026 supaya hasilnya bisa diulang."),
       t("Segment cut-offs were set after reading the R, F, and M distributions, then sensitivity-tested. Quintile scoring wasn't used because it's harder to explain to the budget owner.", "Ambang segmen ditetapkan setelah membaca sebaran R, F, dan M, lalu diuji kepekaannya. Skoring kuintil tidak dipakai karena lebih sulit dijelaskan ke pemegang anggaran."),
+      t("The segment shift from December 2025 to March 2026 was retested with the same 12-month window for both dates, so Frequency doesn't grow only because the history is longer.", "Perpindahan segmen dari Desember 2025 ke Maret 2026 diuji ulang dengan jendela 12 bulan yang sama untuk kedua tanggal, supaya Frequency tidak bertambah hanya karena riwayatnya lebih panjang."),
     ],
     findings: [
       t("Champions: 400 customers, 28.7% of value. Loyal: 1,100 customers, 30.2%. At Risk: 900 customers, 24.7% or Rp 2.74 billion. Lost: 2,600 customers, 16.4%.", "Champions: 400 pelanggan, 28,7% nilai. Loyal: 1.100 pelanggan, 30,2%. At Risk: 900 pelanggan, 24,7% atau Rp 2,74 miliar. Lost: 2.600 pelanggan, 16,4%."),
       t("The Loyal cut-off is the most sensitive: lowering frequency from 8 to 6 moves 824 customers. The Champions recency cut-off moves no one.", "Ambang Loyal paling peka: menurunkan frekuensi dari 8 ke 6 memindahkan 824 pelanggan. Ambang Recency Champions tidak memindahkan siapa pun."),
-      t("Of 2,222 Loyal customers as of December 2025, 857 had become At Risk by March 2026, 95% of today's At Risk group.", "Dari 2.222 pelanggan Loyal per Desember 2025, 857 sudah menjadi At Risk pada Maret 2026, 95% dari At Risk saat ini."),
+      t("The first comparison found that 857 of 2,222 Loyal customers as of December 2025 had become At Risk by March 2026, using 12 and 15 months of Frequency history. With the same 12-month window, the figure is 850. All 857 had no transactions from January to March 2026, so they left Loyal because Recency passed 90 days; the length of the Frequency window decides whether they move to At Risk or Lost. The main segmentation stays at 400, 1,100, 900, and 2,600; the 12-month window is used only to test the shift.", "Perbandingan awal mencatat 857 dari 2.222 pelanggan Loyal per Desember 2025 menjadi At Risk pada Maret 2026, dengan jendela Frequency 12 dan 15 bulan. Setelah jendela 12 bulan disamakan, angkanya 850. Ke-857 orang itu tidak memiliki transaksi sepanjang Januari sampai Maret 2026, jadi mereka keluar dari Loyal karena Recency melewati 90 hari; panjang jendela Frequency menentukan apakah mereka masuk At Risk atau Lost. Segmentasi utama tetap 400, 1.100, 900, dan 2.600; jendela 12 bulan dipakai khusus untuk menguji perpindahan."),
+      t("Of the 226 At Risk customers as of December 2025, 183 (81%) transacted again the next quarter, while promotions went to all customers. This is a historical result with promotions, not a return rate without a campaign, and it shows that counting returning customers alone can't prove a win-back effect.", "Dari 226 At Risk per Desember 2025, 183 (81%) kembali bertransaksi di kuartal berikutnya, saat promosi dikirim ke semua pelanggan. Angka ini hasil historis dengan promosi, bukan tingkat kembali tanpa kampanye, dan menunjukkan bahwa jumlah pelanggan yang kembali saja tidak cukup untuk membuktikan efek win-back."),
     ],
     recommendation: t(
-      "Concentrate the budget instead of splitting it evenly: 40% on non-discount appreciation for Champions, 40% on a win-back test for At Risk with a 20% comparison group that gets nothing, 15% to keep Loyal, 5% for measurement.",
-      "Pusatkan anggaran, tidak lagi dibagi rata: 40% untuk apresiasi non-diskon bagi Champions, 40% untuk uji win-back At Risk dengan 20% kelompok pembanding yang tidak dikirimi apa pun, 15% menjaga Loyal, 5% untuk pengukuran.",
+      "Concentrate the budget instead of splitting it evenly: 40% on non-discount appreciation for Champions, 40% on a win-back test for At Risk, 15% to keep Loyal, and 5% for measurement. For the win-back test, the 900 At Risk customers are randomly assigned to two groups: 720 receive the same win-back message, while 180 do not receive it and serve as the comparison group. The results are measured 90 days after the first message is sent, using the difference in the share of customers who transact again. These shares are an initial proposal, not a result calculated from the data; the test result decides how they shift next quarter.",
+      "Pusatkan anggaran, tidak lagi dibagi rata: 40% untuk apresiasi non-diskon bagi Champions, 40% untuk uji win-back At Risk, 15% untuk menjaga Loyal, dan 5% untuk pengukuran. Untuk uji win-back, 900 pelanggan At Risk dibagi acak: 720 menerima pesan win-back yang sama, 180 tidak menerima pesan win-back sebagai kelompok pembanding. Hasilnya dibaca 90 hari setelah kiriman pertama sebagai selisih persentase yang kembali bertransaksi. Porsi ini usulan awal, bukan hasil hitungan data; hasil uji yang menggeser porsi kuartal berikutnya.",
     ),
     limits: t(
-      "There are no campaign results or channel costs, so there's no ROI figure. Champions status rests on a March 2026 surge (without it only 285 qualify), and At Risk formed while January and February 2026 transactions fell sharply.",
-      "Tidak ada hasil kampanye dan biaya kanal, jadi tidak ada angka ROI. Status Champions bertumpu pada lonjakan Maret 2026 (tanpanya hanya 285 yang lolos), dan At Risk terbentuk saat transaksi Januari dan Februari 2026 turun tajam.",
+      "There are no campaign results or channel costs, so there's no ROI figure. Champions status rests on a March 2026 surge (without it only 285 qualify), and At Risk formed while January and February 2026 transactions fell sharply. With a planning assumption of a return rate around 81%, a 720:180 split, a two-sided 5% test, and 80% power, the test can only detect a difference of about 8 to 9 percentage points; smaller effects may go undetected.",
+      "Tidak ada hasil kampanye dan biaya kanal, jadi tidak ada angka ROI. Status Champions bertumpu pada lonjakan Maret 2026 (tanpanya hanya 285 yang lolos), dan At Risk terbentuk saat transaksi Januari dan Februari 2026 turun tajam. Dengan asumsi perencanaan tingkat kembali sekitar 81%, pembagian 720 dan 180, uji dua sisi 5%, dan daya 80%, rancangan uji baru cukup untuk mendeteksi selisih sekitar 8 sampai 9 poin persentase; efek yang lebih kecil berisiko tidak terdeteksi.",
     ),
     files: [
-      { label: t("CASE 8 folder", "Folder CASE 8"), href: "https://drive.google.com/drive/folders/1nfn1i2-QGgt1n8RW9PLb0VgzEM8JM8xP", note: folderNote("decision memo, evidence appendix, and SQL queries", "memo keputusan, lampiran bukti, dan kueri SQL") },
+      { label: t("CASE 8 folder", "Folder CASE 8"), href: "https://drive.google.com/drive/folders/1nfn1i2-QGgt1n8RW9PLb0VgzEM8JM8xP", note: folderNote("decision memo, decision log, evidence appendix, portfolio, SQL queries, and chart data", "memo keputusan, catatan keputusan, lampiran bukti, portofolio, kueri SQL, dan data grafik") },
     ],
     fullCase: "segmentasi-rfm",
   },

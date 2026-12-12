@@ -2,17 +2,17 @@
 
 Customer segmentation case study for an online retail marketplace with five product categories. Tool: SQL on ClickHouse. Scope: 5,000 customers and 48,130 clean transactions from 50,980 raw rows. Time spent: 24 hours.
 
-Mochamad Fajri Ilham Nurdin, completed October 2026. Full queries and check files: https://drive.google.com/drive/folders/1nfn1i2-QGgt1n8RW9PLb0VgzEM8JM8xP. Email: mfajriilhamn@gmail.com.
+Mochamad Fajri Ilham Nurdin, completed October 2026, revised December 2026. Full queries and check files: https://drive.google.com/drive/folders/1nfn1i2-QGgt1n8RW9PLb0VgzEM8JM8xP. Email: mfajriilhamn@gmail.com.
 
 Data note: the figures below come from a dataset designed to mimic marketplace transaction patterns. It is not real company data, and it is not presented as work experience at any company.
 
 ## Summary
 
-The Rp 150 million quarterly retention budget should not be split evenly. Last quarter the promotion went to all 5,000 customers; split evenly, that is Rp 30,000 per person. Segmentation of 48,130 clean transactions shows 400 Champions (8.0% of 5,000) hold 28.7% of all transaction value, 3.6 times their even share. Meanwhile, 900 At Risk customers who used to buy regularly have not transacted for more than a quarter. They carry Rp 2.74 billion in historical value (24.7% of the total). The recommendation concentrates the budget on appreciation for Champions and a measured win-back test for At Risk. Two data patterns limit this conclusion: Champions status rests on a March 2026 surge, and At Risk formed while January and February 2026 transactions fell sharply. All figures are as of 2026-03-31.
+The Rp 150 million quarterly retention budget should not be split evenly. RFM segmentation of 48,130 transactions shows that 400 Champions (8.0% of 5,000 customers) hold 28.7% of transaction value. 900 At Risk customers, who used to buy regularly but have not transacted for more than a quarter, hold 24.7%. The recommendation concentrates the budget on appreciation for Champions and a win-back test with a random comparison group for At Risk. Two data patterns limit this conclusion: Champions status rests on a March 2026 surge, and At Risk formed while January and February 2026 transactions fell sharply. All figures are as of 2026-03-31.
 
 ## Why this report exists
 
-The current quarter's budget split is waiting for a decision, and one person carries it: the retention budget owner. They have to defend the split in front of management, figure by figure. The sharpest question: why some customers deliberately get nothing.
+The CRM team needs to decide how to split the Rp 150 million retention budget for the current quarter, and the budget owner needs to explain that split to the CMO. The question most likely to come up: why some customers get no budget at all. An even split, as last quarter, gives Rp 30,000 per customer.
 
 Last quarter the promotion went to everyone. The campaign report recorded a 12% open rate and 3% voucher redemption. Those figures are stakeholder context. They were not verified from the data and are not the basis of the argument.
 
@@ -30,7 +30,7 @@ Three decisions were written down before the first analysis query, each with one
 |---|---|---|---|
 | Raw data | Transaction table, 5 columns |  | 50,980 |
 | Exact duplicates | All five columns identical | 2,400 | 48,580 |
-| Empty value | TotalValue NULL (failed payment) | 350 | 48,230 |
+| Empty value | TotalValue empty (cause not recorded) | 350 | 48,230 |
 | Non-positive value | TotalValue zero or negative | 50 | 48,180 |
 | Date outside the period | After 2026-03-31 | 50 | 48,130 |
 
@@ -55,7 +55,7 @@ The four segments use the cut-offs below. The branches are read from top to bott
 
 ## Data
 
-The only data source is one transaction table. It has 50,980 rows and five columns: transaction number, customer, date, value, and category. The clean data covers January 2025 to March 2026. The raw data has 50 rows dated as late as December 2026. Those rows were removed.
+The only data source is one transaction table. It has 50,980 rows and five columns: transaction number, customer, date, value, and category. The clean data covers January 2025 to March 2026. The raw data has 50 rows dated as late as December 2026. Those rows were removed. Thirty rows with negative values (Rp 8.86 million in total) were also removed. None of them pairs with an original transaction, so they can't be confirmed as refunds; including them changes total value by 0.08%. That is why Rp 11.10 billion is called transaction value after cleaning, not net revenue.
 
 Three things are not in the table: campaign results, channel costs, and the reasons customers stopped. So this report has no ROI figure or recovery projection.
 
@@ -101,11 +101,11 @@ Value concentration is real, but more moderate than the common assumption. The t
 
 What it shows: the cumulative percentage of transaction value (vertical) held by the top customers (horizontal). The dashed line shows an even split.
 
-Data range: 5,000 customers and Rp 11.10 billion of clean transaction value, as of 2026-03-31.
+Data range: 5,000 customers and Rp 11.10 billion of transaction value after cleaning, as of 2026-03-31.
 
 What to notice: the red curve is at 28.7% for the top 8% of customers and 49.2% for the top 20%. At the top 20% of customers, the curve is below 80%.
 
-Segment sizes depend on the reference date, but the direction of the recommendation doesn't. An analysis three months earlier (data and reference date 2025-12-31) gives Champions 83, Loyal 2,222, At Risk 226, and Lost 2,469, out of 5,000 customers. Of those 2,222 Loyal, 857 became At Risk by 2026-03-31. That is 95% of the current 900 At Risk. My guess before running it, that Loyal would shrink, turned out wrong. I had counted the frequency effect of a shorter history and forgotten the recency effect.
+Segment sizes depend on the reference date, but the direction of the recommendation doesn't. An analysis three months earlier (data and reference date 2025-12-31) gives Champions 83, Loyal 2,222, At Risk 226, and Lost 2,469, out of 5,000 customers. Of those 2,222 Loyal, 857 became At Risk by 2026-03-31. That is 95% of the current 900 At Risk. My guess before running it, that Loyal would shrink, turned out wrong. I had counted the frequency effect of a shorter history and forgotten the recency effect. This comparison uses 12 months of history for the December reference date and 15 months for the March one. With the same 12-month window for both, the March segments become 377 Champions, 1,117 Loyal, 892 At Risk, and 2,614 Lost (including 28 customers with no transactions in that window), and Loyal to At Risk becomes 850. All 857 customers had no transactions from January to March 2026, so they left Loyal because recency passed 90 days. The window length only decides whether they move to At Risk or Lost: with the 12-month window, 850 stay At Risk and 7 move to Lost because they made fewer than five transactions in that window. The main segment counts stay at 400, 1,100, 900, and 2,600; the same 12-month window is used only to test how customers moved between the two reference dates.
 
 | Number of customers (of 5,000) | Champions | Loyal | At Risk | Lost |
 |---|---|---|---|---|
@@ -141,23 +141,23 @@ The meeting's question shifts. Before: how big a voucher to give everyone. Now: 
 
 The first program: non-discount appreciation for the 400 Champions. Their median is 3 days since their last transaction, so they are active without being paid. The initial proposal is 40% of the budget, Rp 150,000 per person, five times the even split.
 
-The second program: a measured win-back test for the 900 At Risk customers. A small part (20%) is deliberately sent nothing, as a comparison group. The initial proposal is 40% of the budget. The test result decides the scale for the next quarter.
+The second program: a measured win-back test for the 900 At Risk customers. Customers are randomly assigned to two groups: 720 receive the same win-back message, while 180 (20%) do not receive it and serve as the comparison group. The initial proposal is 40% of the budget. The test result decides the scale for the next quarter.
 
-Loyal (1,100 people) is kept with minimal effort on 15% of the budget. A 5% reserve covers measurement. The 2,600 Lost customers get no campaign budget; the half that is still active is watched in the next segmentation because they are closest to moving up to Loyal. These shares are an initial proposal, not a result calculated from the data. The segmentation is rerun every quarter with an identical pipeline.
+Loyal (1,100 people) is kept with minimal effort on 15% of the budget. A 5% reserve covers measurement. The 2,600 Lost customers get no campaign budget; the half that is still active is watched in the next segmentation because they are closest to moving up to Loyal. These shares are an initial proposal, not a result calculated from the data. Champions and At Risk get equal shares because the data doesn't show which is more profitable; the win-back test result decides how the shares shift next quarter. The segmentation is rerun every quarter with an identical pipeline.
 
 | Segment (as of 2026-03-31) | Customers | Role in the budget | Proposed share | Per head |
 |---|---|---|---|---|
 | Champions | 400 (8.0%) | Non-discount appreciation: early product access, priority service | Rp 60 m (40%) | Rp 150,000 |
-| At Risk | 900 (18.0%) | Win-back test. 180 people (20%) are sent nothing as a comparison | Rp 60 m (40%) | Rp 83,333 per recipient (720) |
+| At Risk | 900 (18.0%) | Win-back test. 180 people (20%) do not receive the win-back message, as a comparison | Rp 60 m (40%) | Rp 83,333 per recipient (720) |
 | Loyal | 1,100 (22.0%) | Kept with minimal effort (routine communication) | Rp 22.5 m (15%) | Rp 20,455 |
 | Lost | 2,600 (52.0%) | No campaign budget | Rp 0 | Rp 0 |
 | Reserve |  | Measuring the test results | Rp 7.5 m (5%) |  |
 
 What I will measure afterwards. This recommendation has no results yet, so I state how we will know. Three measures are set now, before the programs run.
 
-- First, how many of the 900 At Risk customers transact again within one quarter after the test is sent. The result is read against the comparison group that received nothing.
+- First, the difference in the share of customers who transact again within 90 days of the first message being sent, between the 720 recipients and the 180 in the comparison group. The difference is what gets read, not the number who return: while promotions went to all customers, 183 of the 226 At Risk customers as of 2025-12-31 (81%) transacted again the next quarter. This is a historical result with promotions, not a return rate without a campaign. With a planning assumption of a return rate around 81%, a 720:180 split, a two-sided 5% test, and 80% power, the design can only detect a difference of about 8 to 9 percentage points; smaller effects may go undetected.
 - Second, how many of the 400 Champions are still Champions when the segmentation is rerun at the end of the next quarter. This also tests whether the March 2026 surge repeats.
-- Third, the cost per returning customer. This figure only exists once the first measure has been read.
+- Third, the difference in transaction value per customer between recipients and the comparison group, then the cost per additional returning customer. This figure only exists once the first measure has been read.
 
 All three are read on dates set together with the programs, not chosen after the figures are visible.
 
@@ -211,4 +211,4 @@ SELECT
 FROM profil GROUP BY segmen ORDER BY pelanggan DESC
 ```
 
-Rerunning it. The full queries, data files, and decision log are stored at https://drive.google.com/drive/folders/1nfn1i2-QGgt1n8RW9PLb0VgzEM8JM8xP. There are three steps. Load transactions.csv into the transactions table. Run the query above (or 1-Kueri SQL.sql) as it is. Match the count at each cleaning stage against 50,980 to 48,580 to 48,230 to 48,180 to 48,130, and the four segments against 400, 1,100, 900, and 2,600. The reference date is locked as a literal inside the query, so the result is the same whenever it is run. The figures for the monthly pattern, Champions per month, and the two Lost groups are in Section 6 of the query file and in 6-Data Grafik.
+Rerunning it. The full queries, data files, and decision log are stored at https://drive.google.com/drive/folders/1nfn1i2-QGgt1n8RW9PLb0VgzEM8JM8xP. There are three steps. Load transactions.csv into the transactions table. Run the query above (or 1-Kueri SQL.sql) as it is. Match the count at each cleaning stage against 50,980 to 48,580 to 48,230 to 48,180 to 48,130, and the four segments against 400, 1,100, 900, and 2,600. The reference date is locked as a literal inside the query, so the result is the same whenever it is run. The figures for the monthly pattern, Champions per month, and the two Lost groups are in Section 6 of the query file and in 6-Data Grafik. The 12-month window comparison is in Section 7.

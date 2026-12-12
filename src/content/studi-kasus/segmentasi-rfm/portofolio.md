@@ -2,17 +2,17 @@
 
 Studi kasus segmentasi pelanggan di marketplace ritel daring dengan lima kategori produk. Alat: SQL di ClickHouse. Lingkup: 5.000 pelanggan dan 48.130 transaksi bersih dari 50.980 baris mentah. Waktu pengerjaan: 24 jam.
 
-Mochamad Fajri Ilham Nurdin, dikerjakan Oktober 2026. Kueri lengkap dan berkas pemeriksaan: https://drive.google.com/drive/folders/1nfn1i2-QGgt1n8RW9PLb0VgzEM8JM8xP. Surel: mfajriilhamn@gmail.com.
+Mochamad Fajri Ilham Nurdin, dikerjakan Oktober 2026, direvisi Desember 2026. Kueri lengkap dan berkas pemeriksaan: https://drive.google.com/drive/folders/1nfn1i2-QGgt1n8RW9PLb0VgzEM8JM8xP. Surel: mfajriilhamn@gmail.com.
 
 Catatan data: angka di bawah dihitung dari dataset yang dirancang meniru pola transaksi marketplace. Ini bukan data perusahaan sungguhan, dan tidak disajikan sebagai pengalaman kerja di perusahaan mana pun.
 
 ## Ringkasan
 
-Anggaran retensi Rp 150 juta per kuartal sebaiknya tidak dibagi rata. Kuartal lalu promosi dikirim ke semua 5.000 pelanggan; dibagi rata, itu Rp 30.000 per orang. Segmentasi atas 48.130 transaksi bersih menunjukkan 400 Champions (8,0% dari 5.000) memegang 28,7% seluruh nilai transaksi, 3,6 kali porsi seimbangnya. Sementara itu, 900 pelanggan At Risk yang dulu rajin sudah lebih dari satu kuartal tidak bertransaksi. Mereka membawa Rp 2,74 miliar nilai historis (24,7% dari total). Rekomendasinya memusatkan anggaran pada apresiasi untuk Champions dan uji win-back terukur untuk At Risk. Dua pola data membatasi kesimpulan ini: status Champions bertumpu pada lonjakan Maret 2026, dan At Risk terbentuk saat transaksi Januari dan Februari 2026 turun tajam. Seluruh angka per 2026-03-31.
+Anggaran retensi Rp 150 juta per kuartal sebaiknya tidak dibagi rata. Segmentasi RFM atas 48.130 transaksi menunjukkan 400 Champions (8,0% dari 5.000 pelanggan) memegang 28,7% nilai transaksi. 900 pelanggan At Risk, yang dulu rajin tetapi sudah lebih dari satu kuartal tidak bertransaksi, memegang 24,7%. Rekomendasinya memusatkan anggaran pada apresiasi untuk Champions dan uji win-back dengan kelompok pembanding acak untuk At Risk. Dua pola data membatasi kesimpulan ini: status Champions bertumpu pada lonjakan Maret 2026, dan At Risk terbentuk saat transaksi Januari dan Februari 2026 turun tajam. Seluruh angka per 2026-03-31.
 
 ## Kenapa laporan ini ada
 
-Pembagian anggaran kuartal berjalan menunggu keputusan, dan satu orang menanggungnya: pemegang anggaran retensi. Ia harus mempertahankan pembagian itu di depan manajemen, angka demi angka. Pertanyaan paling tajam: kenapa sebagian pelanggan sengaja tidak mendapat apa pun.
+Tim CRM perlu memutuskan pembagian anggaran retensi Rp 150 juta untuk kuartal berjalan, dan pemegang anggaran perlu menjelaskan pembagian itu kepada CMO. Pertanyaan yang paling mungkin muncul: kenapa sebagian pelanggan tidak mendapat anggaran sama sekali. Pembagian rata seperti kuartal lalu memberi Rp 30.000 per pelanggan.
 
 Kuartal sebelumnya promosi dikirim ke semua orang. Laporan campaign mencatat open rate 12% dan redemption voucher 3%. Angka itu konteks dari pemangku kepentingan. Angka itu tidak diverifikasi dari data dan tidak menjadi dasar argumen.
 
@@ -30,7 +30,7 @@ Tiga keputusan ditetapkan tertulis sebelum kueri analisis pertama, masing-masing
 |---|---|---|---|
 | Data mentah | Tabel transaksi, 5 kolom |  | 50.980 |
 | Duplikat persis | Kelima kolom identik | 2.400 | 48.580 |
-| Nilai kosong | TotalValue NULL (pembayaran gagal) | 350 | 48.230 |
+| Nilai kosong | TotalValue kosong (penyebab tidak tercatat) | 350 | 48.230 |
 | Nilai tak positif | TotalValue nol atau negatif | 50 | 48.180 |
 | Tanggal di luar periode | Setelah 2026-03-31 | 50 | 48.130 |
 
@@ -55,7 +55,7 @@ Empat segmen memakai ambang berikut. Cabang dibaca dari atas ke bawah, dan uruta
 
 ## Data
 
-Sumber data hanya satu tabel transaksi. Tabel itu berisi 50.980 baris dan lima kolom: nomor transaksi, pelanggan, tanggal, nilai, dan kategori. Data bersih mencakup Januari 2025 sampai Maret 2026. Data mentah memuat 50 baris bertanggal sampai Desember 2026. Baris itu dikeluarkan.
+Sumber data hanya satu tabel transaksi. Tabel itu berisi 50.980 baris dan lima kolom: nomor transaksi, pelanggan, tanggal, nilai, dan kategori. Data bersih mencakup Januari 2025 sampai Maret 2026. Data mentah memuat 50 baris bertanggal sampai Desember 2026. Baris itu dikeluarkan. Tiga puluh baris bernilai negatif (total Rp 8,86 juta) juga dikeluarkan. Tidak satu pun berpasangan dengan transaksi asli, jadi belum bisa dipastikan sebagai refund; memasukkannya mengubah total nilai 0,08%. Karena itu Rp 11,10 miliar disebut nilai transaksi setelah pembersihan, bukan pendapatan bersih.
 
 Tiga hal tidak ada di tabel: hasil campaign, biaya kanal, dan alasan pelanggan berhenti. Karena itu laporan ini tidak memuat angka ROI atau proyeksi pemulihan.
 
@@ -101,11 +101,11 @@ Konsentrasi nilai nyata, tetapi lebih sedang daripada asumsi umum. 20% pelanggan
 
 Apa yang tergambar: persentase nilai transaksi kumulatif (tegak) yang dipegang pelanggan teratas (mendatar). Garis putus-putus menunjukkan pembagian merata.
 
-Rentang data: 5.000 pelanggan dan Rp 11,10 miliar nilai transaksi bersih, per 2026-03-31.
+Rentang data: 5.000 pelanggan dan Rp 11,10 miliar nilai transaksi setelah pembersihan, per 2026-03-31.
 
 Yang terlihat: kurva merah berada di 28,7% pada 8% pelanggan teratas dan 49,2% pada 20%. Pada 20% pelanggan teratas, kurva berada di bawah 80%.
 
-Ukuran segmen bergantung pada tanggal acuan, tetapi arah rekomendasi tidak. Analisis tiga bulan lebih awal (data dan acuan 2025-12-31) menghasilkan Champions 83, Loyal 2.222, At Risk 226, dan Lost 2.469, dari 5.000 pelanggan. Dari 2.222 Loyal itu, 857 menjadi At Risk pada 2026-03-31. Jumlah itu 95% dari 900 At Risk saat ini. Dugaan saya sebelum menjalankan, bahwa Loyal menyusut, ternyata salah. Saya menghitung efek frekuensi dari riwayat lebih pendek dan melupakan efek recency.
+Ukuran segmen bergantung pada tanggal acuan, tetapi arah rekomendasi tidak. Analisis tiga bulan lebih awal (data dan acuan 2025-12-31) menghasilkan Champions 83, Loyal 2.222, At Risk 226, dan Lost 2.469, dari 5.000 pelanggan. Dari 2.222 Loyal itu, 857 menjadi At Risk pada 2026-03-31. Jumlah itu 95% dari 900 At Risk saat ini. Dugaan saya sebelum menjalankan, bahwa Loyal menyusut, ternyata salah. Saya menghitung efek frekuensi dari riwayat lebih pendek dan melupakan efek recency. Perbandingan ini memakai riwayat 12 bulan untuk acuan Desember dan 15 bulan untuk acuan Maret. Dengan jendela 12 bulan yang sama untuk keduanya, segmen Maret menjadi 377 Champions, 1.117 Loyal, 892 At Risk, dan 2.614 Lost (termasuk 28 pelanggan tanpa transaksi di jendela itu), dan perpindahan Loyal ke At Risk menjadi 850. Ke-857 pelanggan itu tidak memiliki transaksi sepanjang Januari sampai Maret 2026, jadi mereka keluar dari Loyal karena Recency melewati 90 hari. Panjang jendela hanya menentukan apakah mereka masuk At Risk atau Lost: dengan jendela 12 bulan, 850 tetap At Risk dan 7 masuk Lost karena transaksinya di jendela itu kurang dari lima. Angka segmen utama tetap 400, 1.100, 900, dan 2.600; jendela 12 bulan yang sama dipakai khusus untuk menguji perpindahan pelanggan antara dua tanggal acuan.
 
 | Jumlah pelanggan (dari 5.000) | Champions | Loyal | At Risk | Lost |
 |---|---|---|---|---|
@@ -141,23 +141,23 @@ Pertanyaan rapat bergeser. Sebelumnya: berapa besar voucher untuk semua orang. S
 
 Program pertama: apresiasi non-diskon untuk 400 Champions. Mereka bermedian 3 hari sejak transaksi terakhir, jadi aktif tanpa dibayar. Usulan awal porsinya 40% anggaran, Rp 150.000 per orang, lima kali hasil bagi rata.
 
-Program kedua: uji win-back terukur untuk 900 pelanggan At Risk. Sebagian kecil (20%) sengaja tidak dikirimi apa pun sebagai pembanding. Usulan awal porsinya 40% anggaran. Hasil uji menentukan skala kuartal berikutnya.
+Program kedua: uji win-back terukur untuk 900 pelanggan At Risk. Pelanggan dibagi acak: 720 menerima pesan win-back yang sama, dan 180 (20%) tidak menerima pesan win-back sebagai pembanding. Usulan awal porsinya 40% anggaran. Hasil uji menentukan skala kuartal berikutnya.
 
-Loyal (1.100 orang) dijaga minimal dengan 15% anggaran. Cadangan pengukuran 5%. 2.600 pelanggan Lost tidak mendapat anggaran kampanye; separuhnya yang masih aktif dipantau di segmentasi berikutnya karena paling dekat naik ke Loyal. Porsi ini usulan awal, bukan hasil hitungan data. Segmentasi dijalankan ulang tiap kuartal dengan pipeline identik.
+Loyal (1.100 orang) dijaga minimal dengan 15% anggaran. Cadangan pengukuran 5%. 2.600 pelanggan Lost tidak mendapat anggaran kampanye; separuhnya yang masih aktif dipantau di segmentasi berikutnya karena paling dekat naik ke Loyal. Porsi ini usulan awal, bukan hasil hitungan data. Champions dan At Risk mendapat porsi sama karena data belum menunjukkan mana yang lebih menguntungkan; hasil uji win-back yang menggeser porsi kuartal berikutnya. Segmentasi dijalankan ulang tiap kuartal dengan pipeline identik.
 
 | Segmen (per 2026-03-31) | Pelanggan | Peran dalam anggaran | Porsi usulan | Per kepala |
 |---|---|---|---|---|
 | Champions | 400 (8,0%) | Apresiasi non-diskon: akses awal produk, layanan prioritas | Rp 60 jt (40%) | Rp 150.000 |
-| At Risk | 900 (18,0%) | Uji win-back. 180 orang (20%) tidak dikirimi apa pun sebagai pembanding | Rp 60 jt (40%) | Rp 83.333 per penerima (720) |
+| At Risk | 900 (18,0%) | Uji win-back. 180 orang (20%) tidak menerima pesan win-back sebagai pembanding | Rp 60 jt (40%) | Rp 83.333 per penerima (720) |
 | Loyal | 1.100 (22,0%) | Dijaga dengan usaha minimal (komunikasi rutin) | Rp 22,5 jt (15%) | Rp 20.455 |
 | Lost | 2.600 (52,0%) | Tidak mendapat anggaran kampanye | Rp 0 | Rp 0 |
 | Cadangan |  | Pengukuran hasil uji | Rp 7,5 jt (5%) |  |
 
 Yang akan saya ukur sesudahnya. Rekomendasi ini belum punya hasil, jadi saya menyatakan cara mengetahuinya. Tiga ukuran ditetapkan sekarang, sebelum program berjalan.
 
-- Pertama, berapa dari 900 pelanggan At Risk kembali bertransaksi dalam satu kuartal setelah uji dikirim. Hasilnya dibaca terhadap kelompok pembanding tanpa kiriman.
+- Pertama, selisih persentase pelanggan yang kembali bertransaksi dalam 90 hari setelah kiriman pertama, antara 720 penerima dan 180 pembanding. Yang dibaca adalah selisihnya, bukan jumlah yang kembali: saat promosi dikirim ke semua pelanggan, 183 dari 226 At Risk per 2025-12-31 (81%) kembali bertransaksi di kuartal berikutnya. Angka ini hasil historis dengan promosi, bukan tingkat kembali tanpa kampanye. Dengan asumsi perencanaan tingkat kembali sekitar 81%, pembagian 720 dan 180, uji dua sisi 5%, dan daya 80%, rancangan ini baru cukup untuk mendeteksi selisih sekitar 8 sampai 9 poin persentase; efek yang lebih kecil berisiko tidak terdeteksi.
 - Kedua, berapa dari 400 Champions masih Champions saat segmentasi diulang di akhir kuartal berikutnya. Ukuran ini sekaligus menguji apakah lonjakan Maret 2026 berulang.
-- Ketiga, biaya per pelanggan yang kembali. Angka ini baru ada setelah ukuran pertama terbaca.
+- Ketiga, selisih nilai transaksi per pelanggan antara penerima dan pembanding, lalu biaya per pelanggan tambahan yang kembali. Angka ini baru ada setelah ukuran pertama terbaca.
 
 Ketiganya dibaca pada tanggal yang ditetapkan bersama programnya, bukan dipilih setelah angka terlihat.
 
@@ -211,4 +211,4 @@ SELECT
 FROM profil GROUP BY segmen ORDER BY pelanggan DESC
 ```
 
-Menjalankan ulang. Kueri lengkap, berkas data, dan catatan keputusan tersimpan di https://drive.google.com/drive/folders/1nfn1i2-QGgt1n8RW9PLb0VgzEM8JM8xP. Ada tiga langkah. Muat transactions.csv ke tabel transactions. Jalankan kueri di atas (atau 1-Kueri SQL.sql) apa adanya. Cocokkan angka tiap tahap pembersihan dengan 50.980 ke 48.580 ke 48.230 ke 48.180 ke 48.130, dan keempat segmen dengan 400, 1.100, 900, dan 2.600. Tanggal acuan terkunci sebagai literal di dalam kueri, jadi hasilnya sama kapan pun dijalankan. Angka pola bulanan, Champions per bulan, dan dua kelompok Lost ada di Section 6 berkas kueri dan di 6-Data Grafik.
+Menjalankan ulang. Kueri lengkap, berkas data, dan catatan keputusan tersimpan di https://drive.google.com/drive/folders/1nfn1i2-QGgt1n8RW9PLb0VgzEM8JM8xP. Ada tiga langkah. Muat transactions.csv ke tabel transactions. Jalankan kueri di atas (atau 1-Kueri SQL.sql) apa adanya. Cocokkan angka tiap tahap pembersihan dengan 50.980 ke 48.580 ke 48.230 ke 48.180 ke 48.130, dan keempat segmen dengan 400, 1.100, 900, dan 2.600. Tanggal acuan terkunci sebagai literal di dalam kueri, jadi hasilnya sama kapan pun dijalankan. Angka pola bulanan, Champions per bulan, dan dua kelompok Lost ada di Section 6 berkas kueri dan di 6-Data Grafik. Perbandingan jendela 12 bulan ada di Section 7.
