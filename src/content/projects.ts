@@ -284,30 +284,30 @@ const builtInProjects: Project[] = [
     info: [t("SQL", "SQL"), ...windataMeta],
     figure: { src: img("analisis-keranjang", "gambar-1.png"), label: t("Figure 1: times-chance co-occurrence and basket count, 105 product pairs", "Gambar 1: kali lipat kemunculan bersama dan jumlah keranjang, 105 pasangan produk") },
     summary: t(
-      "A beauty e-commerce business was preparing an Rp 80 million bundle campaign. Of 105 product pairs, three qualified as bundles, but most of their buyers already buy both. I rejected the pair with the highest association score because too few customers bought it.",
-      "Sebuah e-commerce kecantikan menyiapkan kampanye bundel Rp 80 juta. Dari 105 pasangan produk, tiga lolos sebagai bundel, tetapi sebagian besar pembelinya sudah membeli keduanya. Pasangan dengan angka hubungan tertinggi saya tolak karena terlalu sedikit pembelinya.",
+      "A beauty e-commerce business was preparing an Rp 80 million bundle campaign. Of 105 product pairs, three qualified as bundles, but most orders holding one product of each pair already hold both. I rejected the pair with the highest association score for the campaign because it appears in too few orders.",
+      "Sebuah e-commerce kecantikan menyiapkan kampanye bundel Rp 80 juta. Dari 105 pasangan produk, tiga lolos sebagai bundel, tetapi sebagian besar order yang memuat salah satu produknya sudah memuat keduanya. Pasangan dengan angka hubungan tertinggi saya tolak untuk kampanye karena terlalu sedikit ordernya.",
     ),
     data: t(
-      "18,815 order-item rows, 3,000 baskets, January 2025 to March 2026. 1,556 rows (8.3%) were dropped: 835 duplicates, 374 with no product code, 200 returns, and 147 free samples.",
-      "18.815 baris item order, 3.000 keranjang, Januari 2025 sampai Maret 2026. Sebanyak 1.556 baris (8,3%) dibuang: 835 duplikat, 374 tanpa kode produk, 200 retur, dan 147 sampel gratis.",
+      "18,815 order-item rows, 3,000 baskets, January 2025 to March 2026. 1,556 rows (8.3%) were dropped: 835 duplicates, 374 with no product code, 200 with negative quantities (likely returns), and 147 priced at zero. There's no customer code, so every figure is per order.",
+      "18.815 baris item order, 3.000 keranjang, Januari 2025 sampai Maret 2026. Sebanyak 1.556 baris (8,3%) dibuang: 835 duplikat, 374 tanpa kode produk, 200 berjumlah negatif (kemungkinan retur), dan 147 berharga nol. Tidak ada kode pelanggan, jadi semua angka dihitung per order.",
     ),
     decisions: [
       t("Baskets are counted from unique products per order. Using raw rows raises the pair count by 14.2%, and unevenly.", "Keranjang dihitung dari produk unik per order. Kalau baris mentah dipakai, jumlah pasangan naik 14,2% dan kenaikannya tidak merata."),
-      t("A pair has to pass three tests at once: more frequent than chance, present in at least 200 baskets, and a significant difference. Ranking by a single measure would put the 146-basket pair first.", "Pasangan harus lolos tiga syarat sekaligus: lebih sering dari kebetulan, ada di minimal 200 keranjang, dan selisihnya signifikan. Mengurutkan dengan satu ukuran saja akan menaruh pasangan 146 keranjang di posisi pertama."),
+      t("A pair has to pass three tests at once: more frequent than chance, present in at least 200 baskets, and a significant difference, also after correcting for 105 tests. Ranking by a single measure would put the 146-basket pair first.", "Pasangan harus lolos tiga syarat sekaligus: lebih sering dari kebetulan, ada di minimal 200 keranjang, dan selisihnya signifikan, juga setelah koreksi untuk 105 uji. Mengurutkan dengan satu ukuran saja akan menaruh pasangan 146 keranjang di posisi pertama."),
       t("The 200-basket threshold was tested from 0 to 1,500. The same three bundles come out for thresholds from 147 to 1,231, and again on the last six months alone.", "Ambang 200 keranjang diuji dari 0 sampai 1.500. Tiga bundel yang sama keluar untuk ambang 147 sampai 1.231, dan juga pada enam bulan terakhir saja."),
     ],
     findings: [
       t("The three bundles appear in 1,231 to 1,395 baskets and occur together 1.41 to 1.68 times more often than chance. Their six products are the six best sellers, with 2.1 to 2.4 baskets holding both for every basket holding one.", "Tiga bundel ada di 1.231 sampai 1.395 keranjang dan muncul bersama 1,41 sampai 1,68 kali lipat dari kebetulan. Keenam produknya enam produk terlaris, dengan 2,1 sampai 2,4 keranjang berisi keduanya untuk tiap keranjang berisi salah satu."),
       t("The rejected pair occurs together 13.46 times more often than chance, but appears in only 146 baskets (4.9%).", "Pasangan yang ditolak muncul bersama 13,46 kali lipat dari kebetulan, tapi hanya ada di 146 keranjang (4,9%)."),
-      t("47 of 105 pairs look associated, but only 4 have a difference too large to be chance.", "47 dari 105 pasangan tampak berhubungan, tapi hanya 4 yang selisihnya terlalu besar untuk kebetulan."),
+      t("47 of 105 pairs look associated, but only 4 have a difference too large to be chance, and all four still pass after the correction for 105 tests.", "47 dari 105 pasangan tampak berhubungan, tapi hanya 4 yang selisihnya terlalu besar untuk kebetulan, dan keempatnya tetap lolos setelah koreksi untuk 105 uji."),
     ],
     recommendation: t(
-      "Run the three bundles as a test with a comparison group, because only the gap between groups shows extra sales. Move the rejected pair to automatic recommendations on the product page, which cost almost nothing.",
-      "Jalankan tiga bundel sebagai uji dengan kelompok pembanding, karena hanya selisih antarkelompok yang menunjukkan penjualan tambahan. Pasangan yang ditolak dipindah ke rekomendasi otomatis di halaman produk, yang biayanya hampir nol.",
+      "Run the three bundles as a test with a comparison group, because only the gap between groups shows extra sales. Move the rejected pair to recommendations on the product page, which cost less per pair than a campaign slot.",
+      "Jalankan tiga bundel sebagai uji dengan kelompok pembanding, karena hanya selisih antarkelompok yang menunjukkan penjualan tambahan. Pasangan yang ditolak dipindah ke rekomendasi di halaman produk, yang biaya per pasangannya lebih kecil daripada slot kampanye.",
     ),
     limits: t(
-      "The data has no promotion results or margins, so the bundles' added sales and profit can't be estimated. Ramadan pair patterns weren't checked separately.",
-      "Data tidak memuat hasil promosi atau margin, jadi tambahan penjualan dan untung bundel tidak bisa diperkirakan. Pola pasangan selama Ramadan belum diperiksa terpisah.",
+      "The data has no promotion results or margins, so the bundles' added sales and profit can't be estimated. The equal budget per bundle is my assumption, and the last-six-months check overlaps the full data. Ramadan pair patterns weren't checked separately.",
+      "Data tidak memuat hasil promosi atau margin, jadi tambahan penjualan dan untung bundel tidak bisa diperkirakan. Anggaran yang sama per bundel adalah asumsi saya, dan uji enam bulan terakhir masih bagian dari data penuh. Pola pasangan selama Ramadan belum diperiksa terpisah.",
     ),
     files: [
       {
@@ -734,7 +734,7 @@ const builtInProjects: Project[] = [
     tools: ["SQL"],
     category: "data",
     title: t("8% of customers hold 28.7% of value, yet the retention budget is split evenly", "8% pelanggan memegang 28,7% nilai, tapi anggaran retensi dibagi rata"),
-    sentence: t("RFM segmentation in SQL to guide the allocation of a quarterly Rp 150 million retention budget", "Segmentasi RFM dengan SQL untuk memutuskan ke mana anggaran retensi Rp 150 juta per kuartal dipusatkan"),
+    sentence: t("RFM segmentation in SQL to guide the allocation of a quarterly retention budget of Rp 150 million", "Segmentasi RFM dengan SQL untuk memutuskan ke mana anggaran retensi Rp 150 juta per kuartal dipusatkan"),
     tags: [tag.sql, tag.customerAnalytics, tag.customerSegmentation],
     info: [t("SQL", "SQL"), ...windataMeta],
     figure: { src: img("segmentasi-rfm", "gambar-1.png"), label: t("Figure 1: customer share and value share by segment", "Gambar 1: pangsa pelanggan dan pangsa nilai per segmen") },
@@ -781,14 +781,14 @@ const builtInProjects: Project[] = [
     field: field.product,
     tools: ["SQL"],
     category: "data",
-    title: t("Phone verification holds back 6,730 of 14,874 sign-ups", "Verifikasi nomor telepon menahan 6.730 dari 14.874 pendaftar"),
+    title: t("Phone verification holds back 6,787 of 14,874 sign-ups", "Verifikasi nomor telepon menahan 6.787 dari 14.874 pendaftar"),
     sentence: t("A five-stage onboarding funnel to pick the first fix", "Funnel onboarding lima tahap untuk menentukan perbaikan pertama"),
     tags: [tag.sql, tag.funnel, tag.cohort],
     info: [t("SQL", "SQL"), ...windataMeta],
     figure: { src: img("analisis-funnel", "gambar-1.png"), label: t("Figure 1: users at each funnel stage, and those who don't reach the next", "Gambar 1: pengguna di tiap tahap funnel, dan yang tidak sampai ke tahap berikutnya") },
     summary: t(
-      "A super-app knew its total conversion was 19.88%, but not at which stage new users were lost. A five-stage funnel shows the phone verification step loses 45.25% of sign-ups. The difference between platforms at that step is too small to split the fix by.",
-      "Sebuah super-app tahu konversi totalnya 19,88%, tapi tidak tahu di tahap mana pengguna baru hilang. Funnel lima tahap menunjukkan langkah verifikasi telepon kehilangan 45,25% pendaftar. Selisih antarplatform di langkah itu terlalu kecil untuk memecah perbaikannya.",
+      "A super-app knew its total conversion was 19.88%, but not at which stage new users were lost. A five-stage funnel shows the phone verification step loses 45.63% of sign-ups. The difference between platforms at that step is too small to split the fix by.",
+      "Sebuah super-app tahu konversi totalnya 19,88%, tapi tidak tahu di tahap mana pengguna baru hilang. Funnel lima tahap menunjukkan langkah verifikasi telepon kehilangan 45,63% pendaftar. Selisih antarplatform di langkah itu terlalu kecil untuk memecah perbaikannya.",
     ),
     data: t(
       "80,000 event rows from 20,000 users, 76,204 clean. Dropped: 3,150 duplicate rows, 500 with no event name, and 146 timestamped after the end of the data.",
@@ -796,17 +796,17 @@ const builtInProjects: Project[] = [
     ),
     decisions: [
       t("People are counted, once per stage. Counting rows inflates the first stage by 4.32%.", "Yang dihitung adalah orang, sekali per tahap. Kalau baris yang dihitung, tahap pertama membengkak 4,32%."),
-      t("Each step's conversion is measured against the stage directly before it.", "Konversi tiap langkah dihitung terhadap tahap tepat sebelumnya."),
+      t("Each step's conversion is measured against the stage directly before it, counting only users recorded at both stages.", "Konversi tiap langkah dihitung terhadap tahap tepat sebelumnya, hanya dari pengguna yang tercatat di kedua tahap."),
       t("The recent-period test uses a cohort of new visitors since 1 October 2025. Cutting by date was rejected because it produced 126.87% conversion.", "Uji periode terbaru memakai kohort pengunjung baru sejak 1 Oktober 2025. Potongan per tanggal ditolak karena menghasilkan konversi 126,87%."),
     ],
     findings: [
-      t("Verification loses 6,730 of 14,874 sign-ups, more than the last two steps combined. The other three steps lose 25.43% to 30.60%.", "Verifikasi kehilangan 6.730 dari 14.874 pendaftar, lebih banyak dari dua langkah terakhir digabung. Tiga langkah lain kehilangan 25,43% sampai 30,60%."),
-      t("Verification conversion by platform is 53.46% to 55.28%. The 1.82-point gap can't yet be told apart from chance (z 1.59).", "Konversi verifikasi per platform 53,46% sampai 55,28%. Selisih 1,82 poin belum bisa dibedakan dari kebetulan (z 1,59)."),
+      t("Verification loses 6,787 of 14,874 sign-ups, more than the last two steps combined. The other three steps lose 25.67% to 30.98%.", "Verifikasi kehilangan 6.787 dari 14.874 pendaftar, lebih banyak dari dua langkah terakhir digabung. Tiga langkah lain kehilangan 25,67% sampai 30,98%."),
+      t("Verification conversion by platform is 53.46% to 55.28%. The 1.82-point gap can't yet be told apart from chance (z 1.59), and platform is recorded per stage.", "Konversi verifikasi per platform 53,46% sampai 55,28%. Selisih 1,82 poin belum bisa dibedakan dari kebetulan (z 1,59), dan platform dicatat per tahap."),
       t("159 stage records skip the previous stage, and some first-visit timestamps look defective, so event logging isn't clean yet.", "159 catatan melompati tahap sebelumnya, dan sebagian stempel kunjungan pertama tampak cacat, jadi pencatatan peristiwanya belum bersih."),
     ],
     recommendation: t(
-      "One fix at the verification step for all platforms. Audit the logging first, starting with the code-delivery records, then run the fix as a test with a comparison group. Baseline to track: 54.37% verification conversion.",
-      "Satu perbaikan di langkah verifikasi untuk semua platform. Audit pencatatan dulu, dimulai dari catatan pengiriman kode, lalu jalankan perbaikannya sebagai uji dengan kelompok pembanding. Nilai awal yang dipantau: konversi verifikasi 54,37%.",
+      "One queue at the verification step for all platforms. Start with an audit from sources outside the event table (server verification logs, code delivery rate, resend and wait times, time zones), then test the change with a comparison group assigned randomly per user at sign-up. Baseline to track: 54.37% verification conversion.",
+      "Satu antrean di langkah verifikasi untuk semua platform. Mulai dengan audit dari sumber di luar tabel peristiwa (log verifikasi di server, tingkat terkirim kode, waktu tunggu dan kirim ulang, zona waktu), lalu uji perubahannya dengan kelompok pembanding yang dibagi acak per pengguna saat mendaftar. Nilai awal yang dipantau: konversi verifikasi 54,37%.",
     ),
     limits: t(
       "There are no records of verification codes being sent and no experiment data, so the cause and size of any improvement can't be estimated yet. New visitors per month fell 37% from October 2025.",
@@ -831,8 +831,8 @@ const builtInProjects: Project[] = [
     info: [t("SQL", "SQL"), ...windataMeta],
     figure: { src: img("deteksi-kecurangan", "gambar-3.png"), label: t("Figure 3: users touched at three threshold positions", "Gambar 3: pengguna yang tersentuh pada tiga posisi ambang") },
     summary: t(
-      "A digital wallet's risk team can only review 200 cases a day. Four behavioral signals produce a queue of 1,395 transactions belonging to 56 users over 15 months. At full volume that becomes about 705 transactions from about 108 users a day, which only fits if reviewed by user. Lowering the threshold would touch 2,581 people without adding a single check.",
-      "Tim risiko dompet digital hanya sanggup meninjau 200 kasus sehari. Empat isyarat perilaku menghasilkan antrean 1.395 transaksi milik 56 pengguna selama 15 bulan. Pada volume penuh itu menjadi sekitar 705 transaksi dari sekitar 108 pengguna sehari, yang hanya muat kalau ditinjau per pengguna. Menurunkan ambang akan menyentuh 2.581 orang tanpa menambah satu pemeriksaan pun.",
+      "A digital wallet's risk team can only review 200 cases a day. Four behavioral signals produce a queue of 1,395 transactions belonging to 56 users over 15 months. If full volume comes from 230 times more users with the same pattern, that averages about 705 transactions or 108 user-day cases a day, which only stays under capacity if reviewed by user. Lowering the threshold would touch 2,581 people without adding a single check.",
+      "Tim risiko dompet digital hanya sanggup meninjau 200 kasus sehari. Empat isyarat perilaku menghasilkan antrean 1.395 transaksi milik 56 pengguna selama 15 bulan. Kalau volume penuh berasal dari pengguna yang bertambah 230 kali dengan pola yang sama, rata-ratanya sekitar 705 transaksi atau 108 kasus pengguna-hari sehari, yang hanya di bawah kapasitas kalau ditinjau per pengguna. Menurunkan ambang akan menyentuh 2.581 orang tanpa menambah satu pemeriksaan pun.",
     ),
     data: t(
       "101,039 transaction rows from 8,000 users, 98,897 clean. Dropped: 1,200 copies, 148 timestamped after the end of the period, and 794 refunds kept separately.",
@@ -850,12 +850,12 @@ const builtInProjects: Project[] = [
       t("1,474 of 1,616 amount signals occurred from November 2025 to March 2026, all on transactions above Rp 2 million.", "1.474 dari 1.616 isyarat jumlah terjadi November 2025 sampai Maret 2026, semuanya pada transaksi di atas Rp 2 juta."),
     ],
     recommendation: t(
-      "Review by user, one person one case carrying earlier results. Record every review outcome as a label from day one, plus 20 random transactions a day from outside the queue. Don't change thresholds before labels are collected, and don't use this list to freeze accounts automatically.",
-      "Tinjau per pengguna, satu orang satu kasus yang membawa hasil tinjauan sebelumnya. Catat hasil tiap tinjauan sebagai label sejak hari pertama, ditambah 20 transaksi acak sehari dari luar antrean. Jangan ubah ambang sebelum label terkumpul, dan jangan pakai daftar ini untuk menahan akun otomatis.",
+      "Review by user, one case per person per day, moving to one active case across days once case status is recorded. Record every review outcome as a label from day one, plus 20 random transactions a day from outside the queue. Don't change thresholds before labels are collected, and don't use this list to freeze accounts automatically.",
+      "Tinjau per pengguna, satu kasus per orang per hari, lalu pindah ke satu kasus aktif lintas hari begitu status kasus dicatat. Catat hasil tiap tinjauan sebagai label sejak hari pertama, ditambah 20 transaksi acak sehari dari luar antrean. Jangan ubah ambang sebelum label terkumpul, dan jangan pakai daftar ini untuk menahan akun otomatis.",
     ),
     limits: t(
-      "The queue's accuracy can't be calculated yet because there are no human review outcomes. Full-volume figures are scaled up from a dataset about 1/230 of daily volume.",
-      "Ketepatan antrean belum bisa dihitung karena belum ada hasil tinjauan manusia. Angka volume penuh adalah hasil perkalian dari dataset yang kira-kira 1/230 volume harian.",
+      "The queue's accuracy can't be calculated yet because there are no human review outcomes. Full-volume figures are scaled up from a dataset about 1/230 of daily volume. Three query fixes from the December 2026 review were written but not run because the raw data is no longer available.",
+      "Ketepatan antrean belum bisa dihitung karena belum ada hasil tinjauan manusia. Angka volume penuh adalah hasil perkalian dari dataset yang kira-kira 1/230 volume harian. Tiga perbaikan kueri dari review Desember 2026 sudah ditulis tetapi belum dijalankan karena data mentah tidak lagi tersedia.",
     ),
     files: [
       { label: t("CASE 11 folder", "Folder CASE 11"), href: "https://drive.google.com/drive/folders/1dNayzpUA-FOX7Diu8NGoEzT-vdKCQ91R", note: folderNote("decision memo, decision log, and SQL queries", "memo keputusan, catatan keputusan, dan kueri SQL") },
@@ -870,14 +870,14 @@ const builtInProjects: Project[] = [
     field: field.supplyChain,
     tools: ["SQL"],
     category: "data",
-    title: t("Three high-volume routes account for 34.77% of late-delivery penalties", "Tiga jalur bervolume besar menyumbang 34,77% denda keterlambatan"),
-    sentence: t("Finding the source of late-delivery penalties at a courier company", "Mencari sumber denda keterlambatan di perusahaan pengiriman"),
+    title: t("Late-delivery penalties follow volume: three Jakarta routes account for 34.99% of shipments and 34.77% of penalties", "Denda keterlambatan mengikuti volume: tiga jalur Jakarta memegang 34,99% kiriman dan 34,77% denda"),
+    sentence: t("SQL analysis of 22,614 shipments to prioritize limited improvement capacity", "Analisis SQL atas 22.614 kiriman untuk memprioritaskan kapasitas perbaikan yang terbatas"),
     tags: [tag.sql, tag.stats, tag.supplyChain],
     info: [t("SQL", "SQL"), ...windataMeta],
     figure: { src: img("rantai-pasok", "gambar-1.png"), label: t("Figure 1: the period's penalties by route", "Gambar 1: denda periode per jalur") },
     summary: t(
-      "An intercity delivery company pays an Rp 50,000 penalty for every late parcel. Penalties pile up on three high-volume routes out of Jakarta, whose on-time rates sit around the company average. So the improvement priority is taken from volume.",
-      "Perusahaan pengiriman antarkota membayar denda Rp 50.000 untuk tiap paket yang terlambat. Denda terkumpul di tiga jalur bervolume besar dari Jakarta, yang ketepatannya di sekitar rata-rata perusahaan. Prioritas perbaikan karena itu diambil dari volume.",
+      "An intercity delivery company pays an Rp 50,000 penalty for every parcel that arrives after its promised date. Three Jakarta routes account for 34.99% of shipments and 34.77% of penalties, while keeping on-time rates close to the company average. Their penalty totals are driven by shipment volume, not by unusually poor on-time performance. So the improvement priority is taken from volume.",
+      "Perusahaan pengiriman antarkota membayar denda Rp 50.000 untuk tiap paket yang tiba melewati janjinya. Tiga jalur dari Jakarta memegang 34,99% kiriman dan 34,77% denda, dengan ketepatan di sekitar rata-rata perusahaan. Total denda mereka didorong volume kiriman, dan data tidak menunjukkan ketepatan ketiganya lebih buruk dari jalur lain. Prioritas perbaikan karena itu diambil dari volume.",
     ),
     data: t(
       "25,800 shipment rows over 15 months, 24,740 valid shipments. 2,126 shipments had no arrival date yet and were kept separate, so 22,614 shipments were measured.",
@@ -886,24 +886,24 @@ const builtInProjects: Project[] = [
     decisions: [
       t("Late means arriving after that shipment's own promised date. A single travel-time limit for all routes was rejected because route distances differ.", "Terlambat berarti tiba setelah tanggal janji kiriman itu sendiri. Satu batas lama perjalanan untuk semua jalur ditolak karena jarak antarjalur berbeda."),
       t("Shipments not yet delivered were kept separate, not counted as late.", "Kiriman yang belum tiba dipisahkan, tidak dihitung terlambat."),
-      t("Couriers are only rated with at least 30 shipments, and every figure comes with a 95% confidence interval.", "Kurir baru dinilai kalau punya minimal 30 kiriman, dan setiap angka disertai selang kepercayaan 95%."),
+      t("Couriers are only rated with at least 30 shipments. Because the bottom ten were picked from 500 couriers, each courier's 95% confidence interval is read as the width of uncertainty, not as evidence of poor performance.", "Kurir baru dinilai kalau punya minimal 30 kiriman. Karena sepuluh terbawah dipilih dari 500 kurir, selang kepercayaan 95% tiap kurir dibaca sebagai lebar ketidakpastian, tidak sebagai bukti kinerja buruk."),
     ],
     findings: [
       t("1,809 late shipments, 92.00% on time, Rp 90.45 million in total penalties.", "1.809 kiriman terlambat, ketepatan 92,00%, total denda Rp 90,45 juta."),
-      t("All fifteen routes sit between 90.32% and 92.86%. That range can't be told apart from chance (p = 0.62), and neither can pickup days (p = 0.87).", "Kelima belas jalur berada di 90,32% sampai 92,86%. Rentang ini tidak bisa dibedakan dari kebetulan (p = 0,62), begitu juga hari pengambilan (p = 0,87)."),
-      t("The lowest courier recorded 78.57% from 42 shipments, but its confidence interval is 64.06% to 88.29%. As a group, the bottom ten couriers are at 81.53%.", "Kurir terendah tercatat 78,57% dari 42 kiriman, tapi selang kepercayaannya 64,06% sampai 88,29%. Sebagai kelompok, sepuluh kurir terbawah 81,53%."),
+      t("All fifteen routes sit between 90.32% and 92.86%. A chi-square test found no evidence of a difference between routes (p = 0.62), so the on-time ranking can't decide which route to work on first. Pickup days also showed no evidence of a difference (p = 0.87), with an observed gap of 0.97 percentage points. A two-proportion test between two days of about 3,200 shipments each, at an 8.00% late rate, 5% two-sided significance and 80% power, could detect a gap of about 1.9 points.", "Kelima belas jalur berada di 90,32% sampai 92,86%. Uji chi-kuadrat tidak menemukan bukti perbedaan antarjalur (p = 0,62), jadi peringkat ketepatan tidak bisa dipakai menentukan jalur mana yang dikerjakan dulu. Hari pengambilan juga tidak menunjukkan bukti perbedaan (p = 0,87), dengan selisih tercatat 0,97 poin. Uji dua proporsi antara dua hari dengan sekitar 3.200 kiriman masing-masing, laju keterlambatan 8,00%, taraf 5% dua sisi, dan daya uji 80% bisa menangkap selisih sekitar 1,9 poin."),
+      t("The bottom ten couriers recorded 78.57% to 82.93%. In 20,000 simulations of 500 couriers sharing the same late rate, all ten observed on-time rates fall within, or at the edge of, the central 95% simulation range for their respective ranks, so the ranking alone does not show that they perform worse. The sharp jump from 82.93% for the 10th courier to 91.30% for the 11th does not fit the simulation: none of the 20,000 simulations put the 11th courier above 86%, and every one left more than 140 couriers between those two figures, where the data has none. The unusually large gap warrants a review of recording practices and operational differences across couriers.", "Sepuluh kurir terbawah tercatat 78,57% sampai 82,93%. Dalam 20.000 simulasi 500 kurir dengan laju keterlambatan yang sama, tiap angka tercatat berada di dalam, atau tepat di batas, rentang 95% tengah simulasi untuk peringkatnya, jadi peringkat saja belum menunjukkan mereka berkinerja lebih buruk. Lompatan dari 82,93% di kurir ke-10 ke 91,30% di kurir ke-11 tidak cocok dengan simulasi: tidak satu pun dari 20.000 simulasi menaruh kurir ke-11 di atas 86%, dan setiap simulasi menyisakan lebih dari 140 kurir di antara kedua angka itu, sedangkan datanya tidak punya satu pun. Celah ini perlu diperiksa, baik cara keterlambatan dicatat per kurir maupun perbedaan operasional antarkurir."),
       t("2,113 shipments without an arrival date are already past their promise by 222 days on average. If they all arrived late, on-time delivery would be 84.14%.", "2.113 kiriman tanpa tanggal tiba sudah lewat janji rata-rata 222 hari. Kalau semuanya ternyata tiba terlambat, ketepatan menjadi 84,14%."),
     ],
     recommendation: t(
-      "Focus improvement on the three Jakarta routes. If all three reach 97%, penalties drop by Rp 19.55 million. Review the bottom ten couriers as a group. Check the physical status of the 2,113 undelivered shipments already past their promised date, and start recording the reason for every delay.",
-      "Fokus perbaikan di tiga jalur Jakarta. Kalau ketiganya mencapai 97%, denda turun Rp 19,55 juta. Tinjau sepuluh kurir terbawah sebagai kelompok. Cek status fisik 2.113 kiriman belum tiba yang sudah lewat tanggal janji, dan mulai catat alasan setiap keterlambatan.",
+      "Before allocating improvement resources, retrieve the latest operational records to establish how the 2,113 overdue shipments are distributed across routes and verify their physical status. The analysis dataset can't answer this. If they don't pile up on one route, direct improvement at the three Jakarta routes in three steps: audit the causes, run a pilot, then measure on-time rate and cost. As a scenario, if all three reach 97%, penalties could decrease by Rp 19.55 million, before the cost of the improvement. The bottom ten couriers go on a check list, with no individual judgment. Start recording the reason for every delay.",
+      "Sebelum sumber daya perbaikan dialokasikan, ambil catatan operasional terbaru untuk melihat sebaran 2.113 kiriman yang sudah lewat janji per jalur dan memastikan status fisiknya. Dataset analisis ini tidak bisa menjawabnya. Kalau kelompok itu tidak menumpuk di satu jalur, arahkan perbaikan ke tiga jalur Jakarta dalam tiga tahap: audit penyebab, pilot, lalu ukur ketepatan dan biayanya. Sebagai skenario, kalau ketiganya mencapai 97%, denda bisa turun Rp 19,55 juta, sebelum biaya perbaikan. Sepuluh kurir terbawah masuk daftar periksa, tanpa penilaian perorangan. Mulai catat alasan setiap keterlambatan.",
     ),
     limits: t(
-      "There's no delay-cause column, so this analysis shows where delays pile up, not why. The 97% target comes from outside the data.",
-      "Tidak ada kolom penyebab keterlambatan, jadi analisis ini menunjukkan di mana keterlambatan terkumpul, belum kenapa. Target 97% diambil dari luar data.",
+      "There's no delay-cause column, so this analysis shows where delays pile up, not why. No route has ever recorded 97% (the highest is 92.86%). The spread of undelivered shipments by route hasn't been calculated; Makassar to Pontianak would only overtake Jakarta to Bandung if it held about 448 of the 2,113, five times its share of volume.",
+      "Tidak ada kolom penyebab keterlambatan, jadi analisis ini menunjukkan di mana keterlambatan terkumpul, belum kenapa. Target 97% belum pernah tercatat di jalur mana pun (tertinggi 92,86%). Sebaran kiriman belum tiba per jalur belum dihitung; Makassar ke Pontianak baru menyalip Jakarta ke Bandung kalau menampung sekitar 448 dari 2.113, lima kali porsi volumenya.",
     ),
     files: [
-      { label: t("CASE 12 folder", "Folder CASE 12"), href: "https://drive.google.com/drive/folders/1z1ksCqZQyWMhGfFgOlkHnpAUVc1-hwCC", note: folderNote("decision memo, data reconciliation, query results, and SQL queries", "memo keputusan, rekonsiliasi data, hasil kueri, dan kueri SQL") },
+      { label: t("CASE 12 folder", "Folder CASE 12"), href: "https://drive.google.com/drive/folders/1z1ksCqZQyWMhGfFgOlkHnpAUVc1-hwCC", note: folderNote("decision memo, data reconciliation, query results, portfolio, and SQL queries", "memo keputusan, rekonsiliasi data, hasil kueri, portofolio, dan kueri SQL") },
     ],
   },
   {

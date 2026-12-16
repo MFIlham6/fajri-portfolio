@@ -1,6 +1,6 @@
-**Late-delivery penalties follow volume: three Jakarta routes hold 34.99% of shipments and 34.77% of penalties**
+**Late-delivery penalties follow volume: three Jakarta routes account for 34.99% of shipments and 34.77% of penalties**
 
-Mochamad Fajri Ilham Nurdin, completed October 2026, queries and check files: Google Drive folder, mfajriilhamn@gmail.com
+Mochamad Fajri Ilham Nurdin, completed October 2026, revised December 2026, queries and check files: Google Drive folder, mfajriilhamn@gmail.com
 
 Disclaimer: the company and its data are fictional. This work is a practice case study and is not presented as work experience at any company.
 
@@ -35,9 +35,9 @@ Cleaning runs in four stages. Each stage records how many rows leave and whether
 ## Findings
 
 1. Penalties follow volume. Of 22,614 shipments recorded as arrived, 1,809 arrived after their promise, so on-time delivery is 92.00%. Three routes out of Jakarta hold 34.99% of shipments and account for 34.77% of the period's penalties, with 245, 217, and 167 late shipments out of 3,141, 2,687, and 2,085. Their on-time rates are 91.92% to 92.20%, around the company average. The improvement priority is therefore taken from volume, for reach: improving the biggest routes touches the most shipments.
-2. No route performs far differently from the others. All fifteen routes sit within a 2.53-point range, from 90.32% to 92.86%, with 906 to 3,141 shipments per route. A chi-square test across the fifteen routes gives p = 0.62, so this range can't be told apart from chance, and the on-time ranking can't be used to decide which route to work on first.
-3. The courier ranking can't yet be used to pass judgment on anyone. The courier with the lowest on-time rate recorded 78.57% from 42 shipments, with a 95% confidence interval of 64.06% to 88.29%, and that interval overlaps the intervals of the nine couriers above it. As a group, the bottom ten couriers do differ from the rest: they recorded 78.57% to 82.93%, the 11th courier is already at 91.30%, and there isn't a single courier between those two figures. The ten hold 406 shipments at 81.53% on time and are worth reviewing together.
-4. No pickup day falls behind by 2 points or more. The best and worst days differ by 0.97 points, from 91.50% to 92.47%, over 3,145 to 3,283 shipments per day. A chi-square test gives p = 0.87, and at that volume a gap of about 2 points would show. Rescheduling pickups therefore doesn't promise lower penalties.
+2. The data shows no route performing differently from the others. All fifteen routes sit within a 2.53-point range, from 90.32% to 92.86%, with 906 to 3,141 shipments per route. A chi-square test across the fifteen routes gives p = 0.62, so the test found no evidence of a difference between routes, and the on-time ranking can't be used to decide which route to work on first.
+3. The courier ranking can't yet be used to pass judgment on anyone. The courier with the lowest on-time rate recorded 78.57% from 42 shipments, with a 95% confidence interval of 64.06% to 88.29%, and that interval overlaps the intervals of the nine couriers above it. The bottom ten couriers recorded 78.57% to 82.93%. In 20,000 simulations of 500 couriers sharing the same late rate, all ten observed on-time rates fall within, or at the edge of, the central 95% simulation range for their respective ranks, so the ranking alone does not show that they perform worse. These ranges are per rank, not a joint range for all ten at once. The ten hold 406 shipments at 81.53% on time and belong on an operational check list. What doesn't fit the simulation is the jump to the 11th courier at 91.30%: none of the simulations put the 11th courier above 86%, and every one left more than 140 couriers between 82.93% and 91.30%, where the data has none. The gap warrants a review of both how delays are recorded per courier and operational differences across couriers.
+4. No pickup day falls behind by 2 points or more. The best and worst days differ by 0.97 points, from 91.50% to 92.47%, over 3,145 to 3,283 shipments per day. A chi-square test gives p = 0.87, and at that volume a gap of about 2 points would show. This aggregate data therefore gives no basis for changing the pickup schedule.
 
 **Figure 1. Where the period's penalties come from**
 
@@ -67,7 +67,7 @@ What it shows. The Wilson 95% confidence interval for the on-time rate of the bo
 
 Data range. 500 couriers, 33 to 52 shipments per courier, same period.
 
-What to notice. The upper bound of all ten intervals is below 92.00%, the company-wide on-time rate, and the ten overlap each other. The horizontal axis starts at 60%, and that cut is written in the axis title. Supports finding 3.
+What to notice. The ten intervals are wide, about 20 to 24 points, and overlap each other. Because the ten were picked as the lowest of 500 couriers, these intervals show the width of uncertainty, not evidence that each courier is worse than the company. The horizontal axis starts at 60%, and that cut is written in the axis title. Supports finding 3.
 
 **Figure 4. On-time rate by pickup day**
 
@@ -81,15 +81,15 @@ What to notice. All seven bars are almost the same height. Cutting the axis at 9
 
 ## Proposal
 
-Direct improvement at the three highest-volume routes. If all three reach 97% on time, the period's penalties fall by Rp 19,550,000. If all fifteen routes reached it, the drop would be Rp 56,400,000, so three routes alone cover 34.66% of what's available. The 97% target comes from outside the data: the highest on-time rate ever recorded on any route is 92.86%. The rupiah here are at data scale, an average of 54 shipments a day. If this data is a sample of a volume of about 10,000 shipments a day, the three-route saving equals about Rp 7.9 million a day. Review the bottom ten couriers as one group, and don't use the ranking to judge individuals. Start recording a reason for every shipment that misses, because without that record the question of cause can never be answered from this data.
+First check how the 2,113 shipments already past their promise are spread across routes (see Outside the calculation). If they don't pile up on one route, direct improvement at the three highest-volume routes in three steps: audit the causes of delay, run a pilot, then measure on-time rate and cost before setting a target. As a potential scenario, if all three reach 97% on time, the period's penalties fall by Rp 19,550,000. If all fifteen routes reached it, the drop would be Rp 56,400,000, so three routes alone cover 34.66% of what's available. The 97% target comes from outside the data: the highest on-time rate ever recorded on any route is 92.86%. That figure is a penalty reduction before the cost of improvement, so an improvement costing more than Rp 19,550,000 loses money under this scenario. The rupiah here are at data scale, an average of 54 shipments a day. If this data is a sample of a volume of about 10,000 shipments a day, the three-route saving equals about Rp 7.9 million a day. Put the bottom ten couriers on a check list, and don't use the ranking to judge individuals. Start recording a reason for every shipment that misses, because without that record the question of cause can never be answered from this data.
 
-Three things changed because of this work. The priority order moved from performance ranking to volume. Rescheduling pickups was crossed off the improvement list. The plan to use the courier ranking to judge people was postponed, with a reason given in numbers.
+Three things changed because of this work. The priority order moved from performance ranking to volume. Rescheduling pickups stayed off the improvement list because the data gives no basis for it. The plan to use the courier ranking to judge people was postponed, with a reason given in numbers.
 
 ## Outside the calculation
 
 2,126 shipments had no arrival date when the data was closed and are not in any of the counts above. Of these, 2,113 were already past their promised date on 31 March 2026, by 222.0 days on average. This figure is not added to the 1,809 and not multiplied by the penalty.
 
-This group turns out not to be in transit. Shipments without an arrival date are spread evenly across all fifteen pickup months, 117 to 163 a month, and 1,951 are more than 30 days past their promise. The data can't tell lost goods apart from arrival scans that weren't recorded, so their physical status needs checking before any figure is recalculated. This group is also larger than the recorded delays: 2,126 shipments are 8.59% of valid shipments, while the late ones are 7.31%. The 92.00% on-time rate therefore only applies to shipments recorded as arrived. If the 2,113 shipments past their promise turn out to have arrived late, the overall on-time rate is 84.14%, and if all 2,126 arrived on time without being recorded, 92.69%. This group's spread by route hasn't been calculated yet. If it piles up on particular routes, the penalty order could change.
+This group turns out not to be in transit. Shipments without an arrival date are spread evenly across all fifteen pickup months, 117 to 163 a month, and 1,951 are more than 30 days past their promise. The data can't tell lost goods apart from arrival scans that weren't recorded, so their physical status needs checking before any figure is recalculated. This group is also larger than the recorded delays: 2,126 shipments are 8.59% of valid shipments, while the late ones are 7.31%. The 92.00% on-time rate therefore only applies to shipments recorded as arrived. If the 2,113 shipments past their promise turn out to have arrived late, the overall on-time rate is 84.14%, and if all 2,126 arrived on time without being recorded, 92.69%. This group's spread by route hasn't been calculated, and the raw data is no longer available. If it were spread by volume, the three Jakarta routes would hold about 739 of the 2,113. Makassar to Pontianak, with 4.11% of shipments, would only overtake Jakarta to Bandung in penalties if it held about 448 (21%), five times its share of volume.
 
 **Figure 5. Shipments without an arrival date by pickup month**
 
@@ -196,7 +196,7 @@ In this cut (4,401 measured shipments, 387 late, 91.21% on time), the three Jaka
 
 ## Query that was run
 
-The full pipeline with a comment at each decision. The file 1-Kueri SQL.sql in the Drive folder holds 14 statements that were rerun on ClickHouse and produce the figures on this page. Its revision adds one query that hasn't been run yet, the spread of shipments without an arrival date by route.
+The full pipeline with a comment at each decision. The file 1-Kueri SQL.sql in the Drive folder holds 14 statements that were rerun on ClickHouse and produce the figures on this page. Its revision adds one query that hasn't been run yet, the spread of shipments without an arrival date by route. The December 2026 revision adds a lower pickup-date bound of 1 January 2025. Results don't change, because there are no valid shipments before that date.
 
 ```sql
 WITH kiriman_bernomor AS (
@@ -221,6 +221,7 @@ kiriman_sah AS (
     SELECT *
     FROM kiriman_bernomor
     WHERE urutan = 1
+      AND toDate(PickupDate) >= toDate('2025-01-01')
       AND toDate(PickupDate) <= toDate('2026-03-31')
       AND Weight_kg > 0
 ),

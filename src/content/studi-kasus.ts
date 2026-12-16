@@ -107,10 +107,10 @@ export const studiKasus: CaseStudy[] = [
   {
     no: 10,
     slug: "analisis-funnel",
-    title: "Verifikasi telepon menahan 6.730 dari 14.874 pendaftar, dan selisih antarplatform terlalu kecil untuk memecah perbaikannya",
-    titleEn: "Phone verification holds back 6,730 of 14,874 sign-ups, and the gap between platforms is too small to split the fix by platform",
+    title: "Verifikasi telepon menahan 6.787 dari 14.874 pendaftar, dan selisih antarplatform terlalu kecil untuk memecah perbaikannya",
+    titleEn: "Phone verification holds back 6,787 of 14,874 sign-ups, and the gap between platforms is too small to split the fix by platform",
     summary:
-      "Langkah verifikasi telepon kehilangan 45,25% pendaftar di ketiga platform, dan selisih antarplatform 1,82 poin belum bisa dibedakan dari kebetulan; satu perbaikan untuk semua platform, diuji sesudah audit pencatatan.",
+      "Langkah verifikasi telepon kehilangan 45,63% pendaftar di ketiga platform, dan selisih antarplatform 1,82 poin belum bisa dibedakan dari kebetulan; satu antrean perbaikan untuk semua platform, dimulai dengan audit penyebab lalu diuji dengan kelompok pembanding.",
     tool: "SQL",
     images: ["gambar-1.png", "gambar-2.png", "gambar-3.png", "gambar-4.png"],
   },
@@ -120,7 +120,7 @@ export const studiKasus: CaseStudy[] = [
     title: "Antrean tinjauan dompet digital: 56 orang di balik 1.395 transaksi, dan ambang yang belum diturunkan",
     titleEn: "A digital wallet review queue: 56 people behind 1,395 transactions, and a threshold that hasn't been lowered",
     summary:
-      "Empat isyarat perilaku menghasilkan antrean 1.395 transaksi milik 56 pengguna; menurunkan ambang menyentuh 2.581 orang tanpa menambah pemeriksaan, jadi antrean ditinjau per pengguna dan hasilnya dicatat sebagai label.",
+      "Empat isyarat perilaku menghasilkan antrean 1.395 transaksi milik 56 pengguna; menurunkan ambang menyentuh 2.581 orang tanpa menambah pemeriksaan, jadi antrean ditinjau per pengguna per hari dan hasilnya dicatat sebagai label.",
     tool: "SQL",
     images: ["gambar-1.png", "gambar-2.png", "gambar-3.png", "gambar-4.png"],
   },
@@ -128,9 +128,9 @@ export const studiKasus: CaseStudy[] = [
     no: 12,
     slug: "rantai-pasok",
     title: "Denda keterlambatan mengikuti volume: tiga jalur Jakarta memegang 34,99% kiriman dan 34,77% denda",
-    titleEn: "Late-delivery penalties follow volume: three Jakarta routes hold 34.99% of shipments and 34.77% of penalties",
+    titleEn: "Late-delivery penalties follow volume: three Jakarta routes account for 34.99% of shipments and 34.77% of penalties",
     summary:
-      "Tiga jalur Jakarta memegang 34,99% kiriman dan 34,77% denda dengan ketepatan di sekitar rata-rata; kelima belas jalur tidak bisa dibedakan dari kebetulan, jadi prioritas perbaikan diambil dari volume.",
+      "Tiga jalur Jakarta memegang 34,99% kiriman dan 34,77% denda dengan ketepatan di sekitar rata-rata; uji tidak menemukan bukti perbedaan antarjalur, jadi prioritas perbaikan diambil dari volume.",
     tool: "SQL",
     images: ["gambar-1.png", "gambar-2.png", "gambar-3.png", "gambar-4.png", "gambar-5.png"],
   },
