@@ -234,7 +234,7 @@ const builtInProjects: Project[] = [
     sentence: t("Year-on-year growth analysis ahead of a Rp 12 billion funding decision", "Analisis pertumbuhan tahunan sebelum keputusan pendanaan Rp 12 miliar"),
     tags: [tag.sql, tag.finance],
     info: [t("SQL", "SQL"), ...windataMeta],
-    figure: { src: img("pertumbuhan-tahunan", "gambar-1.png"), label: t("Figure 1: year-on-year revenue growth by month, 2025", "Gambar 1: pertumbuhan pendapatan tahun ke tahun per bulan 2025") },
+    figure: { src: img("pertumbuhan-tahunan", "gambar-1.png"), srcEn: "/cards-en/case-14.png", label: t("Figure 1: year-on-year revenue growth by month, 2025", "Gambar 1: pertumbuhan pendapatan tahun ke tahun per bulan 2025") },
     summary: t(
       "A distributor needed proof of growth above 10% to apply for Rp 12 billion in funding. 2025 revenue grew 12.37% over 2024, held up after cleaning, and stayed above 10% in three of four quarters. The growth came from larger orders, while Grocery, the largest line, lost orders.",
       "Sebuah distributor butuh bukti pertumbuhan di atas 10% untuk mengajukan pendanaan Rp 12 miliar. Pendapatan 2025 naik 12,37% dari 2024, bertahan setelah data dibersihkan, dan tetap di atas 10% pada tiga dari empat kuartal. Pertumbuhannya datang dari pesanan yang lebih besar, sedangkan Grocery, lini terbesar, kehilangan pesanan.",
@@ -282,7 +282,7 @@ const builtInProjects: Project[] = [
     sentence: t("Choosing three product bundles for an Rp 80 million campaign", "Pemilihan tiga bundel produk untuk kampanye Rp 80 juta"),
     tags: [tag.sql, tag.stats, tag.basket],
     info: [t("SQL", "SQL"), ...windataMeta],
-    figure: { src: img("analisis-keranjang", "gambar-1.png"), label: t("Figure 1: times-chance co-occurrence and basket count, 105 product pairs", "Gambar 1: kali lipat kemunculan bersama dan jumlah keranjang, 105 pasangan produk") },
+    figure: { src: img("analisis-keranjang", "gambar-1.png"), srcEn: "/cards-en/case-9.png", label: t("Figure 1: times-chance co-occurrence and basket count, 105 product pairs", "Gambar 1: kali lipat kemunculan bersama dan jumlah keranjang, 105 pasangan produk") },
     summary: t(
       "A beauty e-commerce business was preparing an Rp 80 million bundle campaign. Of 105 product pairs, three qualified as bundles, but most orders holding one product of each pair already hold both. I rejected the pair with the highest association score for the campaign because it appears in too few orders.",
       "Sebuah e-commerce kecantikan menyiapkan kampanye bundel Rp 80 juta. Dari 105 pasangan produk, tiga lolos sebagai bundel, tetapi sebagian besar order yang memuat salah satu produknya sudah memuat keduanya. Pasangan dengan angka hubungan tertinggi saya tolak untuk kampanye karena terlalu sedikit ordernya.",
@@ -691,7 +691,7 @@ const builtInProjects: Project[] = [
     sentence: t("Testing waiting-time differences and identifying one unit that needs further validation", "Menguji perbedaan waktu tunggu dan menemukan satu unit yang perlu divalidasi"),
     tags: [tag.spreadsheet, tag.healthOps, tag.statTesting],
     info: [t("Spreadsheet", "Spreadsheet"), ...windataMeta],
-    figure: { src: img("waktu-tunggu-klinik", "gambar-2.png"), label: t("Figure 2: average waiting time of 37 units by number of visits", "Gambar 2: rata-rata waktu tunggu 37 unit menurut jumlah kunjungannya") },
+    figure: { src: img("waktu-tunggu-klinik", "gambar-2.png"), srcEn: "/cards-en/case-7.png", label: t("Figure 2: average waiting time of 37 units by number of visits", "Gambar 2: rata-rata waktu tunggu 37 unit menurut jumlah kunjungannya") },
     summary: t(
       "An eight-branch clinic network wanted to add doctors at the branch with the longest waiting time. Testing showed that the 4.0-minute gap between the highest and lowest branch can still arise by chance, so the branch ranking is not used as the basis.\n\nOne unit, the Bekasi General Practice Unit, shows a shorter waiting time: 17.3 minutes, against 25.1 minutes in other units. This is a signal to investigate before it is used as an example, because it rests on only 38 visits from two doctors.",
       "Sebuah jaringan klinik dengan delapan cabang ingin menambah dokter di cabang dengan waktu tunggu terlama. Pengujian menunjukkan selisih 4,0 menit antara cabang tertinggi dan terendah masih bisa muncul karena kebetulan, jadi peringkat cabang tidak dipakai sebagai dasar.\n\nSatu unit, poli Umum Bekasi, menunjukkan waktu tunggu lebih rendah: 17,3 menit, dibanding 25,1 menit di unit lain. Temuan ini adalah sinyal yang perlu ditelusuri sebelum dijadikan contoh, karena hanya didasarkan pada 38 kunjungan dari dua dokter.",
@@ -737,7 +737,7 @@ const builtInProjects: Project[] = [
     sentence: t("RFM segmentation in SQL to guide the allocation of a quarterly retention budget of Rp 150 million", "Segmentasi RFM dengan SQL untuk memutuskan ke mana anggaran retensi Rp 150 juta per kuartal dipusatkan"),
     tags: [tag.sql, tag.customerAnalytics, tag.customerSegmentation],
     info: [t("SQL", "SQL"), ...windataMeta],
-    figure: { src: img("segmentasi-rfm", "gambar-1.png"), label: t("Figure 1: customer share and value share by segment", "Gambar 1: pangsa pelanggan dan pangsa nilai per segmen") },
+    figure: { src: img("segmentasi-rfm", "gambar-1.png"), srcEn: "/cards-en/case-8.png", label: t("Figure 1: customer share and value share by segment", "Gambar 1: pangsa pelanggan dan pangsa nilai per segmen") },
     summary: t(
       "According to the CRM team, the Rp 150 million quarterly retention budget had been split evenly across 5,000 customers, about Rp 30,000 each. RFM segmentation in SQL shows that 400 customers (8%) hold 28.7% of transaction value, and that 900 previously frequent customers have not transacted for more than a quarter.\n\nThe recommendation concentrates the budget on two programs: appreciation for the most valuable customers, and a win-back test with a random comparison group for the customers drifting away.",
       "Menurut tim CRM, anggaran retensi Rp 150 juta per kuartal selama ini dibagi rata ke 5.000 pelanggan, sekitar Rp 30.000 per orang. Segmentasi RFM dengan SQL menunjukkan 400 pelanggan (8%) memegang 28,7% nilai transaksi, dan 900 pelanggan yang dulu rajin sudah lebih dari satu kuartal tidak bertransaksi.\n\nRekomendasinya memusatkan anggaran pada dua program: apresiasi untuk pelanggan paling bernilai, dan uji win-back dengan kelompok pembanding acak untuk pelanggan yang mulai menjauh.",
@@ -785,7 +785,7 @@ const builtInProjects: Project[] = [
     sentence: t("A five-stage onboarding funnel to pick the first fix", "Funnel onboarding lima tahap untuk menentukan perbaikan pertama"),
     tags: [tag.sql, tag.funnel, tag.cohort],
     info: [t("SQL", "SQL"), ...windataMeta],
-    figure: { src: img("analisis-funnel", "gambar-1.png"), label: t("Figure 1: users at each funnel stage, and those who don't reach the next", "Gambar 1: pengguna di tiap tahap funnel, dan yang tidak sampai ke tahap berikutnya") },
+    figure: { src: img("analisis-funnel", "gambar-1.png"), srcEn: "/cards-en/case-10.png", label: t("Figure 1: users at each funnel stage, and those who don't reach the next", "Gambar 1: pengguna di tiap tahap funnel, dan yang tidak sampai ke tahap berikutnya") },
     summary: t(
       "A super-app knew its total conversion was 19.88%, but not at which stage new users were lost. A five-stage funnel shows the phone verification step loses 45.63% of sign-ups. The difference between platforms at that step is too small to split the fix by.",
       "Sebuah super-app tahu konversi totalnya 19,88%, tapi tidak tahu di tahap mana pengguna baru hilang. Funnel lima tahap menunjukkan langkah verifikasi telepon kehilangan 45,63% pendaftar. Selisih antarplatform di langkah itu terlalu kecil untuk memecah perbaikannya.",
@@ -829,7 +829,7 @@ const builtInProjects: Project[] = [
     sentence: t("A review priority queue for a digital wallet's risk team", "Antrean prioritas tinjauan untuk tim risiko dompet digital"),
     tags: [tag.sql, tag.rules],
     info: [t("SQL", "SQL"), ...windataMeta],
-    figure: { src: img("deteksi-kecurangan", "gambar-3.png"), label: t("Figure 3: users touched at three threshold positions", "Gambar 3: pengguna yang tersentuh pada tiga posisi ambang") },
+    figure: { src: img("deteksi-kecurangan", "gambar-3.png"), srcEn: "/cards-en/case-11.png", label: t("Figure 3: users touched at three threshold positions", "Gambar 3: pengguna yang tersentuh pada tiga posisi ambang") },
     summary: t(
       "A digital wallet's risk team can only review 200 cases a day. Four behavioral signals produce a queue of 1,395 transactions belonging to 56 users over 15 months. If full volume comes from 230 times more users with the same pattern, that averages about 705 transactions or 108 user-day cases a day, which only stays under capacity if reviewed by user. Lowering the threshold would touch 2,581 people without adding a single check.",
       "Tim risiko dompet digital hanya sanggup meninjau 200 kasus sehari. Empat isyarat perilaku menghasilkan antrean 1.395 transaksi milik 56 pengguna selama 15 bulan. Kalau volume penuh berasal dari pengguna yang bertambah 230 kali dengan pola yang sama, rata-ratanya sekitar 705 transaksi atau 108 kasus pengguna-hari sehari, yang hanya di bawah kapasitas kalau ditinjau per pengguna. Menurunkan ambang akan menyentuh 2.581 orang tanpa menambah satu pemeriksaan pun.",
@@ -874,7 +874,7 @@ const builtInProjects: Project[] = [
     sentence: t("SQL analysis of 22,614 shipments to prioritize limited improvement capacity", "Analisis SQL atas 22.614 kiriman untuk memprioritaskan kapasitas perbaikan yang terbatas"),
     tags: [tag.sql, tag.stats, tag.supplyChain],
     info: [t("SQL", "SQL"), ...windataMeta],
-    figure: { src: img("rantai-pasok", "gambar-1.png"), label: t("Figure 1: the period's penalties by route", "Gambar 1: denda periode per jalur") },
+    figure: { src: img("rantai-pasok", "gambar-1.png"), srcEn: "/cards-en/case-12.png", label: t("Figure 1: the period's penalties by route", "Gambar 1: denda periode per jalur") },
     summary: t(
       "An intercity delivery company pays an Rp 50,000 penalty for every parcel that arrives after its promised date. Three Jakarta routes account for 34.99% of shipments and 34.77% of penalties, while keeping on-time rates close to the company average. Their penalty totals are driven by shipment volume, not by unusually poor on-time performance. So the improvement priority is taken from volume.",
       "Perusahaan pengiriman antarkota membayar denda Rp 50.000 untuk tiap paket yang tiba melewati janjinya. Tiga jalur dari Jakarta memegang 34,99% kiriman dan 34,77% denda, dengan ketepatan di sekitar rata-rata perusahaan. Total denda mereka didorong volume kiriman, dan data tidak menunjukkan ketepatan ketiganya lebih buruk dari jalur lain. Prioritas perbaikan karena itu diambil dari volume.",
@@ -919,7 +919,7 @@ const builtInProjects: Project[] = [
     sentence: t("Deciding which feature to fund first from an Rp 500 million budget", "Menentukan fitur yang dibiayai lebih dulu dari anggaran Rp 500 juta"),
     tags: [tag.sql, tag.stats, tag.experiment],
     info: [t("SQL", "SQL"), ...windataMeta],
-    figure: { src: img("aktivitas-pengguna", "gambar-3.png"), label: t("Figure 3: 30-day return rate with and without social features in the first week", "Gambar 3: tingkat kembali 30 hari dengan dan tanpa fitur sosial di pekan pertama") },
+    figure: { src: img("aktivitas-pengguna", "gambar-3.png"), srcEn: "/cards-en/case-13.png", label: t("Figure 3: 30-day return rate with and without social features in the first week", "Gambar 3: tingkat kembali 30 hari dengan dan tanpa fitur sosial di pekan pertama") },
     summary: t(
       "The head of product at a video subscription service had to pick which feature to fund from an Rp 500 million budget. Stickiness had sat around 24% for months, far from the 35% target. First-week social-feature users return more often, but how many people each experiment needs decides which test can start now.",
       "Kepala produk layanan video berlangganan harus memilih fitur yang dibiayai dari anggaran Rp 500 juta. Stickiness berbulan-bulan di sekitar 24%, jauh dari target 35%. Pemakai fitur sosial di pekan pertama lebih sering kembali, tetapi berapa orang yang dibutuhkan tiap percobaan menentukan uji mana yang bisa dimulai sekarang.",
