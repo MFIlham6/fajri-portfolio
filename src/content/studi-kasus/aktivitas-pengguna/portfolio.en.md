@@ -1,4 +1,4 @@
-**First-week users of social features return 6.84 points more often, and experiment size decides which test runs first**
+**First-week users of social features return more often a month later, and experiment size decides which test runs first**
 
 Mochamad Fajri Ilham Nurdin, completed October 2026, full queries and check files: Google Drive folder, mfajriilhamn@gmail.com
 
@@ -30,11 +30,11 @@ Deduplication picks one row per ActivityID with three keys: earliest date, then 
 
 Rejected: picking any copy. The row count is the same, 58,500, but the empty types that slip through become 795 instead of 779 and the result can't be repeated.
 
-Sessions with zero or negative duration are dropped, because what is measured is engagement, and opening the app without watching anything doesn't count.
+Sessions with zero or negative duration are dropped, because what is measured is engagement, and opening the app without watching anything doesn't count. This rule doesn't remove social features: 8,680 Share rows and 7,016 Comment rows still have positive duration, and all rows with zero or negative duration are only 0.83%.
 
 Rejected: counting zero sessions as active. That's valid for measuring reach, but this budget is meant to make people stay longer.
 
-The exposure window is day 0 to day 7 and the return window day 25 to day 35, counted from each person's first activity. The eligibility cut-off, 24 February 2026, is derived from the return window.
+The exposure window is day 0 to day 7 and the return window day 25 to day 35, counted from each person's first activity seen in the data. Because there's no sign-up date, the first week here means seven days from the first activity seen, and existing users appearing for the first time are counted too. The eligibility cut-off, 24 February 2026, is derived from the return window.
 
 Rejected: rating every user. The last thirty-five users can't possibly be seen returning because the data ends, and both groups' return rates drop by about one point with no behavior changing.
 
@@ -42,13 +42,15 @@ The top-segment threshold is more than 10 activities a month, stated every time 
 
 Rejected: choosing the threshold after seeing the results. At a threshold of 8 the top segment accounts for 51.03% of activity, at 12 only 9.94%, from the same data.
 
-After the main comparison came out, I added four checks of my own: separating the July 2025 cohort, which is mixed with existing users, matching the number of active days in the first week along with its interval, calculating how many people an experiment needs, and comparing the pattern of users first seen with the pattern that would appear with no new sign-ups at all.
+After the main comparison came out, I added four checks of my own: separating the July 2025 cohort, which is mixed with existing users, grouping users by the number of active days in the first week as a sensitivity check, calculating how many people an experiment needs, and comparing the pattern of users first seen with the pattern that would appear with no new sign-ups at all.
+
+## Findings
 
 ## Finding 1
 
 Users seen for the first time in the data fell from 340 in August 2025 to 25 in March 2026, while monthly active users stayed at 808 to 840. This figure doesn't necessarily mean fewer new sign-ups. The table has no sign-up date, and on average each user is active in 38.2% of the available months (7,396 user-month pairs, from 2,153 users and 9 months). A group of existing users with that chance of being active, with not a single new sign-up, would be seen for the first time by 515 people in August and 18 in March, down 96.5%. The pattern in the data resembles that pattern, so the drop from 340 to 25 could come from existing users appearing for the first time, from fewer sign-ups, or from both.
 
-What it means for the budget: an experiment on new sign-ups can't be scheduled before the data team states the number of new sign-ups per month, and it is bigger than it looks. To detect the 6.84-point gap from Finding 3 with an 80% chance at the 5% level needs about 798 people per group, or about 1,600 people. A share prompt only moves some participants, so the effect on the whole group will be smaller. If it drops to 2 points, the need is about 9,437 people per group. The raw 8.46-point gap would need only 511 people per group, but that figure still contains differences in the type of user.
+What it means for the budget: an experiment on new sign-ups can't be scheduled before the data team states the number of new sign-ups per month, and it is bigger than it looks. The smallest gap worth detecting is set by the product team before the experiment runs, so the figures below are scenarios. For the 6.84-point gap from the sensitivity check in Finding 3, with an 80% chance at the 5% level, it needs about 798 people per group or 1,596 people, that is, 532 new sign-ups a month for one quarter before any drop out. A share prompt only moves some participants, and the result is read on everyone who was prompted, so the effect on the whole group will be smaller. If it drops to 2 points, the need is about 9,437 people per group. The raw 8.46-point gap would need only 511 people per group, but that figure still contains differences in the type of user.
 
 **Figure 1. Users seen for the first time in the data, by month**
 
@@ -80,7 +82,7 @@ What to notice. The red line moves between 24.17% and 27.08%, with one peak in F
 
 Of 2,118 users whose 30-day window is complete, those who touched sharing or comments in their first seven days returned at 67.22% (687 of 1,022), against 58.76% (644 of 1,096) for those who didn't. The gap is 8.46 points, with a 95% confidence interval from 4.37 to 12.56 points, so it is too large for chance. The cause isn't known yet.
 
-The extra checks show part of this gap comes from the type of user. Social-feature users were already more active from the start: in the August 2025 cohorts and later, they were active on 3.62 days in their first week on average, against 2.91 days. When first-week active days are matched, the gap becomes 6.84 points (the weighted average of the three layers in Figure 3, 95% interval 2.72 to 10.96 points). This figure is probably still too high, because the 3-days-or-more layer holds people active 3 to 8 days, and social-feature users are more common at its upper end. By layer, only the 2-day layer clearly separates from zero (11.40 ± 8.16 points), while the 1-day layer (3.09 ± 12.05 points) is too small to read on its own. Sharing only, commenting only, and both give close figures, 66.32% to 69.89%, so no single feature stands out. One more thing: 1,997 of the 2,153 active users (92.75%) used social features at some point in the nine months, so the room left is in the first week.
+The extra checks show part of this gap comes from the type of user. Social-feature users were already more active from the start: in the August 2025 cohorts and later, they were active on 3.62 days in their first week on average, against 2.91 days. After users are grouped by first-week active days, the gap is still 6.84 points (the weighted average of the three layers in Figure 3, 95% interval 2.72 to 10.96 points). This is a sensitivity check that isn't yet clean of other influences, and its bias can go either way. Active days are measured in the same window as feature use, so if social features also raise active days, part of their effect is cut off. On the other hand, the 3-days-or-more layer holds people active 3 to 8 days, social-feature users are more common at its upper end, and other user traits aren't in the data. By layer, only the 2-day layer clearly separates from zero (11.40 ± 8.16 points), while the 1-day layer (3.09 ± 12.05 points) is too small to read on its own. Sharing only, commenting only, and both give close figures, 66.32% to 69.89%, so no single feature stands out. One more thing: 1,997 of the 2,153 active users (92.75%) used social features at some point in the nine months, so the room left is in the first week.
 
 This finding is enough to decide what to test, and not yet enough to build a feature with the whole budget.
 
@@ -92,7 +94,7 @@ What it shows. The percentage of users active again on day 25 to day 35 after th
 
 Data range. 2,118 users with a first activity no later than 24 February 2026. 35 users after that date are excluded.
 
-What to notice. The red bar is longer in all four pairs. The gap is 8.46 points for the whole cohort, then 3.09, 11.40, and 5.61 points once active days are matched. This figure shows an association and does not show a cause.
+What to notice. The red bar is longer in all four pairs. The gap is 8.46 points for the whole cohort, then 3.09, 11.40, and 5.61 points per active-day layer. This figure shows an association and does not show a cause.
 
 ## Finding 4
 
@@ -102,22 +104,22 @@ Fixing one platform and targeting the top segment are not on this quarter's test
 
 ## Recommendation and budget split
 
-The first step costs nothing: ask the data team how many new sign-ups there are per month, and the product team what was running in February 2026. After that:
+I treat the Rp 500 million as a ceiling opened in stages that doesn't have to be spent. Stage 1 needs no development cost: ask the product team what was running in February 2026, the data team how many new sign-ups there are per month, and the engineering team for a cost estimate for each experiment. If the February rise turns out to come from content or a campaign, that is tested first because it's cheaper. After that, one experiment per stage:
 
 | step | budget | what is tested and its conditions |
 |---|---|---|
-| randomized test of viewing recommendations on existing users, starting now | Rp 150 million | whether better recommendations raise visit frequency, the kind of rise that happened in February; chosen because its participants are already available, and this data holds no clues about recommendations |
-| randomized test of a share prompt in the first week for new sign-ups | Rp 150 million | whether encouraging sharing changes the return rate; starts once new sign-ups are enough for about 1,600 people in one quarter, or more if the effect is smaller |
-| expansion reserve | Rp 200 million | released only for an experiment that meets a success measure written down before the experiment runs |
+| stage 2: randomized test of viewing recommendations on existing users | at most Rp 150 million | whether better recommendations raise visit frequency, the kind of rise that happened in February; chosen because its participants are already available, and this data holds no clues about recommendations. Main measure: average active days per user over 28 days (March's 24.32% equals 7.5 days per monthly user, the 35% target equals 10.9 days). Comparison: the current recommendation display. Guardrail measures: average session duration, the day 25 to day 35 return rate, and the number of monthly users |
+| stage 3: randomized test of a share prompt in the first week for new sign-ups, assigned per user | at most Rp 150 million | whether encouraging sharing changes the return rate. Main measure: the day 25 to day 35 return rate, read on everyone who was prompted, including those who didn't share, so self-selection doesn't creep back in. Secondary measures: Share and Comment use, active days. Starts once new sign-ups reach 532 a month or more (1,596 people in one quarter), or more if the effect is smaller; if this condition is met earlier, this test can go first |
+| stage 4: expansion reserve | Rp 200 million | released only for an experiment that meets a success measure written down before the experiment runs and doesn't worsen its guardrail measures |
 
-The Rp 150 million per experiment is an assumed cost of building and measuring one feature for one quarter, not calculated from the data. Games with prizes and offline viewing aren't funded yet because the data holds no clues about either. I deliberately didn't set the success measures, because that is a product decision. What I can provide is the calculation of how many people are needed for each size of gap.
+The ceiling per experiment is an assumed cost of building and measuring one feature for one quarter, not calculated from the data. The real cost comes from the engineering team's estimate and will probably differ between the two experiments, and any unspent ceiling goes back to the reserve. Games with prizes and offline viewing aren't funded yet because the data holds no clues about either. I deliberately didn't set the success-measure figures, because that is a product decision, but they are written down before the experiment starts, and a non-significant result is read together with its interval before concluding there's no effect. What I can provide is the calculation of how many people are needed for each size of gap. Guardrail measures outside this data, such as complaints, app uninstalls, and subscription cancellations, need to be provided by the product team.
 
 ## Limits
 
-- The return-rate gap, 8.46 points raw or 6.84 points after matching, is an association. Experiments are proposed because an association alone doesn't show a cause.
-- The 35% target and the Rp 500 million budget come from internal decisions and aren't derived from the data.
+- The return-rate gap, 8.46 points raw or 6.84 points in the sensitivity check, is an association among users first seen in the data, who aren't necessarily new sign-ups. Experiments are proposed because an association alone doesn't show a cause.
+- The 35% target and the Rp 500 million budget come from internal decisions and aren't derived from the data. Stickiness can also rise because monthly users fall (838 to 500 with daily average steady at 204 gives 40.8%), so the target is read together with the number of monthly users.
 - Revenue uplift and ROI can't be calculated because there isn't a single rupiah figure in the data, and this work contains no projection of a stickiness increase.
-- Nine months means each month appears once, so seasonal patterns can't be separated from real change. Without a sign-up date, new sign-ups also can't be separated from existing users appearing for the first time.
+- Nine months means each month appears once, so seasonal patterns can't be separated from real change. Without a sign-up date, new sign-ups also can't be separated from existing users appearing for the first time. The return rate is counted as yes or no, so one active day and eleven active days in day 25 to day 35 count the same.
 
 ## How to check
 

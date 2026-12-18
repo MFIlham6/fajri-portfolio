@@ -137,18 +137,18 @@ export const studiKasus: CaseStudy[] = [
   {
     no: 13,
     slug: "aktivitas-pengguna",
-    title: "Pemakai fitur sosial di pekan pertama 6,84 poin lebih sering kembali, dan ukuran percobaan menentukan uji mana yang berjalan lebih dulu",
-    titleEn: "First-week users of social features return 6.84 points more often, and experiment size decides which test runs first",
+    title: "Pemakai fitur sosial di pekan pertama lebih sering kembali sebulan kemudian, dan ukuran percobaan menentukan uji mana yang berjalan lebih dulu",
+    titleEn: "First-week users of social features return more often a month later, and experiment size decides which test runs first",
     summary:
-      "Pemakai fitur sosial di pekan pertama kembali 6,84 poin lebih sering setelah keaktifan disamakan; uji rekomendasi pada pengguna lama dimulai lebih dulu karena uji pada pendaftar baru butuh sekitar 1.600 orang.",
+      "Pemakai fitur sosial di pekan pertama lebih sering kembali, dan selisihnya masih 6,84 poin pada uji kepekaan; Rp 500 juta dibuka per tahap, dimulai dari uji rekomendasi pada pengguna lama karena uji pada pendaftar baru butuh 532 pendaftar sebulan.",
     tool: "SQL",
     images: ["gambar-1.png", "gambar-2.png", "gambar-3.png"],
   },
   {
     no: 14,
     slug: "pertumbuhan-tahunan",
-    title: "Pendapatan RetailMax tumbuh 12,37% dan lolos ambang 10%, ditopang pesanan yang lebih besar di empat dari lima lini produk",
-    titleEn: "RetailMax revenue grew 12.37% and cleared the 10% bar, carried by larger orders in four of five product lines",
+    title: "Pendapatan RetailMax 2025 tumbuh 12,37% dan melewati ambang 10%, sementara Grocery kehilangan 8,35% pesanan",
+    titleEn: "RetailMax revenue grew 12.37% in 2025 and cleared the 10% bar, while Grocery lost 8.35% of its orders",
     summary:
       "Pendapatan tumbuh 12,37% dan bertahan setelah pembersihan, di atas 10% pada tiga dari empat kuartal, ditopang unit per pesanan yang naik; Grocery, lini terbesar, kehilangan 8,35% pesanannya.",
     tool: "SQL",

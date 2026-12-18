@@ -1,8 +1,8 @@
-**RetailMax revenue grew 12.37% and cleared the 10% bar, carried by larger orders in four of five product lines**
+**RetailMax revenue grew 12.37% in 2025 and cleared the 10% bar, while Grocery lost 8.35% of its orders**
 
 Revenue at the fictional distributor RetailMax rose from 5,120.15 million to 5,753.58 million rupiah. That figure holds after 2,020 dirty rows were removed and stays above 10% in three of the four quarters of 2025. The only line that shrank, Grocery, lost 8.35% of its orders.
 
-Mochamad Fajri Ilham Nurdin, completed October 2026, full queries and results: Google Drive folder, mfajriilhamn@gmail.com
+Mochamad Fajri Ilham Nurdin, completed October 2026, revised December 2026, full queries and results: Google Drive folder
 
 The company and its data are fictional, made for Windata Academy practice. Every figure below is calculated from the same transaction file and can be recalculated by anyone.
 
@@ -12,7 +12,7 @@ The problem. RetailMax sells consumer goods to 200 retail outlets in five sales 
 
 The core finding. 2025 revenue grew 12.37% over 2024, 2.37 points above the bar, and 12.27% once returns are subtracted. Gross margin also rose from 26.48% to 26.99%. The growth came from what's inside each order: orders rose 4.72%, units per order rose 10.34%, and rupiah per unit in each line stayed almost the same. By quarter, growth was 9.59% to 13.89%. Grocery, the largest line with 24.98% of revenue, shrank 1.67%, with orders down 8.35%. All five regions grew, by 9.88% to 15.04%.
 
-The recommendation. The 12.37% figure is fit to take to the meeting together with the quarterly and per-line figures. An answer on the drop in Grocery orders should be ready before anyone asks, because that line holds almost a quarter of revenue. Whether the funding makes sense is a decision that needs material outside this data.
+The recommendation. The 12.37% figure clears the bar and can be used in the meeting together with the quarterly and per-line figures, after checking it against the term sheet's definition of revenue. The drop in Grocery orders is logged as a commercial risk with an owner and a deadline, because that line holds almost a quarter of revenue. Whether the funding makes sense needs cash flow, liabilities, and a plan for using the funds, none of which are in this data.
 
 ## How this data was cleaned
 
@@ -28,13 +28,13 @@ The raw file has 40,800 rows. 38,780 rows are used to calculate growth. The diff
 
 There are 148 rows dated after the cut-off, but only 142 leave in step four. The other six had already left in steps two and three because their value was empty or negative. The 148 figure is counted from canonical rows, the 142 figure is counted at step four.
 
-The order of the first step also shapes the result. 120 order numbers have a failed attempt with an empty value on the same date as the real transaction. I numbered rows over the raw table ordered by earliest date, then rows with a value filled in, then rows with a positive value, so the real transaction is the one kept.
+The order of the first step also shapes the result. 120 order numbers have a failed attempt with an empty value on the same date as the real transaction. I numbered rows over the raw table ordered by earliest date, then rows with a value filled in, then rows with a positive value, so the real transaction is the one kept. This order puts date first, so a valid transaction dated later than a failed attempt can be dropped too, and two rows with the same date and value status have no tie-breaker. The kept output can't show how many such cases there are, but the effect is bounded: if every duplicate dated 2024 (63.83 million) turned out to be a valid transaction, growth would still be 10.99%. The audit query to count them is in the query file and hasn't been run yet.
 
 If cleaning is skipped, growth reads 13.09%. Most of that 0.72-point gap comes from duplicates: the value of 2025 duplicates (113.50 million) is almost twice that of 2024 duplicates (63.83 million), while returns only rose from 77.30 million to 91.73 million. Duplicate rows themselves rose from 291 to 389, much faster than orders.
 
 ## Findings
 
-Finding 1. Three of the four quarters of 2025 grew above 10%. The first quarter grew 9.59%, the second 12.77%, the third 13.02%, and the fourth 13.89%. Monthly figures swing more, from 3.83% (June) to 24.31% (November), and six months fall below 10%. Part of that swing comes from the comparison month. December 2024 jumped 22.67% over November 2024, so December 2025, up 3.36% over November 2025, grew only 4.74% year on year. The standard deviation of monthly growth is 7.24 points. If every month grew 12.37% with a spread of 4 to 5 points, six months below 10% would still appear with an 8 to 15% chance, so those six months are not yet a sign of weakening growth.
+Finding 1. Three of the four quarters of 2025 grew above 10%. The first quarter grew 9.59%, the second 12.77%, the third 13.02%, and the fourth 13.89%. Monthly figures swing more, from 3.83% (June) to 24.31% (November), and six months fall below 10%. Part of that swing comes from the comparison month. December 2024 jumped 22.67% over November 2024, so December 2025, up 3.36% over November 2025, grew only 4.74% year on year. The standard deviation of monthly growth is 7.24 points. With a swing that large and only two years of data, it can't yet be established whether the six months below 10% mark a weakening or a temporary variation. By quarter, three of four are above 10% and the fourth quarter is the highest.
 
 **Figure 1. Revenue growth in each month of 2025 against the same month of 2024**
 
@@ -46,7 +46,7 @@ Data range. 38,780 clean orders from 200 outlets, January 2024 to December 2025.
 
 What to notice. Six red bars stop below the line and six gray bars pass it.
 
-Finding 2. Four lines grew; Grocery lost orders. Snacks grew 32.49%, Beverages 19.21%, Personal Care 15.52%, and Household 9.43%. Grocery fell 1.67% in rupiah, even though it accounts for 24.98% of 2025 revenue, the largest share of the five lines. The stronger signal is in its order count: 4,802 to 4,401, down 8.35% (z = −4.18). Grocery's rupiah per order rose 7.29%, so its rupiah drop is small. Grocery orders fell in all five regions by a similar amount, from 6.2% (Jabodetabek) to 11.7% (Kalimantan), and the differences between regions aren't meaningful (chi-square 1.05, df 4). As a measure of impact: without the Grocery drop, total growth would be 12.85%, and the 121.41 million of headroom above the bar equals 8.45% of Grocery's 2025 revenue.
+Finding 2. Four lines grew; Grocery lost orders. Snacks grew 32.49%, Beverages 19.21%, Personal Care 15.52%, and Household 9.43%. In rupiah, the extra 633.43 million comes from Snacks 219.52 million, Beverages 196.84 million, Personal Care 144.86 million, and Household 96.63 million, minus Grocery 24.42 million. Grocery fell 1.67% in rupiah, even though it accounts for 24.98% of 2025 revenue, the largest share of the five lines. The stronger signal is in its order count: 4,802 to 4,401, down 8.35%. Grocery's rupiah per order rose 7.29%, so its rupiah drop is small. Grocery orders fell in all five regions, from 6.2% (Jabodetabek) to 11.7% (Kalimantan). A chi-square test found no evidence that the rate differs between regions (1.05, df 4), but that doesn't prove the rate is the same. As a measure of impact: without the Grocery drop, total growth would be 12.85%, and the 121.41 million of headroom above the bar equals 8.45% of Grocery's 2025 revenue.
 
 **Figure 2. Growth by product line, 2025 against 2024**
 
@@ -58,9 +58,9 @@ Data range. Two full years, 2024 and 2025. The first quarter of 2026 isn't inclu
 
 What to notice. One red bar points left: Grocery, the line with the largest share.
 
-Finding 3. The growth comes from what's inside each order, and it's spread across the network. Orders rose 4.72%, from 16,826 to 17,621. Units sold rose 15.57% (304,245 to 351,627), because units per order rose from 18.08 to 19.95. Rupiah per unit in each line moved only −0.11% to +0.05%, so the revenue increase didn't come from price. Combined rupiah per unit fell 2.77% because the mix shifted toward lines that are cheaper per unit, mainly Snacks. Each line's margin rose by a similar amount, about half a point. On the retailer side, all 200 outlets ordered in both years with no new or departed outlets: 112 grew above 10%, 41 grew 0 to 10%, 47 shrank, and the median growth per outlet is 13.65%.
+Finding 3. The growth comes from what's inside each order, and it's spread across the network. Orders rose 4.72%, from 16,826 to 17,621. Units sold rose 15.57% (304,245 to 351,627), because units per order rose from 18.08 to 19.95. Rupiah per unit in each line moved only −0.11% to +0.05%, so the revenue increase is tied to volume. This data doesn't yet separate price changes for each product from shifts between products within a line. Combined rupiah per unit fell 2.77% because the mix shifted toward lines that are cheaper per unit, mainly Snacks. Each line's gross margin rose 0.50 to 0.55 points. Because rupiah per unit stayed almost flat, cost of goods per unit in each line fell 0.63% to 0.80%. On the retailer side, all 200 outlets ordered in both years with no new or departed outlets: 112 grew above 10%, 41 grew 0 to 10%, 47 shrank, and the median growth per outlet is 13.65%.
 
-Finding 4. The seasonal pattern isn't used to adjust growth. Averaging 2024 and 2025, December (1.194) and March (1.126) are the busiest months and February (0.842) the quietest. The 27-month index in the query file (March 1.167, February 0.874) gives January to March three observations, including 2026, which is already higher because of growth, so those three months are lifted. A year-on-year comparison already compares the same months, so dividing it again by a seasonal index would count the seasonal pattern twice.
+Finding 4. The seasonal pattern isn't used to adjust growth. Averaging 2024 and 2025, December (1.194) and March (1.126) are the busiest months and February (0.842) the quietest. The 27-month index in the query file (March 1.167, February 0.874) gives January to March three observations, including 2026, which is already higher because of growth, so those three months are lifted. A year-on-year comparison already compares the same months, so dividing it again by a seasonal index would count the seasonal pattern twice. Two years of data also isn't enough to call this seasonal pattern stable.
 
 **Figure 3. Seasonal index for each calendar month, average of 2024 and 2025**
 
@@ -81,7 +81,7 @@ The available data is one table with ten columns: order number, date, outlet, ci
 - The drop in Grocery orders is proven; its cause isn't. There are no columns about competitors, market prices, discounts, product launches, shelf changes, or marketing.
 - The data stops on 31 March 2026. The first quarter of 2026 grew 12.79% over the first quarter of 2025, but one quarter isn't enough for a projection. Comparing 2026 so far with all of 2025 gives −73.57%, a meaningless figure because it compares three months with twelve.
 - The margin rise of about half a point in every line is measured, but whether it comes from cheaper purchase prices or a change of supplier can't be seen from this data.
-- I haven't seen the term sheet's definition of revenue. After returns are subtracted, growth is 12.27%, and trade discounts, if any, aren't recorded in this data. Whether Rp 12 billion of funding makes sense is a decision that needs cash flow, liabilities, and a plan for using the funds.
+- I haven't seen the term sheet's definition of revenue. After returns are subtracted, growth is 12.27% (calculated from the existing output; the query hasn't been rerun), and trade discounts, if any, aren't recorded in this data. Whether Rp 12 billion of funding makes sense is a decision that needs cash flow, liabilities, and a plan for using the funds.
 
 ## Query appendix
 
@@ -125,7 +125,9 @@ INNER JOIN monthly_revenue prev
 ORDER BY month ASC
 ```
 
-The queries for the line and region breakdowns, margin, seasonal index, and six consistency checks are in the full query file. All six checks pass: the range of monthly growth, the quarters adding up to the months, cost of goods never exceeding order value, no month-to-month jump outside 0.33 to 3 times, the five regions adding up to 2025 revenue, and no rows breaking the cleaning rules.
+The queries for the line and region breakdowns, margin, seasonal index, and six consistency checks are in the full query file. All six checks pass: the range of monthly growth, the quarters adding up to the months, cost of goods never exceeding order value, no month-to-month jump outside 0.33 to 3 times, the five regions adding up to 2025 revenue, and no rows breaking the cleaning rules. These checks prove that the totals match and the figures sit within bounds, not that the cleaning rules are right. For that, the query file holds two follow-up queries that haven't been run: a duplicate audit and Grocery orders per outlet.
+
+## Data report
 
 ## Monthly revenue and year-on-year growth
 
@@ -194,4 +196,4 @@ Assembled from the monthly table. The nine quarters add up to the 27 months at f
 
 Unit growth is only calculated per line. The five lines and the five regions each add up to 5,753.58 million.
 
-Completed 17 October 2026 with a data cut-off of 31 March 2026, revised 9 November 2026. Query: 1-Kueri SQL.sql. Full output of every statement: 3-Hasil Kueri. Data for all three figures and extra calculations (quarters, Grocery, returns, 24-month index): 5-Data Grafik. All in the same folder.
+Completed 17 October 2026 with a data cut-off of 31 March 2026, revised 9 November and 18 December 2026. Query: 1-Kueri SQL.sql. Full output of every statement: 3-Hasil Kueri. Data for all three figures and extra calculations (quarters, Grocery, returns, 24-month index): 5-Data Grafik. All in the same folder.

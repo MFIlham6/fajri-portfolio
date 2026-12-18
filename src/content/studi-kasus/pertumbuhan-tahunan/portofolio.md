@@ -1,8 +1,8 @@
-**Pendapatan RetailMax tumbuh 12,37% dan lolos ambang 10%, ditopang pesanan yang lebih besar di empat dari lima lini produk**
+**Pendapatan RetailMax 2025 tumbuh 12,37% dan melewati ambang 10%, sementara Grocery kehilangan 8,35% pesanan**
 
 Pendapatan distributor fiktif RetailMax naik dari 5.120,15 juta menjadi 5.753,58 juta rupiah. Angka itu bertahan setelah 2.020 baris kotor dibuang dan tetap di atas 10% di tiga dari empat kuartal 2025. Satu-satunya lini yang menyusut, Grocery, kehilangan 8,35% pesanannya.
 
-Mochamad Fajri Ilham Nurdin, dikerjakan Oktober 2026, kueri lengkap dan hasilnya: folder Google Drive, mfajriilhamn@gmail.com
+Mochamad Fajri Ilham Nurdin, dikerjakan Oktober 2026, direvisi Desember 2026, kueri lengkap dan hasilnya: folder Google Drive
 
 Perusahaan dan datanya rekaan, dibuat untuk latihan Windata Academy. Seluruh angka di bawah dihitung dari satu berkas transaksi yang sama dan bisa dihitung ulang siapa pun.
 
@@ -12,7 +12,7 @@ Persoalannya. RetailMax menjual barang konsumsi ke 200 outlet pengecer di lima w
 
 Temuan intinya. Pendapatan 2025 tumbuh 12,37% dari 2024, 2,37 poin di atas ambang, dan 12,27% kalau retur dikurangkan. Marjin kotor ikut naik dari 26,48% ke 26,99%. Pertumbuhannya datang dari isi pesanan: pesanan naik 4,72%, unit per pesanan naik 10,34%, dan rupiah per unit di tiap lini hampir tetap. Per kuartal pertumbuhannya 9,59% sampai 13,89%. Grocery, lini terbesar dengan 24,98% pendapatan, menyusut 1,67%, dengan pesanan turun 8,35%. Kelima wilayah tumbuh 9,88% sampai 15,04%.
 
-Rekomendasinya. Angka 12,37% layak dibawa ke rapat bersama angka per kuartal dan per lini. Penurunan pesanan Grocery perlu disiapkan jawabannya sebelum ditanya, karena lini itu memegang hampir seperempat pendapatan. Layak tidaknya pendanaan adalah keputusan yang butuh bahan di luar data ini.
+Rekomendasinya. Angka 12,37% melewati ambang dan bisa dipakai di rapat bersama angka per kuartal dan per lini, setelah dicocokkan dengan definisi pendapatan di lembar ketentuan. Penurunan pesanan Grocery dicatat sebagai risiko niaga dengan pemilik dan tenggat, karena lini itu memegang hampir seperempat pendapatan. Layak tidaknya pendanaan butuh arus kas, kewajiban, dan rencana penggunaan dana, yang tidak ada di data ini.
 
 ## Cara data ini dibersihkan
 
@@ -28,13 +28,13 @@ Berkas mentah berisi 40.800 baris. Yang dipakai menghitung pertumbuhan 38.780 ba
 
 Ada 148 baris bertanggal setelah batas, tetapi di langkah keempat yang keluar hanya 142. Enam sisanya sudah keluar di langkah dua dan tiga karena nilainya kosong atau negatif. Angka 148 dicacah dari baris kanonik, angka 142 dicacah di langkah keempat.
 
-Urutan langkah pertama ikut menentukan hasil. Ada 120 nomor pesanan yang punya percobaan gagal bernilai kosong di tanggal yang sama dengan transaksi sebenarnya. Saya menomori baris di atas tabel mentah dengan urutan tanggal paling awal, lalu baris yang nilainya terisi, lalu baris bernilai positif, supaya transaksi yang sebenarnya yang tersimpan.
+Urutan langkah pertama ikut menentukan hasil. Ada 120 nomor pesanan yang punya percobaan gagal bernilai kosong di tanggal yang sama dengan transaksi sebenarnya. Saya menomori baris di atas tabel mentah dengan urutan tanggal paling awal, lalu baris yang nilainya terisi, lalu baris bernilai positif, supaya transaksi yang sebenarnya yang tersimpan. Urutan ini mendahulukan tanggal, jadi transaksi sah yang tanggalnya lebih akhir dari percobaan gagal bisa ikut terbuang, dan dua baris dengan tanggal dan status nilai yang sama tidak punya pemecah seri. Hasil yang tersimpan tidak bisa menunjukkan berapa kasusnya, tetapi dampaknya terbatas: kalau seluruh duplikat bertanggal 2024 (63,83 juta) ternyata transaksi sah, pertumbuhan masih 10,99%. Kueri audit untuk menghitungnya ada di berkas kueri dan belum dijalankan.
 
 Kalau pembersihan dilewati, pertumbuhannya terbaca 13,09%. Selisih 0,72 poin itu sebagian besar datang dari duplikat: nilai duplikat 2025 (113,50 juta) hampir dua kali nilai duplikat 2024 (63,83 juta), sementara retur hanya naik dari 77,30 juta ke 91,73 juta. Baris duplikat sendiri naik dari 291 ke 389, jauh lebih cepat daripada pesanan.
 
 ## Temuan
 
-Temuan 1. Tiga dari empat kuartal 2025 tumbuh di atas 10%. Kuartal pertama tumbuh 9,59%, kuartal kedua 12,77%, ketiga 13,02%, dan keempat 13,89%. Angka bulanan lebih bergoyang, dari 3,83% (Juni) sampai 24,31% (November), dan enam bulan jatuh di bawah 10%. Sebagian goyangan itu datang dari bulan pembanding. Desember 2024 melonjak 22,67% dari November 2024, sehingga Desember 2025, yang naik 3,36% dari November 2025, hanya tumbuh 4,74% secara tahunan. Simpangan baku pertumbuhan bulanan 7,24 poin. Kalau tiap bulan tumbuh 12,37% dengan simpangan 4 sampai 5 poin, enam bulan di bawah 10% masih muncul dengan peluang 8 sampai 15%, jadi enam bulan itu belum menjadi tanda pertumbuhan yang melemah.
+Temuan 1. Tiga dari empat kuartal 2025 tumbuh di atas 10%. Kuartal pertama tumbuh 9,59%, kuartal kedua 12,77%, ketiga 13,02%, dan keempat 13,89%. Angka bulanan lebih bergoyang, dari 3,83% (Juni) sampai 24,31% (November), dan enam bulan jatuh di bawah 10%. Sebagian goyangan itu datang dari bulan pembanding. Desember 2024 melonjak 22,67% dari November 2024, sehingga Desember 2025, yang naik 3,36% dari November 2025, hanya tumbuh 4,74% secara tahunan. Simpangan baku pertumbuhan bulanan 7,24 poin. Dengan goyangan sebesar itu dan baru dua tahun data, belum bisa dipastikan apakah enam bulan di bawah 10% menandai pelemahan atau variasi sementara. Per kuartal, tiga dari empat di atas 10% dan kuartal keempat paling tinggi.
 
 **Gambar 1. Pertumbuhan pendapatan tiap bulan 2025 terhadap bulan yang sama 2024**
 
@@ -46,7 +46,7 @@ Rentang data. 38.780 pesanan bersih dari 200 outlet, Januari 2024 sampai Desembe
 
 Yang terlihat. Enam batang merah berhenti di bawah garis dan enam batang abu-abu melewatinya.
 
-Temuan 2. Empat lini tumbuh, Grocery kehilangan pesanan. Snacks tumbuh 32,49%, Beverages 19,21%, Personal Care 15,52%, dan Household 9,43%. Grocery turun 1,67% dalam rupiah, padahal ia menyumbang 24,98% pendapatan 2025, porsi terbesar dari kelima lini. Sinyal yang lebih kuat ada di jumlah pesanannya: 4.802 menjadi 4.401, turun 8,35% (z = −4,18). Rupiah per pesanan Grocery naik 7,29%, sehingga penurunan rupiahnya kecil. Pesanan Grocery turun di kelima wilayah dengan besar yang serupa, dari 6,2% (Jabodetabek) sampai 11,7% (Kalimantan), dan beda antarwilayah tidak bermakna (chi-kuadrat 1,05, df 4). Sebagai ukuran dampak: tanpa penurunan Grocery, pertumbuhan total 12,85%, dan ruang 121,41 juta di atas ambang sama dengan 8,45% pendapatan Grocery 2025.
+Temuan 2. Empat lini tumbuh, Grocery kehilangan pesanan. Snacks tumbuh 32,49%, Beverages 19,21%, Personal Care 15,52%, dan Household 9,43%. Dalam rupiah, tambahan 633,43 juta datang dari Snacks 219,52 juta, Beverages 196,84 juta, Personal Care 144,86 juta, dan Household 96,63 juta, dikurangi Grocery 24,42 juta. Grocery turun 1,67% dalam rupiah, padahal ia menyumbang 24,98% pendapatan 2025, porsi terbesar dari kelima lini. Sinyal yang lebih kuat ada di jumlah pesanannya: 4.802 menjadi 4.401, turun 8,35%. Rupiah per pesanan Grocery naik 7,29%, sehingga penurunan rupiahnya kecil. Pesanan Grocery turun di kelima wilayah, dari 6,2% (Jabodetabek) sampai 11,7% (Kalimantan). Uji chi-kuadrat tidak menemukan bukti bahwa lajunya berbeda antarwilayah (1,05, df 4), tetapi itu tidak membuktikan lajunya sama. Sebagai ukuran dampak: tanpa penurunan Grocery, pertumbuhan total 12,85%, dan ruang 121,41 juta di atas ambang sama dengan 8,45% pendapatan Grocery 2025.
 
 **Gambar 2. Pertumbuhan per lini produk, 2025 terhadap 2024**
 
@@ -58,9 +58,9 @@ Rentang data. Dua tahun penuh, 2024 dan 2025. Kuartal pertama 2026 tidak ikut.
 
 Yang terlihat. Satu batang merah mengarah ke kiri, milik Grocery, lini dengan pangsa terbesar.
 
-Temuan 3. Pertumbuhannya datang dari isi pesanan, dan tersebar di jaringan. Pesanan naik 4,72%, dari 16.826 menjadi 17.621. Unit terjual naik 15,57% (304.245 menjadi 351.627), karena unit per pesanan naik dari 18,08 menjadi 19,95. Rupiah per unit di tiap lini hanya bergeser −0,11% sampai +0,05%, jadi kenaikan pendapatan tidak datang dari harga. Rupiah per unit gabungan turun 2,77% karena bauran bergeser ke lini yang lebih murah per unit, terutama Snacks. Marjin tiap lini naik dengan besar yang mirip, sekitar setengah poin. Di sisi pengecer, ke-200 outlet memesan di kedua tahun tanpa outlet baru atau yang berhenti: 112 tumbuh di atas 10%, 41 tumbuh 0 sampai 10%, 47 menyusut, dan median pertumbuhan per outlet 13,65%.
+Temuan 3. Pertumbuhannya datang dari isi pesanan, dan tersebar di jaringan. Pesanan naik 4,72%, dari 16.826 menjadi 17.621. Unit terjual naik 15,57% (304.245 menjadi 351.627), karena unit per pesanan naik dari 18,08 menjadi 19,95. Rupiah per unit di tiap lini hanya bergeser −0,11% sampai +0,05%, jadi kenaikan pendapatan berkaitan dengan volume. Data ini belum memisahkan perubahan harga tiap produk dari pergeseran produk di dalam satu lini. Rupiah per unit gabungan turun 2,77% karena bauran bergeser ke lini yang lebih murah per unit, terutama Snacks. Marjin kotor tiap lini naik 0,50 sampai 0,55 poin. Karena rupiah per unit hampir tetap, harga pokok per unit di tiap lini turun 0,63% sampai 0,80%. Di sisi pengecer, ke-200 outlet memesan di kedua tahun tanpa outlet baru atau yang berhenti: 112 tumbuh di atas 10%, 41 tumbuh 0 sampai 10%, 47 menyusut, dan median pertumbuhan per outlet 13,65%.
 
-Temuan 4. Pola musim tidak dipakai untuk mengoreksi pertumbuhan. Dengan rata-rata 2024 dan 2025, Desember (1,194) dan Maret (1,126) adalah bulan paling ramai, Februari (0,842) paling sepi. Indeks 27 bulan di berkas kueri (Maret 1,167, Februari 0,874) memberi Januari sampai Maret tiga pengamatan, termasuk 2026 yang sudah lebih tinggi karena pertumbuhan, sehingga ketiga bulan itu terangkat. Perbandingan tahun ke tahun sudah membandingkan bulan yang sama, jadi membaginya lagi dengan indeks musiman akan menghitung pola musim dua kali.
+Temuan 4. Pola musim tidak dipakai untuk mengoreksi pertumbuhan. Dengan rata-rata 2024 dan 2025, Desember (1,194) dan Maret (1,126) adalah bulan paling ramai, Februari (0,842) paling sepi. Indeks 27 bulan di berkas kueri (Maret 1,167, Februari 0,874) memberi Januari sampai Maret tiga pengamatan, termasuk 2026 yang sudah lebih tinggi karena pertumbuhan, sehingga ketiga bulan itu terangkat. Perbandingan tahun ke tahun sudah membandingkan bulan yang sama, jadi membaginya lagi dengan indeks musiman akan menghitung pola musim dua kali. Dua tahun data juga belum cukup untuk menyebut pola musim ini stabil.
 
 **Gambar 3. Indeks musiman tiap bulan kalender, rata-rata 2024 dan 2025**
 
@@ -81,7 +81,7 @@ Data yang tersedia satu tabel dengan sepuluh kolom: nomor pesanan, tanggal, outl
 - Penurunan pesanan Grocery terbukti, sebabnya belum. Tidak ada kolom tentang pesaing, harga di pasar, potongan, peluncuran produk, perubahan rak, atau pemasaran.
 - Data berhenti 31 Maret 2026. Kuartal pertama 2026 tumbuh 12,79% terhadap kuartal pertama 2025, tetapi satu kuartal belum cukup untuk proyeksi. Membandingkan 2026 berjalan dengan 2025 penuh memberi −73,57%, angka yang tidak berarti karena membandingkan tiga bulan dengan dua belas bulan.
 - Kenaikan marjin sekitar setengah poin di semua lini terukur, tetapi apakah ia datang dari harga beli yang lebih murah atau perubahan pemasok tidak bisa dilihat dari data ini.
-- Definisi pendapatan di lembar ketentuan belum saya lihat. Setelah retur dikurangkan pertumbuhannya 12,27%, dan potongan dagang, kalau ada, tidak tercatat di data ini. Kelayakan pendanaan Rp 12 miliar adalah keputusan yang butuh arus kas, kewajiban, dan rencana penggunaan dana.
+- Definisi pendapatan di lembar ketentuan belum saya lihat. Setelah retur dikurangkan pertumbuhannya 12,27% (dihitung dari keluaran yang ada, kuerinya belum dijalankan ulang), dan potongan dagang, kalau ada, tidak tercatat di data ini. Kelayakan pendanaan Rp 12 miliar adalah keputusan yang butuh arus kas, kewajiban, dan rencana penggunaan dana.
 
 ## Lampiran kueri
 
@@ -125,7 +125,9 @@ INNER JOIN monthly_revenue prev
 ORDER BY month ASC
 ```
 
-Kueri pemecahan per lini dan wilayah, marjin, indeks musiman, dan enam pemeriksaan konsistensi ada di berkas kueri lengkap. Keenam pemeriksaan lolos: rentang pertumbuhan bulanan, jumlah kuartal sama dengan jumlah bulan, harga pokok tidak melebihi nilai pesanan, tidak ada lompatan bulan ke bulan di luar 0,33 sampai 3 kali, jumlah lima wilayah sama dengan pendapatan 2025, dan tidak ada baris yang melanggar aturan pembersihan.
+Kueri pemecahan per lini dan wilayah, marjin, indeks musiman, dan enam pemeriksaan konsistensi ada di berkas kueri lengkap. Keenam pemeriksaan lolos: rentang pertumbuhan bulanan, jumlah kuartal sama dengan jumlah bulan, harga pokok tidak melebihi nilai pesanan, tidak ada lompatan bulan ke bulan di luar 0,33 sampai 3 kali, jumlah lima wilayah sama dengan pendapatan 2025, dan tidak ada baris yang melanggar aturan pembersihan. Pemeriksaan ini membuktikan bahwa jumlah-jumlahnya cocok dan angkanya di dalam batas, belum membuktikan bahwa aturan pembersihannya tepat. Untuk itu berkas kueri memuat dua kueri lanjutan yang belum dijalankan: audit duplikat dan pesanan Grocery per outlet.
+
+## Laporan data
 
 ## Pendapatan bulanan dan pertumbuhan tahun ke tahun
 
@@ -194,4 +196,4 @@ Dirakit dari tabel bulanan. Jumlah sembilan kuartal sama dengan jumlah 27 bulan 
 
 Unit tumbuh hanya dihitung per lini. Jumlah kelima lini dan kelima wilayah masing-masing 5.753,58 juta.
 
-Dikerjakan 17 Oktober 2026 dengan tanggal batas data 31 Maret 2026, direvisi 9 November 2026. Kueri: 1-Kueri SQL.sql. Keluaran lengkap tiap statement: 3-Hasil Kueri. Data ketiga gambar dan hitungan tambahan (kuartal, Grocery, retur, indeks 24 bulan): 5-Data Grafik. Semuanya di folder yang sama.
+Dikerjakan 17 Oktober 2026 dengan tanggal batas data 31 Maret 2026, direvisi 9 November dan 18 Desember 2026. Kueri: 1-Kueri SQL.sql. Keluaran lengkap tiap statement: 3-Hasil Kueri. Data ketiga gambar dan hitungan tambahan (kuartal, Grocery, retur, indeks 24 bulan): 5-Data Grafik. Semuanya di folder yang sama.

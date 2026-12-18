@@ -1,4 +1,4 @@
-**Pemakai fitur sosial di pekan pertama 6,84 poin lebih sering kembali, dan ukuran percobaan menentukan uji mana yang berjalan lebih dulu**
+**Pemakai fitur sosial di pekan pertama lebih sering kembali sebulan kemudian, dan ukuran percobaan menentukan uji mana yang berjalan lebih dulu**
 
 Mochamad Fajri Ilham Nurdin, dikerjakan Oktober 2026, kueri lengkap dan berkas pemeriksaan: folder Google Drive, mfajriilhamn@gmail.com
 
@@ -30,11 +30,11 @@ Dedup memilih satu baris per ActivityID dengan tiga kunci: tanggal paling awal, 
 
 Ditolak: memungut salinan sembarang. Cacah barisnya sama, 58.500, tetapi jenis kosong yang lolos jadi 795 alih-alih 779 dan hasilnya tidak bisa diulang.
 
-Sesi berdurasi nol atau negatif dibuang, karena yang diukur keterlibatan, dan membuka aplikasi tanpa menonton apa pun tidak dihitung.
+Sesi berdurasi nol atau negatif dibuang, karena yang diukur keterlibatan, dan membuka aplikasi tanpa menonton apa pun tidak dihitung. Aturan ini tidak membuang fitur sosial: 8.680 baris Share dan 7.016 baris Comment tetap berdurasi positif, dan seluruh baris berdurasi nol atau negatif hanya 0,83%.
 
 Ditolak: menghitung sesi nol sebagai aktif. Itu sah untuk mengukur jangkauan, tetapi anggaran ini ditujukan untuk membuat orang tinggal lebih lama.
 
-Jendela pemaparan hari ke-0 sampai ke-7 dan jendela kembali hari ke-25 sampai ke-35, dihitung dari aktivitas pertama tiap orang. Batas kelayakan, 24 Februari 2026, diturunkan dari jendela kembali.
+Jendela pemaparan hari ke-0 sampai ke-7 dan jendela kembali hari ke-25 sampai ke-35, dihitung dari aktivitas pertama tiap orang yang terlihat di data. Karena tanggal daftar tidak ada, pekan pertama di sini berarti tujuh hari sejak aktivitas pertama yang terlihat, dan pengguna lama yang baru muncul ikut terhitung. Batas kelayakan, 24 Februari 2026, diturunkan dari jendela kembali.
 
 Ditolak: menilai semua pengguna. Tiga puluh lima pengguna terakhir tidak mungkin terlihat kembali karena datanya berakhir, dan tingkat kembali kedua kelompok turun sekitar satu poin tanpa ada perilaku yang berubah.
 
@@ -42,13 +42,15 @@ Ambang segmen teratas lebih dari 10 aktivitas sebulan, disebut setiap kali angka
 
 Ditolak: memilih ambang sesudah melihat hasil. Pada ambang 8 segmen teratas menyumbang 51,03% aktivitas, pada ambang 12 hanya 9,94%, dari data yang sama.
 
-Sesudah perbandingan utama keluar, saya menambahkan empat pemeriksaan sendiri: memisahkan kohort Juli 2025 yang bercampur pengguna lama, menyamakan jumlah hari aktif di pekan pertama beserta selangnya, menghitung berapa orang yang dibutuhkan sebuah percobaan, dan membandingkan pola pengguna yang pertama terlihat dengan pola yang muncul tanpa pendaftar baru sama sekali.
+Sesudah perbandingan utama keluar, saya menambahkan empat pemeriksaan sendiri: memisahkan kohort Juli 2025 yang bercampur pengguna lama, mengelompokkan pengguna menurut jumlah hari aktif di pekan pertama sebagai uji kepekaan, menghitung berapa orang yang dibutuhkan sebuah percobaan, dan membandingkan pola pengguna yang pertama terlihat dengan pola yang muncul tanpa pendaftar baru sama sekali.
+
+## Temuan
 
 ## Temuan 1
 
 Pengguna yang pertama kali terlihat di data turun dari 340 pada Agustus 2025 menjadi 25 pada Maret 2026, sementara pengguna aktif bulanan tetap di 808 sampai 840. Angka ini belum tentu berarti pendaftar baru berkurang. Tabel tidak memuat tanggal daftar, dan rata-rata tiap pengguna aktif di 38,2% bulan yang ada (7.396 pasangan pengguna dan bulan, dari 2.153 pengguna dan 9 bulan). Sekelompok pengguna lama dengan peluang aktif sebesar itu, tanpa satu pun pendaftar baru, akan pertama kali terlihat sebanyak 515 orang pada Agustus dan 18 orang pada Maret, turun 96,5%. Pola di data mirip pola itu, jadi penurunan 340 ke 25 bisa datang dari pengguna lama yang baru muncul, dari pendaftar yang berkurang, atau dari keduanya.
 
-Akibatnya untuk anggaran: percobaan pada pendaftar baru belum bisa dijadwalkan sebelum tim data menyebut jumlah pendaftar baru per bulan, dan ukurannya lebih besar dari yang terlihat. Untuk menangkap selisih 6,84 poin dari Temuan 3 dengan peluang 80% pada taraf 5%, butuh sekitar 798 orang per kelompok, atau sekitar 1.600 orang. Ajakan berbagi hanya menggerakkan sebagian peserta, jadi efek pada seluruh kelompok akan lebih kecil. Kalau tinggal 2 poin, kebutuhannya sekitar 9.437 orang per kelompok. Selisih mentah 8,46 poin hanya butuh 511 orang per kelompok, tetapi angka itu masih memuat perbedaan jenis pengguna.
+Akibatnya untuk anggaran: percobaan pada pendaftar baru belum bisa dijadwalkan sebelum tim data menyebut jumlah pendaftar baru per bulan, dan ukurannya lebih besar dari yang terlihat. Selisih terkecil yang ingin ditangkap ditetapkan tim produk sebelum percobaan berjalan, jadi angka berikut skenario. Untuk selisih 6,84 poin dari uji kepekaan di Temuan 3, dengan peluang 80% pada taraf 5%, butuh sekitar 798 orang per kelompok atau 1.596 orang, yaitu 532 pendaftar baru per bulan selama satu kuartal sebelum ada yang gugur. Ajakan berbagi hanya menggerakkan sebagian peserta, dan hasilnya dibaca pada semua yang diajak, jadi efek pada seluruh kelompok akan lebih kecil. Kalau tinggal 2 poin, kebutuhannya sekitar 9.437 orang per kelompok. Selisih mentah 8,46 poin hanya butuh 511 orang per kelompok, tetapi angka itu masih memuat perbedaan jenis pengguna.
 
 **Gambar 1. Pengguna yang pertama kali terlihat di data, per bulan**
 
@@ -80,7 +82,7 @@ Yang terlihat. Garis merah bergerak di antara 24,17% dan 27,08%, dengan satu pun
 
 Dari 2.118 pengguna yang jendela 30 harinya utuh, mereka yang menyentuh berbagi atau komentar dalam tujuh hari pertama kembali 67,22% (687 dari 1.022), dibanding 58,76% (644 dari 1.096) pada yang tidak. Selisihnya 8,46 poin, dengan selang kepercayaan 95% dari 4,37 sampai 12,56 poin, jadi terlalu besar untuk kebetulan. Penyebabnya belum diketahui.
 
-Pemeriksaan tambahan menunjukkan bahwa sebagian selisih ini datang dari jenis penggunanya. Pemakai fitur sosial sudah lebih rajin sejak awal: pada kohort Agustus 2025 dan sesudahnya, mereka aktif rata-rata 3,62 hari di pekan pertama, lawan 2,91 hari. Kalau jumlah hari aktif pekan pertama disamakan, selisihnya menjadi 6,84 poin (rata-rata tertimbang tiga lapisan di Gambar 3, selang 95% 2,72 sampai 10,96 poin). Angka ini kemungkinan masih terlalu tinggi, karena lapisan 3 hari atau lebih menampung orang yang aktif 3 sampai 8 hari, dan pemakai fitur sosial lebih banyak di ujung atasnya. Per lapisan, hanya lapisan 2 hari yang jelas terpisah dari nol (11,40 ± 8,16 poin), sedangkan lapisan 1 hari (3,09 ± 12,05 poin) terlalu kecil untuk dibaca sendiri. Berbagi saja, komentar saja, dan keduanya memberi angka berdekatan, 66,32% sampai 69,89%, sehingga tidak ada satu fitur yang menonjol. Satu hal lagi: 1.997 dari 2.153 pengguna aktif (92,75%) pernah memakai fitur sosial selama sembilan bulan, jadi ruang yang tersisa ada di pekan pertama.
+Pemeriksaan tambahan menunjukkan bahwa sebagian selisih ini datang dari jenis penggunanya. Pemakai fitur sosial sudah lebih rajin sejak awal: pada kohort Agustus 2025 dan sesudahnya, mereka aktif rata-rata 3,62 hari di pekan pertama, lawan 2,91 hari. Setelah pengguna dikelompokkan menurut jumlah hari aktif pekan pertama, selisihnya masih 6,84 poin (rata-rata tertimbang tiga lapisan di Gambar 3, selang 95% 2,72 sampai 10,96 poin). Ini uji kepekaan yang belum bersih dari pengaruh lain, dan arah biasnya bisa ke dua sisi. Hari aktif diukur di jendela yang sama dengan pemakaian fitur, jadi kalau fitur sosial ikut menaikkan hari aktif, sebagian pengaruhnya ikut terpotong. Sebaliknya, lapisan 3 hari atau lebih menampung orang yang aktif 3 sampai 8 hari, pemakai fitur sosial lebih banyak di ujung atasnya, dan sifat pengguna lain tidak ada di data. Per lapisan, hanya lapisan 2 hari yang jelas terpisah dari nol (11,40 ± 8,16 poin), sedangkan lapisan 1 hari (3,09 ± 12,05 poin) terlalu kecil untuk dibaca sendiri. Berbagi saja, komentar saja, dan keduanya memberi angka berdekatan, 66,32% sampai 69,89%, sehingga tidak ada satu fitur yang menonjol. Satu hal lagi: 1.997 dari 2.153 pengguna aktif (92,75%) pernah memakai fitur sosial selama sembilan bulan, jadi ruang yang tersisa ada di pekan pertama.
 
 Temuan ini cukup untuk memutuskan apa yang diuji, dan belum cukup untuk membangun fitur dengan seluruh anggaran.
 
@@ -92,7 +94,7 @@ Apa yang tergambar. Persen pengguna yang aktif lagi pada hari ke-25 sampai ke-35
 
 Rentang data. 2.118 pengguna dengan aktivitas pertama paling lambat 24 Februari 2026. 35 pengguna sesudah tanggal itu dikeluarkan.
 
-Yang terlihat. Batang merah lebih panjang di keempat pasang. Jaraknya 8,46 poin untuk seluruh kohort, lalu 3,09, 11,40, dan 5,61 poin setelah jumlah hari aktif disamakan. Gambar ini menunjukkan hubungan dan tidak menunjukkan sebab.
+Yang terlihat. Batang merah lebih panjang di keempat pasang. Jaraknya 8,46 poin untuk seluruh kohort, lalu 3,09, 11,40, dan 5,61 poin per lapisan jumlah hari aktif. Gambar ini menunjukkan hubungan dan tidak menunjukkan sebab.
 
 ## Temuan 4
 
@@ -102,22 +104,22 @@ Memperbaiki satu platform dan menyasar segmen teratas tidak masuk daftar uji kua
 
 ## Rekomendasi dan pembagian anggaran
 
-Langkah pertama tidak butuh biaya: tanyakan ke tim data berapa pendaftar baru per bulan, dan ke tim produk apa yang berjalan pada Februari 2026. Sesudah itu:
+Rp 500 juta saya perlakukan sebagai plafon yang dibuka per tahap dan tidak wajib habis. Tahap 1 tidak butuh biaya pengembangan: tanyakan ke tim produk apa yang berjalan pada Februari 2026, ke tim data berapa pendaftar baru per bulan, dan ke tim teknik berapa taksiran biaya tiap percobaan. Kalau kenaikan Februari ternyata datang dari konten atau kampanye, hal itu diuji lebih dulu karena lebih murah. Sesudah itu, satu percobaan per tahap:
 
 | langkah | anggaran | yang diuji dan syaratnya |
 |---|---|---|
-| uji rekomendasi tayangan pada pengguna lama, diundi, mulai sekarang | Rp 150 juta | apakah rekomendasi yang lebih baik menambah frekuensi kunjungan, bentuk kenaikan yang terjadi di Februari; dipilih karena pesertanya sudah tersedia, dan data ini tidak memuat petunjuk tentang rekomendasi |
-| uji ajakan berbagi di pekan pertama pada pendaftar baru, diundi | Rp 150 juta | apakah mendorong berbagi mengubah tingkat kembali; mulai kalau pendaftar baru cukup untuk sekitar 1.600 orang dalam satu kuartal, atau lebih kalau efeknya lebih kecil |
-| cadangan perluasan | Rp 200 juta | dilepas hanya untuk percobaan yang lolos ukuran keberhasilan yang ditulis sebelum percobaan berjalan |
+| tahap 2: uji rekomendasi tayangan pada pengguna lama, diundi | paling banyak Rp 150 juta | apakah rekomendasi yang lebih baik menambah frekuensi kunjungan, bentuk kenaikan yang terjadi di Februari; dipilih karena pesertanya sudah tersedia, dan data ini tidak memuat petunjuk tentang rekomendasi. Ukuran utama: rata-rata hari aktif per pengguna dalam 28 hari (Maret 24,32% setara 7,5 hari per pengguna bulanan, target 35% setara 10,9 hari). Pembanding: tampilan rekomendasi sekarang. Ukuran pengaman: durasi sesi rata-rata, tingkat kembali hari ke-25 sampai ke-35, dan jumlah pengguna bulanan |
+| tahap 3: uji ajakan berbagi di pekan pertama pada pendaftar baru, diundi per pengguna | paling banyak Rp 150 juta | apakah mendorong berbagi mengubah tingkat kembali. Ukuran utama: tingkat kembali hari ke-25 sampai ke-35, dibaca pada semua yang diajak, termasuk yang tidak berbagi, supaya pilih-diri tidak masuk lagi. Ukuran kedua: pemakaian Share dan Comment, hari aktif. Mulai kalau pendaftar baru 532 per bulan atau lebih (1.596 orang dalam satu kuartal), atau lebih kalau efeknya lebih kecil; kalau syarat ini terpenuhi lebih awal, uji ini bisa didahulukan |
+| tahap 4: cadangan perluasan | Rp 200 juta | dilepas hanya untuk percobaan yang lolos ukuran keberhasilan yang ditulis sebelum percobaan berjalan dan tidak memperburuk ukuran pengamannya |
 
-Besaran Rp 150 juta per percobaan adalah asumsi biaya membangun dan mengukur satu fitur selama satu kuartal, tidak dihitung dari data. Permainan berhadiah dan menonton luring belum dibiayai karena data tidak memuat petunjuk tentang keduanya. Ukuran keberhasilan sengaja tidak saya tetapkan, karena itu keputusan produk. Yang bisa saya sediakan adalah hitungan berapa orang yang dibutuhkan untuk tiap besaran selisih.
+Plafon per percobaan adalah asumsi biaya membangun dan mengukur satu fitur selama satu kuartal, tidak dihitung dari data. Biaya sebenarnya datang dari taksiran tim teknik dan kemungkinan berbeda antara kedua percobaan, dan sisa plafon kembali ke cadangan. Permainan berhadiah dan menonton luring belum dibiayai karena data tidak memuat petunjuk tentang keduanya. Angka ukuran keberhasilan sengaja tidak saya tetapkan, karena itu keputusan produk, tetapi angka itu ditulis sebelum percobaan mulai, dan hasil yang tidak bermakna dibaca bersama selangnya sebelum disimpulkan tidak ada efek. Yang bisa saya sediakan adalah hitungan berapa orang yang dibutuhkan untuk tiap besaran selisih. Ukuran pengaman di luar data ini, seperti keluhan, pencopotan aplikasi, dan pembatalan langganan, perlu disediakan tim produk.
 
 ## Batas
 
-- Selisih tingkat kembali, 8,46 poin mentah atau 6,84 poin sesudah disamakan, adalah hubungan. Percobaan diusulkan karena hubungan saja tidak menunjukkan sebab.
-- Target 35% dan anggaran Rp 500 juta datang dari keputusan internal, tidak diturunkan dari data.
+- Selisih tingkat kembali, 8,46 poin mentah atau 6,84 poin pada uji kepekaan, adalah hubungan pada pengguna yang pertama terlihat di data, yang belum tentu pendaftar baru. Percobaan diusulkan karena hubungan saja tidak menunjukkan sebab.
+- Target 35% dan anggaran Rp 500 juta datang dari keputusan internal, tidak diturunkan dari data. Stickiness juga bisa naik karena pengguna bulanan turun (838 menjadi 500 dengan rata-rata harian tetap 204 memberi 40,8%), jadi target dibaca bersama jumlah pengguna bulanan.
 - Kenaikan pendapatan dan ROI tidak bisa dihitung karena tidak ada satu pun angka rupiah di data, dan pekerjaan ini tidak memuat proyeksi kenaikan stickiness.
-- Sembilan bulan berarti tiap bulan muncul sekali, jadi pola musiman tidak bisa dipisahkan dari perubahan sungguhan. Tanpa tanggal daftar, pendaftar baru juga tidak bisa dipisahkan dari pengguna lama yang baru muncul.
+- Sembilan bulan berarti tiap bulan muncul sekali, jadi pola musiman tidak bisa dipisahkan dari perubahan sungguhan. Tanpa tanggal daftar, pendaftar baru juga tidak bisa dipisahkan dari pengguna lama yang baru muncul. Tingkat kembali dihitung ya atau tidak, jadi satu hari aktif dan sebelas hari aktif pada hari ke-25 sampai ke-35 dihitung sama.
 
 ## Cara memeriksa
 
