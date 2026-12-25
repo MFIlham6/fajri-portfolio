@@ -351,8 +351,8 @@ const builtInProjects: Project[] = [
       t("A warehouse decided in July 2026 is ready after June 2027, so up to then the medium scenario needs about 3 months of emergency rent (Rp 5.7 billion) and the fast one 5 months (Rp 9.5 billion).", "Gudang yang diputuskan Juli 2026 baru siap setelah Juni 2027, jadi sampai saat itu skenario sedang butuh sekitar 3 bulan sewa darurat (Rp 5,7 miliar) dan skenario cepat 5 bulan (Rp 9,5 miliar)."),
     ],
     recommendation: t(
-      "No build call, as the mandate asked. The analysis shows the consequence of each scenario, the July to September 2026 orders that will separate them, and a third option: start work that is cheap to cancel (permits, design, site selection) while waiting for the data.",
-      "Tidak memberi keputusan bangun atau tidak, sesuai mandat. Analisis menunjukkan akibat tiap skenario, pesanan Juli sampai September 2026 yang akan memisahkannya, dan opsi ketiga: memulai pekerjaan yang murah kalau batal (izin, desain, pemilihan lahan) sambil menunggu data.",
+      "No build call, as the mandate asked. The analysis shows the consequence of each scenario, the July to September 2026 orders that will separate them, and a third option: start early work (permits, design, site selection) while waiting for the data. The cost of cancelling that work isn't in the data.",
+      "Tidak memberi keputusan bangun atau tidak, sesuai mandat. Analisis menunjukkan akibat tiap skenario, pesanan Juli sampai September 2026 yang akan memisahkannya, dan opsi ketiga: memulai pekerjaan awal (izin, desain, pemilihan lahan) sambil menunggu data. Biaya kalau pekerjaan itu batal belum ada di data.",
     ),
     limits: t(
       "The three rates come from the planning team and aren't judged for likelihood. 17.1% is how far a past forecast overshot, not a statistical range. Rent is counted to June 2027 only, so it is a lower bound.",
@@ -963,7 +963,7 @@ const builtInProjects: Project[] = [
     sentence: t("Rebuilding a board-meeting screen from 4,723 survey responses before a Rp 4.8 billion technician decision", "Menyusun ulang layar rapat dari 4.723 respons survei sebelum keputusan teknisi Rp 4,8 miliar"),
     tags: [tag.powerbi, tag.viz, tag.dashboard],
     info: [t("Power BI", "Power BI"), ...windataNov],
-    figure: { src: img("suara-pelanggan", "gambar-6.png"), label: t("Figure 6: the Overview page of the Power BI dashboard", "Gambar 6: halaman Overview dashboard Power BI") },
+    figure: { src: img("suara-pelanggan", "gambar-6.png"), label: t("Figure 6: page 01 of the Power BI dashboard", "Gambar 6: halaman 01 dashboard Power BI") },
     summary: t(
       "A home internet provider was about to spend Rp 4.8 billion a year on 40 field technicians, assuming customers leave because of the network. The meeting screen only showed the overall score going up. I rebuilt that screen from the same survey data until it showed which dimension sets apart the customers who intend to leave.",
       "Sebuah penyedia internet rumahan hendak membelanjakan Rp 4,8 miliar per tahun untuk 40 teknisi lapangan, dengan anggapan pelanggan pergi karena jaringan. Layar rapat hanya menampilkan skor keseluruhan yang naik. Saya menyusun ulang layar itu dari data survei yang sama sampai terlihat dimensi mana yang membedakan pelanggan yang berniat berhenti.",
@@ -973,8 +973,8 @@ const builtInProjects: Project[] = [
       "4.723 respons survei dari enam kota, Januari sampai Desember 2025: lima dimensi penilaian, skor keseluruhan, niat melanjutkan, dan kategori keluhan dari 1.564 responden. Juni hanya disurvei satu minggu.",
     ),
     decisions: [
-      t("The overall score was split into three lines, with customer service the only colored one. A single overall line was rejected because its rise hides the dimension falling beneath it.", "Skor keseluruhan dipecah menjadi tiga garis, dengan layanan pelanggan satu-satunya yang berwarna. Satu garis keseluruhan ditolak karena kenaikannya menutupi dimensi yang turun di bawahnya."),
-      t("Drivers are shown as the score gap between those who stay and those who intend to leave, not as yearly averages.", "Pendorong ditampilkan sebagai selisih skor antara yang bertahan dan yang berniat berhenti, bukan rata-rata setahun."),
+      t("The overall score was split into three lines, with customer service the thickest and darkest. A single overall line was rejected because its rise hides the dimension falling beneath it.", "Skor keseluruhan dipecah menjadi tiga garis, dengan layanan pelanggan paling tebal dan paling gelap. Satu garis keseluruhan ditolak karena kenaikannya menutupi dimensi yang turun di bawahnya."),
+      t("Scores from those who stay and those who intend to leave sit side by side as paired bars, because a yearly average compares no one.", "Skor yang bertahan dan yang berniat berhenti dijajarkan sebagai batang berpasangan, karena rata-rata setahun tidak membandingkan siapa pun."),
       t("Speed is shown as the spread of ratings per city, because its average falls on the rating respondents chose least often.", "Kecepatan ditampilkan sebagai sebaran nilai per kota, karena rata-ratanya jatuh di nilai yang paling jarang dipilih responden."),
     ],
     findings: [
@@ -983,8 +983,8 @@ const builtInProjects: Project[] = [
       t("1,271 of 1,272 low speed ratings come from Bandung, Medan, and Balikpapan. The network problem is real, but it isn't what sets leavers apart.", "1.271 dari 1.272 nilai kecepatan rendah datang dari Bandung, Medan, dan Balikpapan. Masalah jaringan nyata, tetapi bukan pembeda yang berniat pergi."),
     ],
     recommendation: t(
-      "Postpone the 40 technicians until the next meeting and decide again alongside a customer service plan. Shift this quarter's priority to customer service in Jakarta, and keep network work in the three legacy cities as a separate, costed proposal.",
-      "Tunda 40 teknisi sampai rapat berikutnya dan putuskan ulang berdampingan dengan rencana layanan pelanggan. Ubah prioritas kuartal ini ke layanan pelanggan Jakarta, dan jadikan perbaikan jaringan di tiga kota lama usulan terpisah dengan hitungan biayanya sendiri.",
+      "Postpone the 40 technicians until the next meeting to reassess the allocation, and decide again alongside a customer service plan. Start this quarter's customer service work in Jakarta, home to 374 of the 862 respondents who intend to leave, and keep network work in the three legacy cities as a separate, costed proposal.",
+      "Tunda 40 teknisi sampai rapat berikutnya untuk menilai ulang alokasinya, lalu putuskan ulang berdampingan dengan rencana layanan pelanggan. Mulai perbaikan layanan pelanggan kuartal ini dari Jakarta, tempat 374 dari 862 responden yang berniat berhenti berada, dan jadikan perbaikan jaringan di tiga kota lama usulan terpisah dengan hitungan biayanya sendiri.",
     ),
     limits: t(
       "The survey measures intent to leave (18.3%), not actual churn (2.6% a month), and the two aren't multiplied into rupiah. The relationships shown are associations, not causes.",
@@ -1009,8 +1009,8 @@ const builtInProjects: Project[] = [
     info: [t("Power BI", "Power BI"), ...windataNov],
     figure: { src: img("pengiriman-same-day", "gambar-4.png"), label: t("Figure 4: extra minutes per order by process stage", "Gambar 4: tambahan menit per order menurut tahap proses") },
     summary: t(
-      "A same-day delivery operator was about to lease 12 vans worth Rp 2.1 billion a year after on-time fell from 94.2% to 82.6%. The extra time turns out to appear before the vehicles leave: the dispatch queue accounts for 78.2%, last mile for 3.8%.",
-      "Sebuah operator pengiriman same-day hendak menyewa 12 van senilai Rp 2,1 miliar per tahun setelah on-time turun dari 94,2% ke 82,6%. Tambahan waktunya ternyata muncul sebelum kendaraan berangkat: antrean dispatch menyumbang 78,2%, last mile 3,8%.",
+      "A same-day delivery operator was about to lease 12 vans worth Rp 2.1 billion a year after on-time across all orders fell from 94.2% to 82.6% (same-day alone: 91.9% to 75.9%). The extra time turns out to appear before the vehicles leave: the dispatch queue accounts for 78.2%, last mile for 3.8%.",
+      "Sebuah operator pengiriman same-day hendak menyewa 12 van senilai Rp 2,1 miliar per tahun setelah on-time semua order turun dari 94,2% ke 82,6% (same-day saja: 91,9% ke 75,9%). Tambahan waktunya ternyata muncul sebelum kendaraan berangkat: antrean dispatch menyumbang 78,2%, last mile 3,8%.",
     ),
     data: t(
       "72,000 orders from 1 May to 29 June 2026 across eight hubs, with the duration of each process stage, plus hub-day and hub-day-hour summaries. The same-day cut-off moved from 14:00 to 16:00 on 17 June.",
@@ -1023,12 +1023,12 @@ const builtInProjects: Project[] = [
     ],
     findings: [
       t("All thirteen days after the change sit below the baseline's lower limit of 92.2%.", "Ketiga belas hari sesudah perubahan berada di bawah batas bawah baseline 92,2%."),
-      t("Jakarta and Bandung carry 64.1% of the extra lateness. Their orders placed 15:00 to 17:59 were late 49.5% and 59.9% of the time.", "Jakarta dan Bandung membawa 64,1% tambahan keterlambatan. Order mereka pukul 15:00 sampai 17:59 terlambat 49,5% dan 59,9%."),
-      t("Same-day orders in that window now wait 54.1 minutes at dispatch instead of 31.0. Average van utilization is 65.1%, and no hub is above 69.9%.", "Order same-day di jam itu kini menunggu 54,1 menit di dispatch, bukan 31,0. Utilisasi van rata-rata 65,1%, dan tidak ada hub di atas 69,9%."),
+      t("Jakarta and Bandung carry 64.1% of the extra lateness. Of all their orders placed 15:00 to 17:59, 49.5% and 59.9% were late.", "Jakarta dan Bandung membawa 64,1% tambahan keterlambatan. Dari semua order mereka pukul 15:00 sampai 17:59, 49,5% dan 59,9% terlambat."),
+      t("Same-day orders in that window wait 54.1 minutes at dispatch, up from 31.0. Average van utilization is 65.1%, and no hub is above 69.9%.", "Order same-day di jam itu menunggu 54,1 menit di dispatch, naik dari 31,0 menit. Utilisasi van rata-rata 65,1%, dan tidak ada hub di atas 69,9%."),
     ],
     recommendation: t(
-      "Hold the 12-van contract for two weeks. Test extra dispatch capacity from 15:00 to 18:00 in Jakarta and Bandung with the number of vans held fixed. It succeeds if the test group's on-time returns to 92.2% or higher and dispatch excess minutes fall by at least 50%.",
-      "Tunda kontrak 12 van selama dua minggu. Uji tambahan kapasitas dispatch pukul 15:00 sampai 18:00 di Jakarta dan Bandung dengan jumlah van ditahan tetap. Berhasil kalau on-time kelompok uji kembali ke 92,2% atau lebih dan menit kelebihan dispatch turun minimal 50%.",
+      "Hold the 12-van contract for two weeks. Test extra dispatch staff from 15:00 to 18:00 in Jakarta and Bandung with the number of vans held fixed. Extra staff goes in on 7 of 14 days picked by a draw. It helps if same-day on-time for 15:00 to 17:59 orders is at least 9 points above the other 7 days, and counts as recovered at 87% (26.3% now, 93.0% before). Two weeks at two hubs give early evidence only.",
+      "Tunda kontrak 12 van selama dua minggu. Uji tambahan staf dispatch pukul 15:00 sampai 18:00 di Jakarta dan Bandung dengan jumlah van ditahan tetap. Tambahan staf diberikan pada 7 dari 14 hari yang dipilih lewat undian. Ia membantu kalau on-time order same-day pukul 15:00 sampai 17:59 minimal 9 poin di atas 7 hari lainnya, dan disebut pulih kalau mencapai 87% (26,3% sekarang, 93,0% sebelumnya). Dua minggu di dua hub hanya memberi bukti awal.",
     ),
     limits: t(
       "This analysis is observational, so the cut-off change coincides with the decline but isn't proven as the cause. Utilization is a daily average and could hide hourly peaks. Rp 2.1 billion is a contract on hold, not a saving.",
@@ -1063,16 +1063,16 @@ const builtInProjects: Project[] = [
     decisions: [
       t("Level and direction are drawn on two axes. A combined score was rejected because six pairs of outlets have identical figures in both columns and only their trajectory tells them apart.", "Tingkat dan arah digambar di dua sumbu. Skor gabungan ditolak karena enam pasang gerai punya angka sama persis di kedua kolom dan hanya lintasannya yang memisahkan mereka."),
       t("All three rankings are shown side by side, so the reader sees that equally valid rankings give different lists.", "Ketiga peringkat ditampilkan berdampingan, supaya pembaca melihat bahwa peringkat yang sama sahnya memberi daftar berbeda."),
-      t("Small-multiple panels share a fixed axis, because automatic axes made flat outlets look as steep as ones that fell 38%.", "Panel kecil memakai sumbu tetap yang sama, karena sumbu otomatis membuat gerai datar tampak securam gerai yang jatuh 38%."),
+      t("Both outlet groups are drawn on one index axis, because automatic axes made flat outlets look as steep as ones that fell 38%.", "Kedua kelompok gerai digambar pada satu sumbu indeks, karena sumbu otomatis membuat gerai datar tampak securam gerai yang jatuh 38%."),
     ],
     findings: [
-      t("Three valid rankings give three lists with no shared outlet; lost revenue ranges from Rp 4.22 billion to Rp 19.02 billion.", "Tiga peringkat yang sama sahnya memberi tiga daftar tanpa gerai yang sama; pendapatan yang ikut hilang berkisar Rp 4,22 miliar sampai Rp 19,02 miliar."),
-      t("15 of the 20 cheapest outlets opened between May and September 2025, and their revenue has risen 38% to 120% since their first month.", "15 dari 20 gerai termurah dibuka Mei sampai September 2025, dan pendapatannya sudah naik 38% sampai 120% sejak bulan pertama."),
-      t("23 outlets fell together from March to April 2025 while 122 other established outlets rose 5.5%.", "23 gerai turun bersama dari Maret ke April 2025, sementara 122 gerai lama lain naik 5,5%."),
+      t("Three valid rankings give three lists with no outlet on all three; annual revenue given up ranges from Rp 4.22 billion to Rp 19.02 billion.", "Tiga peringkat yang sama sahnya memberi tiga daftar tanpa gerai yang ada di ketiganya; pendapatan setahun yang dilepas berkisar Rp 4,22 miliar sampai Rp 19,02 miliar."),
+      t("15 of the 20 cheapest outlets opened between May and September 2025, and their revenue has risen 38% to 120% in 4 to 8 months of operation.", "15 dari 20 gerai termurah dibuka Mei sampai September 2025, dan pendapatannya sudah naik 38% sampai 120% dalam 4 sampai 8 bulan beroperasi."),
+      t("23 outlets fell together from March to April 2025 while the 122 established outlets outside that group and the 16 declining ones rose 5.5% in total.", "23 gerai turun bersama dari Maret ke April 2025, sementara total pendapatan 122 gerai lama di luar kelompok itu dan di luar 16 gerai yang menurun naik 5,5%."),
     ],
     recommendation: t(
-      "Close the 16 outlets declining gradually. Investigate the 23 April outlets as one question for two weeks before filling the remaining four seats, and review the 19 new outlets after 12 months of full operation.",
-      "Tutup 16 gerai yang menurun bertahap. Telusuri 23 gerai April sebagai satu pertanyaan selama dua minggu sebelum mengisi empat kursi sisanya, dan tinjau ulang 19 gerai baru sesudah 12 bulan beroperasi penuh.",
+      "Close the 16 gradually declining outlets once Finance has checked their costs. Investigate the 23 April outlets for two weeks before filling the remaining four seats: the deepest April falls if no fixable cause is found, the four smallest established outlets if there is one. Review the 19 new outlets after 12 months of full operation.",
+      "Tutup 16 gerai yang menurun bertahap sesudah Keuangan memeriksa biayanya. Telusuri 23 gerai April selama dua minggu sebelum mengisi empat kursi sisanya: untuk gerai April yang turun paling dalam kalau sebabnya tidak bisa diperbaiki, untuk empat gerai lama terkecil kalau bisa. Tinjau ulang 19 gerai baru sesudah 12 bulan beroperasi penuh.",
     ),
     limits: t(
       "The data only holds revenue, so nothing is said about which outlets lose money, and the cause of the April 2025 drop isn't in the data. The Rp 17 billion cost isn't claimed as a saving.",
@@ -1107,16 +1107,16 @@ const builtInProjects: Project[] = [
     decisions: [
       t("Margin is SUM(profit)/SUM(GMV), written on screen. The unweighted average many BI tools default to gives −1.98 points instead.", "Margin dihitung SUM(laba)/SUM(GMV) dan ditulis di layar. Rata-rata tak tertimbang yang jadi bawaan banyak alat BI memberi −1,98 poin."),
       t("The rise is broken into a mix effect and a rate effect, rather than showing each category's ending margin alone.", "Kenaikan diurai menjadi efek bauran dan efek margin, tidak hanya menampilkan margin akhir tiap kategori."),
-      t("The 24-month window is written in the title with a curve for every window length, because a 12-month window gives −0.25 points.", "Jendela 24 bulan ditulis di judul beserta kurva untuk setiap panjang jendela, karena jendela 12 bulan memberi −0,25 poin."),
+      t("The comparison quarter can be changed on the Overview page; its default is the 24-month window behind the incentive proposal. A separate curve covers every window length, because a 12-month window gives −0.25 points.", "Kuartal pembanding bisa diganti di halaman Overview; bawaannya jendela 24 bulan yang dipakai usulan insentif. Kurva terpisah memuat setiap panjang jendela, karena jendela 12 bulan memberi −0,25 poin."),
     ],
     findings: [
       t("All seven category margins fell, by −1.13 to −3.00 points.", "Margin ketujuh kategori turun, antara −1,13 dan −3,00 poin."),
-      t("The +4.84-point rise is +7.02 points of mix effect, −1.84 of rate effect, and −0.34 of interaction. The rate effect is negative at every window length.", "Kenaikan +4,84 poin terdiri dari efek bauran +7,02 poin, efek margin −1,84, dan interaksi −0,34. Efek margin negatif di setiap panjang jendela."),
-      t("Combined margin peaked in November 2025 and the mix effect over the last six months is almost zero, so the source of the rise has run out.", "Margin gabungan memuncak pada November 2025 dan efek bauran enam bulan terakhir hampir nol, jadi sumber kenaikannya sudah habis."),
+      t("In the +4.84-point rise, the mix effect (+7.02) is the only positive part; the rate effect (−1.84) and interaction (−0.34) reduce it. The rate effect is negative in every window of 4 to 24 months.", "Dalam kenaikan +4,84 poin, efek bauran (+7,02) adalah satu-satunya bagian yang positif; efek margin (−1,84) dan interaksi (−0,34) menguranginya. Efek margin negatif di setiap jendela 4 sampai 24 bulan."),
+      t("Combined margin peaked in November 2025 and the mix effect over the last six months is almost zero, so the contribution of the mix shift has flattened.", "Margin gabungan memuncak pada November 2025 dan efek bauran enam bulan terakhir hampir nol, jadi sumbangan pergeseran bauran sudah mendatar."),
     ],
     recommendation: t(
-      "Separate the two decisions attached to one figure. Postpone the incentive one meeting and judge it against the per-category breakdown, and calculate the service fee proposal per category before deciding.",
-      "Pisahkan dua keputusan yang menempel pada satu angka. Tunda insentif satu rapat dan nilai terhadap pecahan per kategori, dan hitung usulan biaya layanan per kategori sebelum diputuskan.",
+      "Separate the two decisions attached to one figure. Postpone the incentive one meeting to check that its KPI matches what the pricing team controls, and evaluate the service fee's effect per category before setting its size.",
+      "Pisahkan dua keputusan yang menempel pada satu angka. Tunda insentif satu rapat untuk memeriksa apakah KPI-nya sesuai dengan yang dikendalikan tim pricing, dan evaluasi dampak biaya layanan per kategori sebelum besarannya ditetapkan.",
     ),
     limits: t(
       "The breakdown is arithmetic on the data: it shows where the rise comes from, not why the mix shifted or whether the margin decline was deliberate. There is no claim about net profit.",
@@ -1135,7 +1135,7 @@ const builtInProjects: Project[] = [
     field: field.reporting,
     tools: ["Power BI"],
     category: "data",
-    title: t("The target-achievement winner ranks 17th of 24 in rupiah", "Juara pencapaian target berada di peringkat 17 dari 24 dalam rupiah"),
+    title: t("The target-achievement winner ranks 17th of 24 in added revenue", "Juara pencapaian target berada di peringkat 17 dari 24 dalam tambahan pendapatan"),
     sentence: t("Rereading 24 branches from the same zero before a Rp 6 billion bonus and a Rp 12 billion budget", "Membaca ulang 24 cabang dari nol yang sama sebelum bonus Rp 6 miliar dan anggaran Rp 12 miliar"),
     tags: [tag.powerbi, tag.viz, tag.kpi],
     info: [t("Power BI", "Power BI"), ...windataNov],
@@ -1154,13 +1154,13 @@ const builtInProjects: Project[] = [
       t("All panels share one row order and have no reference picker or region filter, so no setting silently changes the winner.", "Semua panel memakai satu urutan baris tanpa pemilih acuan atau filter wilayah, supaya tidak ada setelan yang diam-diam mengganti juara."),
     ],
     findings: [
-      t("Ten of 24 branches agree on all five references; the debate is about 14.", "Sepuluh dari 24 cabang sepakat pada kelima acuan; perdebatannya menyangkut 14 cabang."),
+      t("Ten of 24 branches sit on the same side of the median on all five references; the differences sit in the other 14.", "Sepuluh dari 24 cabang berada di sisi median yang sama pada kelima acuan; perbedaan antaracuan terpusat pada 14 cabang lainnya."),
       t("21 of 24 targets are last year × 1.15, so the two lists only differ because of three hand-set targets.", "21 dari 24 target adalah tahun lalu × 1,15, jadi kedua daftar hanya berbeda karena tiga target yang disetel tangan."),
       t("Tasikmalaya leads on target but ranks 17th in added rupiah, while four of the six biggest contributors read as missing their targets.", "Tasikmalaya memimpin pencapaian target tetapi peringkat 17 dalam tambahan rupiah, sementara empat dari enam penambah terbesar terbaca meleset dari target."),
     ],
     recommendation: t(
-      "Split the bonus by target achievement with the target method written on the panel, and decide openly how the three hand-set targets are paid. Read the marketing budget from the revenue index against FY24 together with added rupiah, not from annual growth.",
-      "Bagi bonus menurut pencapaian target dengan cara penyusunan target tertulis di panelnya, dan putuskan secara terbuka cara membayar tiga target yang disetel tangan. Baca anggaran pemasaran dari indeks pendapatan terhadap FY24 bersama tambahan rupiah, bukan dari pertumbuhan tahunan.",
+      "Assess the bonus by target achievement with the target method written on the panel, after validating the three hand-set targets and agreeing one payout formula. Use the revenue index against FY24 with added rupiah to flag branches for the marketing budget, not annual growth, and size the budget after checking cause, market potential and margin.",
+      "Nilai bonus menurut pencapaian target dengan cara penyusunan target tertulis di panelnya, sesudah tiga target yang disetel tangan divalidasi dan satu formula pembayaran disepakati. Pakai indeks pendapatan terhadap FY24 bersama tambahan rupiah untuk memilah cabang bagi anggaran pemasaran, bukan pertumbuhan tahunan, dan tetapkan besarnya sesudah sebab, potensi pasar, dan margin diperiksa.",
     ),
     limits: t(
       "The data holds no costs, so there's no claim about which branch is most profitable. Targets are a planning decision; this work shows their effect, not whether they are fair.",
@@ -1179,36 +1179,36 @@ const builtInProjects: Project[] = [
     field: field.marketing,
     tools: ["Power BI"],
     category: "data",
-    title: t("The number two channel by volume is at the bottom in efficiency", "Kanal nomor dua dalam volume berada di dasar dalam efisiensi"),
+    title: t("The number two channel by volume is at the bottom in deal value per session", "Kanal nomor dua dalam volume berada di dasar dalam nilai deal per sesi"),
     sentence: t("Re-presenting six acquisition channels for an Rp 14.4 billion budget meeting", "Menyajikan ulang enam kanal akuisisi untuk rapat anggaran Rp 14,4 miliar"),
     tags: [tag.powerbi, tag.viz, tag.marketing],
     info: [t("Power BI", "Power BI"), ...windataNov],
-    figure: { src: img("dua-sistem", "gambar-3.png"), label: t("Figure 3: revenue per session by channel, two ways", "Gambar 3: pendapatan per sesi per kanal, dua cara hitung") },
+    figure: { src: img("dua-sistem", "gambar-3.png"), label: t("Figure 3: deal value per session by channel, two ways", "Gambar 3: nilai deal per sesi per kanal, dua cara hitung") },
     summary: t(
-      "A software company was about to reallocate its marketing budget, and the meeting opened with a dual-axis chart showing traffic and revenue rising together. Over 24 months, organic sessions rose 2.4× while deal value rose 1.3×, and the ad channel with the second-most visits produced the lowest value per visit. I re-presented the same figures with a frame that separates the three recording systems.",
-      "Sebuah perusahaan perangkat lunak hendak membagi ulang anggaran pemasarannya, dan rapatnya dibuka dengan grafik bersumbu ganda yang memperlihatkan trafik dan pendapatan naik bersama. Selama 24 bulan, sesi organik naik 2,4× sementara nilai deal naik 1,3×, dan kanal iklan dengan kunjungan terbanyak kedua menghasilkan nilai per kunjungan terendah. Saya menyajikan ulang angka yang sama dengan bingkai yang memisahkan tiga sistem pencatatnya.",
+      "A software company was about to reallocate its marketing budget, and the meeting opened with a dual-axis chart showing traffic and deal value rising together. Over 24 months, organic sessions rose 2.4× while deal value rose 1.3×, and the ad channel with the second-most visits produced the lowest deal value per visit. I re-presented the same figures with a frame that separates the three recording systems.",
+      "Sebuah perusahaan perangkat lunak hendak membagi ulang anggaran pemasarannya, dan rapatnya dibuka dengan grafik bersumbu ganda yang memperlihatkan trafik dan nilai deal naik bersama. Selama 24 bulan, sesi organik naik 2,4× sementara nilai deal naik 1,3×, dan kanal iklan dengan kunjungan terbanyak kedua menghasilkan nilai deal per kunjungan terendah. Saya menyajikan ulang angka yang sama dengan bingkai yang memisahkan tiga sistem pencatatnya.",
     ),
     data: t(
       "One table of 24 months × 6 channels (1,034,769 sessions, 907 deals worth Rp 12,173 million, Rp 1,188 million of ad spend) and its three raw exports from analytics, the ad platform, and the CRM.",
       "Satu tabel 24 bulan × 6 kanal (1.034.769 sesi, 907 deal senilai Rp 12.173 juta, belanja iklan Rp 1.188 juta) dan tiga ekspor mentahnya dari analytics, platform iklan, dan CRM.",
     ),
     decisions: [
-      t("Traffic and revenue are two stacked panels, each from zero. The dual-axis chart was rejected because right-axis limits of Rp 500, 900, and 1,400 million give 2, 7, and 0 crossings from the same figures.", "Trafik dan pendapatan dibuat dua panel bertumpuk, masing-masing dari nol. Grafik dua sumbu ditolak karena batas kanan Rp 500, 900, dan 1.400 juta memberi 2, 7, dan 0 persilangan dari angka yang sama."),
-      t("Untraceable revenue is a named, hatched slice, so a filtered stack can't look whole while Rp 2,794 million goes missing.", "Pendapatan tak terlacak ditampilkan sebagai potongan bernama dan diarsir, supaya tumpukan tersaring tidak tampak utuh sementara Rp 2.794 juta hilang."),
+      t("Traffic and deal value are two stacked panels, each from zero. The dual-axis chart was rejected because right-axis limits of Rp 500, 900, and 1,400 million give 2, 7, and 0 crossings from the same figures.", "Trafik dan nilai deal dibuat dua panel bertumpuk, masing-masing dari nol. Grafik dua sumbu ditolak karena batas kanan Rp 500, 900, dan 1.400 juta memberi 2, 7, dan 0 persilangan dari angka yang sama."),
+      t("Untraceable deal value is a named, hatched slice, so a filtered stack can't look whole while Rp 2,794 million goes missing.", "Nilai deal tak terlacak ditampilkan sebagai potongan bernama dan diarsir, supaya tumpukan tersaring tidak tampak utuh sementara Rp 2.794 juta hilang."),
       t("Cost per acquisition shows two ratios with the denominator in the label, because swapping it reverses the order of the two paid channels.", "Biaya per akuisisi menampilkan dua rasio dengan penyebut di label, karena menukar penyebut membalik urutan dua kanal berbayar."),
     ],
     findings: [
-      t("Social Ads ranks 2nd in sessions but produces Rp 5,868 per session; Partner Referral produces Rp 28,339, 4.8× higher, on any calculation.", "Iklan Media Sosial peringkat 2 dalam sesi tetapi menghasilkan Rp 5.868 per sesi; Rujukan Mitra Rp 28.339, 4,8× lebih tinggi, pada cara hitung mana pun."),
-      t("The April 2025 campaign reads as a failure by signing month and a success by first-visit month: 52 deals against 38 and 39 in the months beside it.", "Kampanye April 2025 terbaca gagal menurut bulan tanda tangan dan berhasil menurut bulan kunjungan pertama: 52 deal dibanding 38 dan 39 di bulan sebelahnya."),
+      t("Social Ads ranks 2nd in sessions but produces Rp 5,868 per session; Partner Referral produces Rp 28,339, 4.8× higher, on any calculation. This compares deal value per visit; it doesn't measure cost or profit.", "Iklan Media Sosial peringkat 2 dalam sesi tetapi menghasilkan Rp 5.868 per sesi; Rujukan Mitra Rp 28.339, 4,8× lebih tinggi, pada cara hitung mana pun. Ini perbandingan nilai deal per kunjungan; ia tidak mengukur biaya atau laba."),
+      t("The April 2025 campaign reads lower by signing month and higher by first-visit month: 52 deals against 38 and 39 in the months beside it.", "Kampanye April 2025 terbaca turun menurut bulan tanda tangan dan naik menurut bulan kunjungan pertama: 52 deal dibanding 38 dan 39 di bulan sebelahnya."),
       t("202 of 907 deals (Rp 2,794 million, 23.0% of value) have no source in the CRM.", "202 dari 907 deal (Rp 2.794 juta, 23,0% nilai) tidak punya sumber di CRM."),
     ],
     recommendation: t(
-      "Start cuts with Social Ads spend, gradually, reassessed after at least one quarter because the visit-to-contract lag has a median of 75 days. Paid ad spend is only Rp 542 million a year against a Rp 2,880 million cut, so people and time costs per channel need splitting before the rest is allocated.",
-      "Mulai pemotongan dari belanja Iklan Media Sosial secara bertahap, dinilai ulang paling cepat satu kuartal kemudian karena jeda kunjungan ke kontrak bermedian 75 hari. Belanja iklan berbayar hanya Rp 542 juta setahun dibanding pemotongan Rp 2.880 juta, jadi biaya orang dan waktu per kanal perlu dipecah sebelum sisanya dibagi.",
+      "First stage: cut Social Ads spend gradually (Rp 237.5 million a year, 8.2% of the 20% cut) and reassess after one quarter against measures agreed beforehand with Finance, a window with room above the 75-day median lag. Paid ad spend is only Rp 542 million a year against a Rp 2,880 million cut, so the second stage waits for people costs and margins per channel.",
+      "Tahap pertama: potong belanja Iklan Media Sosial secara bertahap (Rp 237,5 juta setahun, 8,2% dari pemotongan 20%) dan nilai ulang sesudah satu kuartal dengan ukuran yang disepakati lebih dulu bersama Keuangan, jendela dengan ruang di atas median jeda 75 hari. Belanja iklan berbayar hanya Rp 542 juta setahun dibanding pemotongan Rp 2.880 juta, jadi tahap kedua menunggu biaya orang dan margin per kanal.",
     ),
     limits: t(
-      "There is no cause-and-effect claim: the April cohort is one event without a controlled comparison. Revenue per session is past efficiency, not a promise for extra spend, and the attribution model is taken as given.",
-      "Tidak ada klaim sebab-akibat: kohort April adalah satu peristiwa tanpa pembanding terkendali. Pendapatan per sesi adalah efisiensi masa lalu, bukan janji untuk belanja tambahan, dan model penelusuran diterima apa adanya.",
+      "There is no cause-and-effect claim: the April cohort is one event without a controlled comparison. Deal value per session is an aggregate ratio over the same period, not ROI and not a promise for extra spend, and the attribution model is taken as given.",
+      "Tidak ada klaim sebab-akibat: kohort April adalah satu peristiwa tanpa pembanding terkendali. Nilai deal per sesi adalah rasio agregat pada periode yang sama, tidak sama dengan ROI dan tidak menjanjikan hasil belanja tambahan, dan model penelusuran diterima apa adanya.",
     ),
     files: [
       { label: t("CASE 20 folder", "Folder CASE 20"), href: "https://drive.google.com/drive/folders/18u1VnHJBnp1iKX6jpdPlNmPTnFRk7z-E", note: folderNote("Power BI dashboard, conclusion sentences, form rationale, and recommendation memo", "dashboard Power BI, kalimat kesimpulan, dokumen alasan bentuk, dan memo rekomendasi") },

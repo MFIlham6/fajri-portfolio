@@ -4,21 +4,21 @@ A home internet provider with 180,000 customers was about to spend Rp 4.8 billio
 
 Mochamad Fajri Ilham Nurdin, completed November 2026, dashboard, memo, and calculations: Google Drive folder, mfajriilhamn@gmail.com
 
-The company, people, and data are fictional, made for practice. Every figure below is calculated from the same survey file and can be recalculated by anyone.
+The company, people, and data are fictional, made for practice. Survey figures below are calculated from one file and can be recalculated by anyone. Customer count, churn, budget, and network status per city come from the case brief.
 
 ## Summary
 
 **Why this report exists.** The company's monthly churn rose from 1.8% to 2.6%, from about 3,240 to 4,680 customers leaving each month. The budget meeting opened with the overall satisfaction score, which rose from 3.40 to 3.65 through 2025. As long as that figure was on screen, adding technicians sounded like the only sensible proposal, and a counter-analysis from the Customer Experience team twice failed to change the decision.
 
-**Data.** The customer survey from January to December 2025: 4,723 responses from six cities, five rating dimensions scored 1 to 5, one overall score, one question on whether the customer will keep subscribing, and a complaint category filled in by 1,564 respondents. No data from outside that file was added.
+**Data.** The customer survey from January to December 2025: 4,723 responses from six cities, five rating dimensions scored 1 to 5, one overall score, one question on whether the customer will keep subscribing, and a complaint category filled in by 1,564 respondents. All analysis is calculated from that survey. Customer count, actual churn from the billing system, the Rp 4.8 billion budget, and which cities run on the legacy or new network come from the company's case brief, not from survey columns.
 
 **What I decided.** Three presentation decisions, each with the form I rejected:
 
-The overall score is split into three lines on one plane, with customer service as the only colored line.
+The overall score is split into three lines on one plane, with customer service as the thickest and darkest line.
 
 Rejected: a single overall-score line. That line rises, and its rise hides the dimension falling beneath it.
 
-The drivers of intent to leave are shown as the score gap between two groups of respondents.
+What sets apart the intent to leave is shown as paired bars: the score from respondents who will stay next to the score from those who intend to leave.
 
 Rejected: the yearly average of the five dimensions. That form compares no one, and the dimension with the highest average looks the safest.
 
@@ -30,21 +30,21 @@ Rejected: an average card. The average falls on the rating respondents chose lea
 
 ![gambar 1](images/gambar-1.png)
 
-*Average score from 1 to 5 per month, January to December 2025, from the Overview page of the Power BI dashboard. Note the customer service line falling all year while the price line jumps at the July promotion.*
+*Average score from 1 to 5 per month, January to December 2025, from page 01 of the Power BI dashboard. June is left blank because it was only surveyed for one week. Note the customer service line falling all year while the price line jumps at the July promotion.*
 
 **Figure 2. Which dimension sets apart respondents who intend to leave**
 
 ![gambar 2](images/gambar-2.png)
 
-*Average score of respondents who will stay minus those who intend to leave, per dimension. Note the length of the customer service bar compared with the other dimensions.*
+*Average score per dimension: light = will stay, dark = intends to leave. Note the distance between the two customer service bars compared with the other dimensions.*
 
 **Figure 3. Where the split in speed ratings comes from**
 
 ![gambar 3](images/gambar-3.png)
 
-*Composition of speed ratings per city from the Diagnosis page: gold = ratings 1 to 2, dark gray = 4 to 5. Note the three legacy-network cities at the top and the three new-network cities at the bottom.*
+*Composition of speed ratings per city from page 02: dark green = ratings 1 to 2, medium green = 3, pale green = 4 to 5. Note the three cities at the top, which the company brief says still run on the legacy network.*
 
-**Findings.** (Figure 1) The overall score rose from 3.40 to 3.65 together with a price jump from 2.91 to 4.13 at the July promotion, while customer service fell every month, from 3.66 to 2.77. (Figure 2) Customer service differs by +0.37 between those who will stay and those who won't, speed and stability by +0.06, and price by −0.12. (Figures 3 and 4) The average speed rating of 3.64 is split: 26.9% gave 1 to 2 and 66.3% gave 4 to 5, and 1,271 of the 1,272 low ratings came from Bandung, Medan, and Balikpapan.
+**Findings.** (Figure 1) The overall score rose from 3.40 to 3.65 together with a price jump from 2.91 to 4.13 at the July promotion, while customer service fell every month, from 3.66 to 2.77. (Figure 2) Customer service differs by +0.37 between those who will stay and those who won't, speed and stability by +0.06, and price by −0.12. (Figure 3) The average speed rating of 3.64 is split: 26.9% gave 1 to 2 and 66.3% gave 4 to 5, and 1,271 of the 1,272 low ratings came from Bandung, Medan, and Balikpapan.
 
 **What changed in the decision.** The meeting's question shifts from how many technicians to add to which dimension sets apart the customers who intend to leave. This screen doesn't decide the budget. It makes the technician proposal judgeable against the dimension the data points to.
 
@@ -64,7 +64,7 @@ The Head of Customer Experience had a survey analysis pointing elsewhere. Twice 
 
 **Project limits.** This work re-presents existing data for one meeting. It doesn't look for new patterns beyond the meeting's four questions, doesn't use billing data, and doesn't calculate the cost of alternatives.
 
-Four questions that must be answerable from one screen, with no presenter explaining:
+Four questions that must be answerable from the dashboard, with no presenter explaining:
 
 1. Has customer satisfaction really improved this year?
 2. Which service dimension most decides whether people stay or leave?
@@ -78,12 +78,12 @@ Every screen element goes through the same five steps, in order, because each st
 1. **Question.** One whole question the element answers. The test: can two opposite answers be imagined? If not, what's written is still only a topic.
 2. **Metric.** Average, proportion, gap between groups, or the full distribution. All four are calculated from the same data and can lead to different conclusions, so the choice of metric is recorded as a decision, along with the number of respondents behind it.
 3. **Form.** The message is written as a sentence first, then its key words decide the data relationship: up and down means a time series, a gap means a deviation, bigger than means a ranking, a spread means a distribution. The rejected form is recorded too, with its reason.
-4. **Screen.** Position and size. The summary at the top left, the element that reverses the old conclusion gets the most space, and everything fits without scrolling.
+4. **Screen.** Position and size. The summary at the top left, the element that reverses the old conclusion gets the most space, and each page fits without scrolling.
 5. **Conclusion.** One sentence attached to the element, stating the finding with a number, not claiming a cause the data can't show, and fitting on one line.
 
-**Rules I held across the screen.** Every figure appears with its number of respondents. Months that aren't comparable are marked. Bar axes start at zero. One highlight color per element, and that color always means the same thing. Two different metrics never share one name. No filter can make the main conclusion disappear. No pies, 3D effects, or dual axes.
+**Rules I held across the screen.** Every figure appears with its number of respondents. Months that aren't comparable are marked. Bar axes for counts and percentages start at zero; bar axes for scores start at 1 because the survey scale runs from 1 to 5. Dark green marks what each chart is about, light green its comparison. Two different metrics never share one name. No filter can make the main conclusion disappear. No pies, 3D effects, or dual axes.
 
-**How it was validated.** Every figure on screen was recalculated from the raw file by a script, not typed from an image. The screen was then tested on one person who wasn't involved: they looked for ten seconds, then said what they read first and what conclusion they took away.
+**How it was validated.** Every figure on screen was recalculated from the raw file by a script, not typed from an image. A ten-second test is designed but not yet run: one person who wasn't involved looks at the screen for ten seconds, then says what they read first and what conclusion they take away. The form is in the supporting folder.
 
 ## Findings and recommendations
 
@@ -99,29 +99,29 @@ Respondents who will stay gave customer service 3.28, those who won't gave 2.91,
 
 ![gambar 4](images/gambar-4.png)
 
-*Percentage of respondents intending to leave by the rating they gave (1 = worst). Note the customer service line dropping sharply compared with the flat speed line.*
+*Percentage of respondents intending to leave by the rating they gave (1 = worst). Left: customer service rating, from page 01. Right: speed rating, from page 02, on the same axis. Note the customer service line dropping sharply compared with the flat speed line.*
 
-Figure 6 reads the same relationship from the other direction. Among respondents who gave customer service a 1, 32.6% said they won't continue, and among those who gave a 5, only 4.2%. By speed rating, the figure is flat at 17.3% to 20.9%.
+Figure 4 reads the same relationship from the other direction. Among respondents who gave customer service a 1, 32.6% said they won't continue, and among those who gave a 5, only 4.2%. Respondents per service rating 1 to 5 number 89, 826, 2,071, 1,454, and 283, so the rating-1 point is the least certain. By speed rating, the figure is flat at 17.3% to 20.9%.
 
 **The network problem is real, but it isn't what sets them apart**
 
-Speed in Bandung is 1.73, Medan 1.72, and Balikpapan 1.76, while Jakarta, Surabaya, and Semarang are 4.43 to 4.45 (Figure 4). Scores that low stay on screen, because hiding them would bring the whole argument down at the first question from operations. What the data doesn't support is the assumption that improving the network will keep customers who are currently intending to leave.
+Speed in Bandung is 1.73, Medan 1.72, and Balikpapan 1.76, while Jakarta, Surabaya, and Semarang are 4.43 to 4.45 (Figure 3). The national average of 3.64 blends these two groups of cities, so it describes neither. Scores that low stay on screen, because hiding them would bring the whole argument down at the first question from operations. What the data doesn't support is the assumption that improving the network will keep customers who are currently intending to leave.
 
 One figure supports part of the technician proposal. Among the 1,564 respondents who filled in a complaint category, those who complained that technicians were slow to arrive said they won't continue at 23.0% (343 people), above the 18.3% average. The highest is difficulty reaching customer service, 27.1% (340 people).
 
-**Jakarta first**
+**Jakarta is examined first**
 
-**Figure 5. Percentage of respondents saying they won't continue, per city**
+**Figure 5. Number of respondents saying they won't continue, per city**
 
 ![gambar 5](images/gambar-5.png)
 
-*Percentage intending to leave per city; labels show the number intending to leave and the number of respondents. Note Jakarta, with the highest percentage and the most respondents.*
+*Bar length = number of people intending to leave; labels show the percentage and the number of respondents. Balikpapan is listed separately because it has only 45 respondents. Note Jakarta, with the highest number and the highest percentage.*
 
-Jakarta contributes 1,850 respondents, 20.2% intent to leave, and 374 of the 862 respondents intending to leave. Its customer service score fell from 3.37 in January to 2.50 in December. Balikpapan has the lowest service score (2.80) but from 45 respondents, below the threshold of 100 I set for ranking.
+Jakarta contributes 1,850 respondents, 20.2% intent to leave, and 374 of the 862 respondents intending to leave. Its customer service score fell from 3.37 in January to 2.50 in December. Balikpapan has the lowest service score (2.80) but from 45 respondents, below the threshold of 100 I set for ranking. The gap between Jakarta and Bandung (20.2% and 19.3%) is too small to call different (two-proportion test, z = 0.61). Jakarta comes first as the place for an initial investigation because of its rate and its number of people combined.
 
 **Recommendations**
 
-- **Postpone** the procurement of 40 technicians until the next meeting, then decide again side by side with a customer service improvement plan.
+- **Postpone** the procurement of 40 technicians until the next meeting, then decide again side by side with a customer service improvement plan. The delay is for reassessing the allocation: the data doesn't show that technicians address the main differentiator, and it doesn't show that technicians are unneeded either.
 - **Shift** this quarter's priority to customer service in Jakarta. The Customer Experience team drafts targets for score and response time within two weeks.
 - **Continue** network improvement in Bandung, Medan, and Balikpapan as a separate proposal with its own cost calculation. If technicians are still added, measure the result by technician arrival time.
 
@@ -130,31 +130,43 @@ Jakarta contributes 1,850 respondents, 20.2% intent to leave, and 374 of the 862
 - Intent to leave of 18.3% (862 of 4,723 respondents) is a survey answer. Actual churn of 2.6% a month comes from billing. The two aren't compared on one axis and aren't multiplied into rupiah.
 - The relationships shown are associations. The data doesn't prove that poor service causes customers to leave.
 - June was only surveyed from 1 to 7 June (80 responses) and isn't used to read trends.
-- The survey doesn't contain infrastructure age or repair costs. The split in speed follows the city, and its explanation lies outside this data.
+- The survey doesn't contain infrastructure age or repair costs. The legacy and new network split comes from the company brief, not from survey columns.
 
 ## Evidence
 
-**One-screen dashboard**
+**Three-page dashboard**
 
-**Figure 6. The Overview page of the Power BI dashboard**
+**Figure 6. Page 01, Decision: what goes into the meeting**
 
 ![gambar 6](images/gambar-6.png)
 
-*Three cards at the top: intent to leave, customer service score, and overall score. Below them, four charts with conclusions as titles. The Diagnosis page tests the idea that a slow network is the cause.*
+*The Power BI dashboard. Note the order: main sentence, three figures, trend, what sets the two groups apart, then the notes to read before deciding.*
 
-Seven elements without scrolling: the main sentence, the three-dimension trend, the driver gap, the speed spread per city, intent to leave per city, intent to leave by rating, and a method note. No filters, so the full picture always shows.
+**Figure 7. Page 02, Network test: testing the 40-technician proposal**
+
+![gambar 7](images/gambar-7.png)
+
+*Note the speed spread per city in the center and the line at the top right: low ratings sit in three cities, while intent to leave is almost the same at every speed rating.*
+
+**Figure 8. Page 03, Priorities: which city and which work come first**
+
+![gambar 8](images/gambar-8.png)
+
+*Note the dark Jakarta line at the top right, then the three follow-ups at the bottom right.*
+
+Seven elements are split across three pages, each fitting one screen without scrolling. Page 01 holds the main sentence, the trend, the paired scores of the two groups, and intent to leave by service rating. Page 02 tests the 40-technician proposal through the speed spread per city and intent to leave by speed rating. Page 03 shows which city and which work come first. The only filter is network type on page 02, and the default view always shows all data. Details for each city open by right-clicking its bar on page 03. Mapping to the four meeting questions: question 1 is answered by the main sentence and the trend; question 2 by the paired scores and intent by rating; question 3 by intent per city; question 4 by the speed spread per city read against the paired scores. The method note guards all four against misreading.
 
 **Reasons for each form, in brief**
 
 | Element | Form chosen | Form rejected | Main reason |
 |---|---|---|---|
-| Main sentence | A finding sentence at the top left with period and n | An overall-score card of 3.65 | The top left is read first; that card repeats the figure that stalled the two previous meetings. |
-| Trend | Three-series line, June as a hollow point, July promotion marker | Overall line only; a January versus December card | A single line hides the decline; a two-point card erases the eleven months in between. |
-| Drivers | Sorted gap bars, zero inside the plane | Average per dimension; radar | An average doesn't compare two groups; a radar uses angle and area, which are read less accurately than length. |
+| Main sentence | A finding sentence at the top left with three figures below it | An overall-score card of 3.65 | The top left is read first; that card repeats the figure that stalled the two previous meetings. |
+| Trend | Three-series line, June left blank, July promotion marker | Overall line only; a January versus December card | A single line hides the decline; a two-point card erases the eleven months in between. |
+| What sets them apart | Paired bars, staying and leaving | Average per dimension; radar; gap bars only | An average doesn't compare two groups; a radar uses angle and area, which are read less accurately than length; gap bars hide the scores they come from. |
 | Speed | 100% stacked bars per city | Average card; pie | The average falls on a rating chosen by 6.7% of respondents; a pie can't line up six cities. |
-| City | Sorted bars with n, cities with n<100 not ranked | Shaded map; ranking without n | A map gives weight by area; without n, a city with 45 respondents rises to the top. |
-| Intent by rating | Two-series line, axis from 0% | Scatter per respondent; table | Whole-number ratings stack 4,723 points on 25 positions; a table forces the reader to work out the slope. |
-| Method note | Three text columns at the bottom of the screen | Removed or moved to a second page | Without the note, every objection has to be answered out loud. |
+| City | Sorted bars of people, percentage and n in the label, cities with n<100 not ranked | Shaded map; ranking without n | A map gives weight by area; without n, a city with 45 respondents rises to the top. |
+| Intent by rating | Line by rating on pages 01 and 02, same 0 to 40% axis | Scatter per respondent; table | Whole-number ratings stack 4,723 points on 25 positions; a table forces the reader to work out the slope. |
+| Method note | Note boxes on pages 01 and 02, a source line on every page | Removed or gathered on a single notes page | Without the note, every objection has to be answered out loud. |
 
 The full version, with question and data-relationship columns, is in the form-rationale document.
 

@@ -162,7 +162,7 @@ export const studiKasus: CaseStudy[] = [
     summary:
       "Skor kepuasan keseluruhan naik karena promo harga, sementara layanan pelanggan turun setiap bulan dan menjadi satu-satunya dimensi yang membedakan responden yang berniat berhenti.",
     tool: "Power BI",
-    images: ["gambar-1.png", "gambar-2.png", "gambar-3.png", "gambar-4.png", "gambar-5.png", "gambar-6.png"],
+    images: ["gambar-1.png", "gambar-2.png", "gambar-3.png", "gambar-4.png", "gambar-5.png", "gambar-6.png", "gambar-7.png", "gambar-8.png"],
   },
   {
     no: 20,
@@ -170,7 +170,7 @@ export const studiKasus: CaseStudy[] = [
     title: "Usulan 12 Van Senilai Rp 2,1 Miliar Hampir Disetujui, Padahal Tambahan Waktunya Muncul Sebelum Kendaraan Berangkat",
     titleEn: "A Proposal for 12 Vans Worth Rp 2.1 Billion Was Nearly Approved, Yet the Extra Time Appears Before the Vehicles Leave",
     summary:
-      "On-time turun dari 94,2% ke 82,6% setelah cut-off digeser, dan 78,2% tambahan waktunya muncul di antrean dispatch, bukan di last mile tempat van bekerja.",
+      "On-time semua order turun dari 94,2% ke 82,6% setelah cut-off digeser. Dari tambahan waktunya, 78,2% muncul di antrean dispatch dan 3,8% di last mile, tahap tempat van bekerja.",
     tool: "Power BI",
     images: ["gambar-1.png", "gambar-2.png", "gambar-3.png", "gambar-4.png", "gambar-5.png", "gambar-6.png"],
   },
@@ -180,17 +180,17 @@ export const studiKasus: CaseStudy[] = [
     title: "Tiga daftar tanpa irisan: memilih 20 dari 180 gerai kopi ketika tidak ada grafik baku yang sanggup memuat 180 lintasan",
     titleEn: "Three lists with no overlap: choosing 20 of 180 coffee outlets when no standard chart can hold 180 trajectories",
     summary:
-      "Tiga cara mengurutkan yang sama sahnya memberi tiga daftar tanpa irisan; daftar termurah memuat 15 gerai baru yang sedang tumbuh, jadi usulannya menutup 16 gerai yang menurun bertahap.",
+      "Tiga cara mengurutkan yang sama sahnya memberi tiga daftar tanpa gerai yang ada di ketiganya; daftar termurah memuat 15 gerai baru yang sedang tumbuh, jadi usulannya menutup 16 gerai yang menurun bertahap.",
     tool: "Power BI",
     images: ["gambar-1.png", "gambar-2.png", "gambar-3.png", "gambar-4.png"],
   },
   {
     no: 22,
     slug: "margin-kategori",
-    title: "Margin gabungan naik 4,84 poin sementara margin ketujuh kategorinya turun: menyusun satu layar yang memuat keduanya",
-    titleEn: "Combined margin rose 4.84 points while all seven category margins fell: building one screen that holds both",
+    title: "Margin gabungan naik 4,84 poin sementara margin ketujuh kategorinya turun: merancang halaman Overview yang memuat keduanya",
+    titleEn: "Combined margin rose 4.84 points while all seven category margins fell: designing an Overview page that holds both",
     summary:
-      "Margin gabungan naik +4,84 poin karena bauran bergeser (+7,02 poin), sementara margin ketujuh kategori turun di setiap panjang jendela; keputusan insentif Rp 34 miliar diusulkan dipisah dan ditunda.",
+      "Margin gabungan naik +4,84 poin karena bauran bergeser (+7,02 poin), sementara margin ketujuh kategori turun di setiap jendela 4 sampai 24 bulan; keputusan insentif Rp 34 miliar diusulkan dipisah dan ditunda.",
     tool: "Power BI",
     images: ["gambar-1.png", "gambar-2.png", "gambar-3.png", "gambar-4.png", "gambar-5.png", "gambar-6.png"],
   },
@@ -200,7 +200,7 @@ export const studiKasus: CaseStudy[] = [
     title: "Dua daftar cabang yang sama-sama benar, satu berkas: menyusun layar yang menyatakan acuannya",
     titleEn: "Two branch lists, both correct, one file: building a screen that states its reference",
     summary:
-      "Peringkat pertumbuhan dan peringkat pencapaian target hanya berbeda karena tiga target yang disetel tangan; 10 dari 24 cabang sepakat pada kelima acuan, dan juara pencapaian target berada di peringkat 17 dalam rupiah.",
+      "Peringkat pertumbuhan dan peringkat pencapaian target hanya berbeda karena tiga target yang disetel tangan; 10 dari 24 cabang sepakat pada kelima acuan, dan juara pencapaian target berada di peringkat 17 dalam tambahan pendapatan.",
     tool: "Power BI",
     images: ["gambar-1.png", "gambar-2.png", "gambar-3.png", "gambar-4.png", "gambar-5.png", "gambar-6.png"],
   },

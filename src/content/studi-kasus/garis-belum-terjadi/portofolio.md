@@ -41,7 +41,7 @@ Satu file berisi 42 baris, satu baris per bulan. Januari 2024 sampai Juni 2026 b
 Ada tiga keputusan soal cara menggambar, dan masing-masing punya pilihan lain yang saya tolak.
 
 - **Garis batas di Juni 2026, garis tebakan putus-putus.** Garis putus-putus saja tidak cukup: polanya hilang kalau grafik diperkecil jadi tangkapan layar, dan pembaca tidak tahu tanggal batasnya. Beda warna saja juga tidak cukup, karena hilang saat dicetak hitam putih. Dua tanda sekaligus tetap terbaca di kedua keadaan itu.
-- **Ketiga tebakan ditampilkan bersama.** Grafik rapat hanya memakai versi sedang. Dengan satu versi, komite tidak tahu ada versi yang membuat gudang tidak penuh sama sekali. Ketiga garis tetap saya bedakan: versi sedang putus-putus tebal, dua lainnya garis tipis.
+- **Ketiga tebakan ditampilkan bersama.** Grafik rapat hanya memakai versi sedang. Dengan satu versi, komite tidak tahu ada versi yang membuat gudang tidak penuh sama sekali. Ketiga garis saya bedakan dengan warna dan nama di ujungnya, dan versi pelan memakai titik-titik.
 - **Kapasitas yang sudah ada dibedakan dari yang masih rencana.** Di grafik rapat, garis kapasitas padat sampai ujung, padahal angka 6.800 mulai Oktober 2026 bergantung pada rak yang belum dipasang. Target dewan saya gambar sebagai satu tanda di Juni 2027 supaya tidak terbaca sebagai tebakan keempat.
 
 Waktu mengecek angka, saya menemukan satu hal yang tidak ada di grafik rapat: kalau rak tambahan batal, versi pelan pun membuat gudang penuh di Juni 2027. Hasil itu saya masukkan ke dashboard sebagai tabel.
@@ -52,7 +52,7 @@ Waktu mengecek angka, saya menemukan satu hal yang tidak ada di grafik rapat: ka
 
 ![gambar 2](images/gambar-2.png)
 
-*Panel utama dashboard. Garis biru padat: pesanan asli sampai Juni 2026. Garis biru putus-putus tebal dan dua garis biru tipis: tiga versi tebakan. Garis hitam: kapasitas, putus-putus untuk yang masih rencana. Titik merah: bulan gudang penuh. Perhatikan garis tipis paling bawah di ujung kanan. Label dashboard berbahasa Inggris: Actual demand = pesanan asli, Forecast fast/medium/slow = tebakan cepat/sedang/pelan, Installed capacity = kapasitas terpasang, Planned capacity = kapasitas rencana, Board target = target dewan.*
+*Panel utama dashboard. Garis biru tebal: pesanan asli sampai Juni 2026. Area biru muda: bulan yang belum terjadi. Garis putus-putus biru muda dan ungu: versi cepat dan sedang; titik-titik abu-abu: versi pelan. Garis hitam: kapasitas terpasang; garis emas putus-putus: kapasitas rencana. Titik merah: bulan gudang penuh. Sumbu mulai dari 3.000 ton. Perhatikan garis pelan di ujung kanan, yang tetap di bawah garis emas. Label dashboard berbahasa Inggris: Actual demand = pesanan asli, Fast/Medium/Slow = versi cepat/sedang/pelan, Installed capacity = kapasitas terpasang, Planned racks = rak rencana, Board target = target dewan.*
 
 - **Tanggal penuhnya tergantung tebakan yang dipakai.** Versi cepat penuh Februari 2027, 8 bulan setelah data terakhir. Versi sedang penuh April 2027, 10 bulan setelahnya. Versi pelan belum penuh sampai Juni 2027. Dua tanggal pertama lebih dekat dari 14 bulan waktu bangun gudang.
 
@@ -62,20 +62,20 @@ Waktu mengecek angka, saya menemukan satu hal yang tidak ada di grafik rapat: ka
 
 *Garis putus-putus: ramalan yang dibuat Juni 2025. Garis biru: pesanan yang terjadi, Juli 2025 sampai Juni 2026. Perhatikan jarak kedua garis sepanjang tahun.*
 
-- **Ramalan sejenis pernah meleset cukup jauh.** Ramalan setahun lalu terlalu tinggi rata-rata 17,1% (forecast bias), paling jauh 23,6% di April 2026. Itu lebih besar dari jarak versi sedang dan versi pelan di April 2027 (13,7%), jadi meleset sebesar tahun lalu saja sudah cukup untuk memindahkan jawaban dari satu versi ke versi lain.
+- **Ramalan sejenis pernah meleset cukup jauh.** Ramalan setahun lalu terlalu tinggi rata-rata 17,1% (forecast bias), paling jauh 23,6% di April 2026. Itu lebih besar dari jarak versi sedang dan versi pelan di April 2027 (13,7%), jadi meleset sebesar tahun lalu saja sudah cukup untuk memindahkan jawaban dari satu versi ke versi lain. Angka 17,1% menggambarkan satu ramalan di masa lalu dan tidak bisa dibaca sebagai batas kesalahan untuk ramalan sekarang.
 
 **Gambar 4. Bulan gudang penuh, dengan dan tanpa rak tambahan**
 
 ![gambar 4](images/gambar-4.png)
 
-*Tabel dari dashboard. Perhatikan baris Slow 0.8%.*
+*Tabel dari dashboard. Baris Slow 0.8% diberi warna karena hanya di baris itu rak tambahan menentukan apakah gudang penuh sebelum Juli 2027.*
 
 - **Jawaban "tidak penuh" bergantung pada rak tambahan.** Tanpa rak itu kapasitas tetap 6.400, dan versi pelan pun penuh di Juni 2027. Dengan rak, sisa ruang versi pelan di Juni 2027 hanya 284,8 ton per hari (4,2% dari kapasitas). Grafik rapat menunjukkan pertemuan dua garis yang sama-sama belum terjadi: pesanan tebakan dan kapasitas rencana.
 - **Hampir sepertiga grafik adalah tebakan.** 12 dari 42 bulan di grafik belum terjadi. Target dewan untuk Juni 2027 (9.600 ton per hari) bahkan lebih tinggi dari versi tebakan paling cepat (9.263,5).
 
 ## Apa yang berubah pada keputusannya
 
-Grafik rapat hanya memberi dua pilihan: tanda tangan atau tunda. Grafik baru memperlihatkan dua hal lagi. Gudang yang diputuskan sekarang baru siap setelah Juni 2027, jadi pada versi sedang dan cepat gudang lama tetap penuh sebelum gudang baru jadi. Sampai Juni 2027, itu berarti 3 bulan sewa gudang darurat (Rp 5,7 miliar) pada versi sedang dan 5 bulan (Rp 9,5 miliar) pada versi cepat. Grafik baru juga membuka pilihan ketiga: mulai pekerjaan yang murah kalau dibatalkan, seperti izin dan pemilihan lahan, sambil menunggu data tiga bulan ke depan untuk melihat versi mana yang sedang terjadi. Keputusannya tetap di tangan komite.
+Grafik rapat hanya memberi dua pilihan: tanda tangan atau tunda. Grafik baru memperlihatkan dua hal lagi. Gudang yang diputuskan sekarang baru siap setelah Juni 2027, jadi pada versi sedang dan cepat gudang lama tetap penuh sebelum gudang baru jadi. Kalau disetujui Juli 2026, gudang siap sekitar September 2027. Sampai Juni 2027 saja, itu berarti 3 bulan sewa gudang darurat (Rp 5,7 miliar) pada versi sedang dan 5 bulan (Rp 9,5 miliar) pada versi cepat. Sewa itu muncul di ketiga pilihan, karena gudang baru paling cepat siap sesudah Juni 2027. Grafik baru juga membuka pilihan ketiga: mulai pekerjaan awal seperti izin, desain, dan pemilihan lahan, sambil menunggu data tiga bulan ke depan untuk melihat versi mana yang sedang terjadi. Biaya kalau pekerjaan awal itu dibatalkan tidak ada di data, jadi perlu ditanyakan ke tim proyek. Keputusannya tetap di tangan komite.
 
 ## Bukti: dashboard dan lima pemeriksaan
 
@@ -83,16 +83,16 @@ Grafik rapat hanya memberi dua pilihan: tanda tangan atau tunda. Grafik baru mem
 
 ![gambar 5](images/gambar-5.png)
 
-*Pita atas: jawaban untuk komite, bulan gudang penuh untuk tiap versi (Feb 2027 / Apr 2027 / no), sisa bulan sebelum penuh, dan jumlah bulan tebakan. Perhatikan label di ujung kanan tiap garis: label itu menyebut apakah garisnya asli, tebakan, atau rencana.*
+*Pita atas: bulan gudang penuh untuk tiap versi (Feb 2027, Apr 2027, dan "Not by Jun 2027" yang berarti belum penuh sampai Juni 2027), dengan jaraknya dari data terakhir di bawahnya. Adegan gudang di belakangnya ilustrasi. Perhatikan label di tiap garis: label itu menyebut apakah garisnya asli, tebakan, atau rencana.*
 
 Sebelum dashboard dianggap selesai, saya menjalankan lima pemeriksaan. Grafik rapat gagal di kelimanya.
 
 | Pemeriksaan | Yang saya temukan | Yang saya ubah |
 |---|---|---|
-| Apakah tiap garis menyebut statusnya (asli, tebakan, rencana, target)? | Grafik rapat tidak menyebut status apa pun | Tiap garis diberi label di ujungnya |
+| Apakah tiap garis menyebut statusnya (asli, tebakan, rencana, target)? | Grafik rapat tidak menyebut status apa pun | Tiap garis diberi nama langsung di grafik |
 | Apakah ketiga versi tebakan terlihat? | Grafik rapat hanya memakai versi sedang | Ketiganya ditampilkan, lajunya ditulis di label |
-| Apakah terlihat garis mana yang melewati Juni 2026? | 4 dari 6 garis melewati Juni 2026; kapasitas rencana digambar padat | Kapasitas rencana dibuat putus-putus |
-| Apakah tanggal penuh ditulis bersama jaraknya? | Grafik rapat hanya menyebut April 2027 | Kartu jarak menulis 8 sampai 10 bulan di samping waktu bangun 14 bulan |
+| Apakah terlihat garis mana yang melewati Juni 2026? | 4 dari 6 garis melewati Juni 2026; kapasitas rencana digambar padat | Kapasitas rencana dibuat putus-putus, dan bulan tebakan diberi area berwarna |
+| Apakah tanggal penuh ditulis bersama jaraknya? | Grafik rapat hanya menyebut April 2027 | Di bawah tiap tanggal tertulis jaraknya dari Juni 2026 (8 dan 10 bulan); waktu bangun 14 bulan ada di pita yang sama |
 | Apakah target berbeda bentuk dengan tebakan? | Di file, target berupa garis naik yang mirip versi cepat | Target jadi satu tanda di Juni 2027 |
 
 ## Batas

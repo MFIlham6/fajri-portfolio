@@ -41,7 +41,7 @@ One file with 42 rows, one row per month. January 2024 to June 2026 holds real o
 There are three decisions about how to draw, and each has an alternative I rejected.
 
 - **A boundary line at June 2026, guess lines dashed.** Dashed lines alone aren't enough: the pattern disappears when the chart is shrunk to a screenshot, and readers don't know the boundary date. A different color alone isn't enough either, because it disappears in black-and-white print. Two markers together stay readable in both cases.
-- **All three guesses are shown together.** The meeting chart only used the medium version. With one version, the committee doesn't know there is a version where the warehouse never fills. I still kept the three lines distinct: the medium version thick dashed, the other two thin lines.
+- **All three guesses are shown together.** The meeting chart only used the medium version. With one version, the committee doesn't know there is a version where the warehouse never fills. I kept the three lines distinct by color and by a name at the end of each, and the slow version is dotted.
 - **Existing capacity is separated from planned capacity.** In the meeting chart, the capacity line is solid to the end, even though 6,800 from October 2026 depends on racks that aren't installed yet. I drew the board target as a single mark at June 2027 so it isn't read as a fourth guess.
 
 While checking the figures, I found one thing that wasn't on the meeting chart: if the extra racks are cancelled, even the slow version fills the warehouse in June 2027. I put that result in the dashboard as a table.
@@ -52,7 +52,7 @@ While checking the figures, I found one thing that wasn't on the meeting chart: 
 
 ![gambar 2](images/gambar-2.png)
 
-*The dashboard's main panel. Solid blue line: real orders up to June 2026. Thick dashed blue line and two thin blue lines: the three versions of the guess. Black line: capacity, dashed for what is still planned. Red dots: the month the warehouse fills. Note the lowest thin line at the far right.*
+*The dashboard's main panel. Thick blue line: real orders up to June 2026. Light blue area: months that haven't happened yet. Dashed cyan and violet lines: the fast and medium versions; dotted grey line: the slow version. Black line: installed capacity; dashed gold line: planned capacity. Red dots: the month the warehouse fills. The axis starts at 3,000 tons. Note the slow line at the far right, still below the gold line.*
 
 - **The date it fills depends on which guess is used.** The fast version fills in February 2027, 8 months after the last data point. The medium version fills in April 2027, 10 months after. The slow version isn't full by June 2027. The first two dates are closer than the 14 months it takes to build a warehouse.
 
@@ -62,20 +62,20 @@ While checking the figures, I found one thing that wasn't on the meeting chart: 
 
 *Dashed line: the forecast made in June 2025. Blue line: orders that happened, July 2025 to June 2026. Note the gap between the two lines throughout the year.*
 
-- **A forecast like this has missed by a wide margin before.** Last year's forecast was too high by 17.1% on average (forecast bias), by as much as 23.6% in April 2026. That is larger than the gap between the medium and slow versions in April 2027 (13.7%), so missing by as much as last year is enough on its own to move the answer from one version to another.
+- **A forecast like this has missed by a wide margin before.** Last year's forecast was too high by 17.1% on average (forecast bias), by as much as 23.6% in April 2026. That is larger than the gap between the medium and slow versions in April 2027 (13.7%), so missing by as much as last year is enough on its own to move the answer from one version to another. The 17.1% describes one past forecast and can't be read as a margin of error for the current one.
 
 **Figure 4. The month the warehouse fills, with and without the extra racks**
 
 ![gambar 4](images/gambar-4.png)
 
-*Table from the dashboard. Note the Slow 0.8% row.*
+*Table from the dashboard. The Slow 0.8% row is highlighted because it is the only one where the extra racks decide whether the warehouse fills before July 2027.*
 
 - **The "not full" answer depends on the extra racks.** Without them capacity stays at 6,400, and even the slow version fills in June 2027. With the racks, the slow version's remaining space in June 2027 is only 284.8 tons a day (4.2% of capacity). The meeting chart shows two lines meeting that both haven't happened yet: guessed orders and planned capacity.
 - **Almost a third of the chart is a guess.** 12 of the 42 months in the chart haven't happened yet. The board target for June 2027 (9,600 tons a day) is even higher than the fastest guess (9,263.5).
 
 ## What changed in the decision
 
-The meeting chart only offered two choices: sign or postpone. The new chart shows two more things. A warehouse decided now is only ready after June 2027, so in the medium and fast versions the old warehouse still fills before the new one is built. Up to June 2027, that means 3 months of emergency warehouse rental (Rp 5.7 billion) in the medium version and 5 months (Rp 9.5 billion) in the fast version. The new chart also opens a third choice: start work that is cheap to cancel, such as permits and site selection, while waiting three more months of data to see which version is happening. The decision stays with the committee.
+The meeting chart only offered two choices: sign or postpone. The new chart shows two more things. A warehouse decided now is only ready after June 2027, so in the medium and fast versions the old warehouse still fills before the new one is built. If approved in July 2026, it is ready around September 2027. Up to June 2027 alone, that means 3 months of emergency warehouse rental (Rp 5.7 billion) in the medium version and 5 months (Rp 9.5 billion) in the fast version. That rent appears in all three choices, because the earliest a new warehouse can be ready is after June 2027. The new chart also opens a third choice: start early work such as permits, design, and site selection while waiting for three more months of data to see which version is happening. The cost of cancelling that early work isn't in the data, so the project team needs to supply it. The decision stays with the committee.
 
 ## Evidence: dashboard and five checks
 
@@ -83,16 +83,16 @@ The meeting chart only offered two choices: sign or postpone. The new chart show
 
 ![gambar 5](images/gambar-5.png)
 
-*Top band: the answer for the committee, the month the warehouse fills in each version (Feb 2027 / Apr 2027 / no), the months left before it fills, and the number of guessed months. Note the label at the right end of each line: it says whether the line is real, a guess, or a plan.*
+*Top band: the month the warehouse fills in each version (Feb 2027, Apr 2027, and "Not by Jun 2027"), with its distance from the last data point underneath. The warehouse scene behind it is an illustration. Note the label on each line: it says whether the line is real, a guess, or a plan.*
 
 Before the dashboard was considered done, I ran five checks. The meeting chart failed all five.
 
 | Check | What I found | What I changed |
 |---|---|---|
-| Does each line state its status (real, guess, plan, target)? | The meeting chart states no status at all | Each line is labeled at its end |
+| Does each line state its status (real, guess, plan, target)? | The meeting chart states no status at all | Each line is named directly on the chart |
 | Are all three guess versions visible? | The meeting chart only used the medium version | All three are shown, with their rates in the label |
-| Is it visible which lines go past June 2026? | 4 of 6 lines go past June 2026; planned capacity is drawn solid | Planned capacity made dashed |
-| Is the full date written together with its distance? | The meeting chart only says April 2027 | A distance card writes 8 to 10 months next to the 14-month build time |
+| Is it visible which lines go past June 2026? | 4 of 6 lines go past June 2026; planned capacity is drawn solid | Planned capacity made dashed, and the guessed months given a shaded area |
+| Is the full date written together with its distance? | The meeting chart only says April 2027 | Under each date is its distance from June 2026 (8 and 10 months); the 14-month build time is in the same band |
 | Does the target look different from a guess? | In the file, the target is a rising line similar to the fast version | The target became a single mark at June 2027 |
 
 ## Limits
