@@ -119,6 +119,7 @@ const field = {
 const windata = t("Windata Academy", "Windata Academy");
 const windataMeta = [windata, t("October 2026", "Oktober 2026"), t("Simulated data", "Data simulasi")];
 const windataNov = [windata, t("November 2026", "November 2026"), t("Simulated data", "Data simulasi")];
+const windataDec = [windata, t("December 2026", "Desember 2026"), t("Simulated data", "Data simulasi")];
 const img = (folder: string, file: string) => `/studi-kasus/${folder}/images/${file}`;
 const folderNote = (en: string, id: string) => t(en, id);
 
@@ -1258,6 +1259,94 @@ const builtInProjects: Project[] = [
       { label: t("CASE 23 folder", "Folder CASE 23"), href: "https://drive.google.com/drive/folders/1j7WpuGa-3436R8fLsFYNi-se_eIvBZdB", note: folderNote("workbook, memo, evidence appendix, and deck", "workbook, memo, lampiran bukti, dan deck") },
     ],
     fullCase: "dua-daftar",
+  },
+
+  {
+    slug: "case-24",
+    code: "CASE 24",
+    name: t("Moving Together", "Bergerak Bersama"),
+    industry: t("Garment manufacturing", "Manufaktur garmen"),
+    field: field.manufacturing,
+    tools: ["Python"],
+    category: "data",
+    title: t("Three things rose together, one gets tested first", "Tiga hal naik bersamaan, satu yang diuji lebih dulu"),
+    sentence: t("Choosing one first step to bring down sewing defects before a buyer audit", "Memilih satu langkah pertama untuk menurunkan cacat jahit sebelum audit pembeli"),
+    tags: [tag.python, tag.stats, tag.experiment],
+    info: [t("Python (Google Colab)", "Python (Google Colab)"), t("Solo", "Dikerjakan sendiri"), ...windataDec],
+    figure: { src: img("bergerak-bersama", "gambar-1.png"), srcEn: img("bergerak-bersama", "figure-1.png"), label: t("Figure 1: new-sewer share and defect-rate gap, 14 lines against 22 others", "Gambar 1: porsi penjahit baru dan selisih laju cacat, 14 lini terhadap 22 lini lain") },
+    summary: t(
+      "An export garment factory's defect rate rose from 2.22% to 4.24%, past the 3.5% threshold in the buyer's contract, six months before an audit. The share of new sewers, second-supplier fabric, and overtime all rose at almost the same time. I separated the three and proposed mentoring new sewers on 14 lines as the first program to test.",
+      "Laju cacat sebuah pabrik garmen ekspor naik dari 2,22% ke 4,24%, melewati ambang 3,5% di kontrak pembeli, enam bulan sebelum audit. Porsi penjahit baru, kain pemasok kedua, dan jam lembur naik hampir bersamaan. Saya memisahkan ketiganya dan mengusulkan pendampingan penjahit baru di 14 lini sebagai program pertama yang diuji.",
+    ),
+    data: t(
+      "13,500 rows of daily production from 36 lines over 18 months, 13.8 million pieces inspected. There are no training results, costs, or working hours per person.",
+      "13.500 baris produksi harian dari 36 lini selama 18 bulan, 13,8 juta potong diperiksa. Tidak ada hasil pelatihan, biaya, atau jam kerja per orang.",
+    ),
+    decisions: [
+      t("The last three months' rate was recalculated with one factor at a time returned to its makeup in the first eight months, so each factor reads on its own.", "Laju tiga bulan terakhir dihitung ulang dengan satu faktor dikembalikan ke susunan delapan bulan pertama, supaya tiap faktor terbaca sendiri."),
+      t("A correlation ranking wasn't used to choose, because all three sit at 0.83 to 0.96 and correlate with each other.", "Peringkat korelasi tidak dipakai untuk memilih, karena ketiganya 0,83 sampai 0,96 dan saling berkorelasi."),
+    ],
+    findings: [
+      t("Before their new sewers increased, the 14 lines were almost the same as the others (+0.11 points). The gap widened to +4.02 points as the share rose, then narrowed as it fell.", "Sebelum penjahit barunya bertambah, 14 lini hampir sama dengan lini lain (+0,11 poin). Selisihnya melebar sampai +4,02 poin ketika porsinya naik, lalu mengecil ketika porsinya turun."),
+      t("Second-supplier fabric has a defect rate +1.94 points higher, but only +0.20 points at the same style and new-sewer share.", "Kain pemasok kedua bercacat +1,94 poin lebih tinggi, tetapi hanya +0,20 poin pada gaya dan porsi penjahit baru yang sama."),
+      t("Overtime rises after defects rise: today's defects correlate with tomorrow's overtime at 0.42, the reverse at −0.03.", "Lembur naik setelah cacat naik: korelasi cacat hari ini dengan lembur besok 0,42, arah sebaliknya −0,03."),
+    ],
+    recommendation: t(
+      "Mentor new sewers on the 14 lines that produce 58% of defects, in two waves assigned by a paired lottery. The first wave counts as working if its defects fall at least 0.6 points more than the lines still waiting. Changing the fabric supplier and cutting overtime are postponed.",
+      "Dampingi penjahit baru di 14 lini yang menghasilkan 58% cacat, dalam dua gelombang yang dibagi lewat undian berpasangan. Gelombang pertama dianggap berhasil bila cacatnya turun paling sedikit 0,6 poin lebih banyak daripada lini yang menunggu. Ganti pemasok kain dan potong lembur ditunda.",
+    ),
+    limits: t(
+      "The data holds no training results, so the benefit of mentoring isn't proven. The 3.32% rate is a scenario, the 3.5% threshold is only reached if about 81% of the gap closes, and 19% of the rise is still unexplained.",
+      "Data tidak memuat hasil pelatihan, jadi manfaat pendampingan belum terbukti. Laju 3,32% adalah skenario, ambang 3,5% baru tercapai bila sekitar 81% selisihnya tertutup, dan 19% kenaikan belum terjelaskan.",
+    ),
+    files: [
+      { label: t("CASE 24 folder", "Folder CASE 24"), href: "https://drive.google.com/drive/folders/1vprQzBHBSCgaUqxsUAppYqTbS75RAet5", note: folderNote("Colab notebook, memo, evidence appendix, notes, portfolio, and deck", "notebook Colab, memo, lampiran bukti, catatan, portofolio, dan deck") },
+    ],
+    fullCase: "bergerak-bersama",
+  },
+  {
+    slug: "case-25",
+    code: "CASE 25",
+    name: t("The Claimed Program", "Program yang Diklaim"),
+    industry: t("Vehicle financing", "Pembiayaan kendaraan"),
+    field: field.finance,
+    tools: ["Python"],
+    category: "data",
+    title: t("Participants' arrears fell 52%, how much of it is thanks to the program?", "Tunggakan peserta turun 52%, berapa yang berkat program?"),
+    sentence: t("Assessing a collections program's claim before it expands to seven more branches", "Menilai klaim program penagihan sebelum diperluas ke tujuh cabang lain"),
+    tags: [tag.python, tag.stats, tag.experiment, tag.finance],
+    info: [t("Python (Google Colab)", "Python (Google Colab)"), t("Solo", "Dikerjakan sendiri"), ...windataDec],
+    figure: { src: img("program-yang-diklaim", "gambar-1.png"), srcEn: img("program-yang-diklaim", "figure-1.png"), label: t("Figure 1: average days in arrears, 298 participants and 573 comparison contracts", "Gambar 1: tunggakan rata-rata, 298 peserta dan 573 kontrak pembanding") },
+    summary: t(
+      "The program team at a vehicle financing company reported a 52.0% drop in participants' arrears and proposed expanding to seven more branches. The figure is right, but contracts outside the program improved too: the gap between all participants and the comparison group is only 5.2 percentage points and can't yet be called the program's impact.",
+      "Tim program sebuah perusahaan pembiayaan kendaraan melaporkan tunggakan peserta turun 52,0% dan mengusulkan perluasan ke tujuh cabang lain. Angka itu benar, tetapi kontrak yang tidak ikut program juga membaik: selisih seluruh peserta terhadap pembanding hanya 5,2 poin persentase dan belum bisa disebut dampak program.",
+    ),
+    data: t(
+      "6,000 contracts in 12 branches, 75,322 rows of monthly arrears over 24 months, and 298 participants with their costs. There is no rupiah collected and no reason why borrowers fell behind.",
+      "6.000 kontrak di 12 cabang, 75.322 baris tunggakan bulanan selama 24 bulan, dan 298 peserta beserta biayanya. Tidak ada rupiah yang tertagih atau alasan debitur menunggak.",
+    ),
+    decisions: [
+      t("All 298 participants were counted, including the 117 who dropped out, because judging on finishers only removes them from the count.", "Seluruh 298 peserta dihitung, termasuk 117 yang berhenti, karena menilai dari yang selesai saja menghapus mereka dari hitungan."),
+      t("The comparison is 573 contracts that met the same conditions but didn't join, after both sets of branches were checked to be similar before the program.", "Pembandingnya 573 kontrak yang memenuhi syarat yang sama tetapi tidak ikut, setelah kedua kumpulan cabang diperiksa mirip sebelum program."),
+      t("Days in arrears weren't converted into rupiah, because no data links the two.", "Hari tunggakan tidak diubah menjadi rupiah, karena tidak ada data yang menghubungkan keduanya."),
+    ],
+    findings: [
+      t("From month 12 to 24, arrears fell 47.1% for the 298 participants and 41.9% for the 573 comparison contracts: a gap of 5.2 percentage points, or 2.2 days per contract.", "Dari bulan 12 ke 24, tunggakan 298 peserta turun 47,1% dan 573 kontrak pembanding turun 41,9%: selisih 5,2 poin persentase, atau 2,2 hari per kontrak."),
+      t("Against branches without the program only, the gap is 2.6 points; comparing every eligible contract by its branch, joined or not, gives −2.1 points.", "Dibanding cabang tanpa program saja selisihnya 2,6 poin; bila semua kontrak yang memenuhi syarat dibandingkan menurut cabangnya, ikut atau tidak, selisihnya −2,1 poin."),
+      t("Entrants in months 14 and 15 could have paid at most 11 and 10 installments, yet 54.0% and 61.4% of them are marked finished.", "Peserta yang masuk bulan 14 dan 15 paling banyak bisa membayar 11 dan 10 angsuran, tetapi 54,0% dan 61,4% di antaranya ditandai selesai."),
+    ],
+    recommendation: t(
+      "Postpone the expansion and continue the program in the five branches with a cost and receipts report every three months. Record the rupiah and date of each installment received, then offer the program in seven branches by lottery. The cost is only covered if net additional receipts reach Rp 642,625 per participant.",
+      "Tunda perluasan dan teruskan program di lima cabang dengan laporan biaya dan penerimaan tiap tiga bulan. Catat rupiah dan tanggal tiap angsuran diterima, lalu tawarkan program di tujuh cabang lewat undian. Biaya baru tertutup bila tambahan penerimaan bersih mencapai Rp 642.625 per peserta.",
+    ),
+    limits: t(
+      "The comparison wasn't drawn by lottery, and the program branches were chosen because their collections teams were the largest. The estimate range includes zero, so the recommendation changes if a test shows the cost is covered.",
+      "Pembanding tidak diundi, dan cabang program dipilih karena tim penagihannya paling besar. Rentang perkiraannya memuat nol, jadi rekomendasi berubah bila uji menunjukkan biayanya tertutup.",
+    ),
+    files: [
+      { label: t("CASE 25 folder", "Folder CASE 25"), href: "https://drive.google.com/drive/folders/1Rj3VIAkizfhBzIcX8QDMlqMulIbiWXCX", note: folderNote("Colab notebook, memo, evidence appendix, notes, portfolio, and deck", "notebook Colab, memo, lampiran bukti, catatan, portofolio, dan deck") },
+    ],
+    fullCase: "program-yang-diklaim",
   },
 
   /* ---------------- Q-Commerce & DataCo ---------------- */

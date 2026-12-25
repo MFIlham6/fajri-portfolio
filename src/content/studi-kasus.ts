@@ -245,6 +245,26 @@ export const studiKasus: CaseStudy[] = [
     images: ["gambar-1.png", "figure-1.png"],
   },
   {
+    no: 28,
+    slug: "bergerak-bersama",
+    title: "Tiga hal naik bersamaan, satu yang diuji lebih dulu",
+    titleEn: "Three things rose together, one gets tested first",
+    summary:
+      "Cacat jahit naik dari 2,22% ke 4,24% bersamaan dengan penjahit baru, kain pemasok kedua, dan lembur; setelah dipisahkan, porsi penjahit baru paling kuat hubungannya, jadi pendampingan di 14 lini diuji lebih dulu.",
+    tool: "Python",
+    images: ["gambar-1.png", "figure-1.png"],
+  },
+  {
+    no: 29,
+    slug: "program-yang-diklaim",
+    title: "Tunggakan peserta turun 52%, berapa yang berkat program?",
+    titleEn: "Participants' arrears fell 52%, how much of it is thanks to the program?",
+    summary:
+      "Angka 52,0% benar, tetapi kontrak yang tidak ikut program juga membaik; selisihnya 5,2 poin persentase dan belum bisa disebut dampak, jadi perluasan ditunda dan diuji lewat undian.",
+    tool: "Python",
+    images: ["gambar-1.png", "gambar-2.png", "figure-1.png", "figure-2.png"],
+  },
+  {
     no: 15,
     slug: "q-commerce",
     title: "Forecast Stok Agustus 2022 untuk Lima Hub Q-Commerce: Metode Paling Sederhana Ternyata Paling Akurat",
