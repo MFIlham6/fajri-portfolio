@@ -2,9 +2,9 @@
    The hero shows pre-rendered films of the 3D yard (hero-3d-scene.tsx) from public/video: a seamless loop
    and a scroll tour, each wide and tall, day and night. The scene renders them frame by frame at a fixed
    canvas size; the page only plays them (hero-video.tsx, hero-tour.tsx).
-   Positions are world units (metres); the yard: warehouse window wall around (-10, 4, -20), truck nose around
-   (10.5, 1.9, 5.7), container stack around (15, 0, -33), the crane's hoist around (20.5, 8, -32.5).
-   Tour positions are fractions of the camera path (0 = hero wide, 1 = aerial exit). */
+   Positions are world units (metres); the yard: warehouse window wall around (-10, 4, -20), its loading dock
+   around (5, 2, -20.5) facing right and away from the opening camera, truck nose around (10.5, 1.9, 5.7),
+   crane leg and container stack from around (15, 0, -33) back. */
 
 export type Vec3 = [number, number, number];
 
@@ -17,66 +17,79 @@ export const FILM_SIZE = { wide: [2560, 1440], tall: [1080, 1920] } as const;
     `shift` moves the camera left on landscape frames, so the yard sits right of the headline. */
 export const LOOP_SHOT = { seconds: 12, fps: 30, drift: 1.6, rise: 0.12, push: 0.05, shift: 7 } as const;
 
-/** The scroll tour: the camera path below as an image sequence (public/video/tour-<look>-<shape>/), played by
-    scroll in hero-tour.tsx. It starts on the loop's first frame, so the hand-over is seamless. The day tour
-    runs into a golden dusk along the way (`dayToNight`: the path fractions it turns over, up to `dayPeak` on
-    the 0 day .. 1 night scale), so the light theme stays light, with the lamps just coming on.
-    `handover` is the scroll fraction over which the loop and the headline give way to the tour. */
-export const TOUR = { frames: 200, scroll: "260svh", handover: 0.06, dayToNight: [0.12, 0.85], dayPeak: 0.55 } as const;
+/** The scroll tour of the yard: the flight below as an image sequence (public/video/tour-<look>-<shape>/),
+    played by scroll in hero-tour.tsx. It starts on the loop's first frame, so the hand-over is seamless.
+    `seconds` is the scene time that passes over it (the hoist, the water). `handover` is the scroll fraction
+    over which the loop and the headline give way to the tour. */
+export const TOUR = { frames: 165, seconds: 16.5, handover: 0.045, bloom: 0.95 } as const;
 
 /** Portrait screens, wide shot only (eases out over the first shot): aim sideways (metres), raise or lower
     the aim point (negative lifts the yard up the frame, clear of the headline), and pull back (fraction). */
 export const PORTRAIT = { x: 3, lookY: -4.5, pullBack: 0.5 } as const;
 
-/** Handheld sway on every shot, in degrees, and the tiny position drift with it, in metres. */
+/** Handheld sway, in degrees, and the tiny position drift with it, in metres. It settles before the dock. */
 export const SWAY = { deg: 0.12, drift: 0.05 } as const;
 
-/* ---------- Tour shots ---------- */
-/** The tour is three forward pushes, each ending by flying into something that fills the frame: the lit
-    warehouse window (dark by day, warm at night), then the truck's headlight (a white glare). The next shot
-    comes out of that same colour, so the cut is never seen. Each shot is a CatmullRom through its `pos` and
-    `look` points, travelled with `push` easing (above 1 = speeding up into the next shot) while the lens
-    narrows from fov[0] to fov[1]. `from`/`to` are path fractions. */
-export type Shot = {
-  from: number; to: number; pos: Vec3[]; look: Vec3[]; fov: [number, number]; bloom: number; fog: number;
-  into?: "window" | "headlight";
-};
-export const SHOTS: Shot[] = [
-  // 1. From the hero wide (the loop's framing) over the trailer and into a window of the warehouse.
-  { from: 0, to: 0.32, pos: [[3, 9.5, 41], [-6, 7.5, 16], [-9.45, 4.4, -16.05]], look: [[3, 5.6, 0], [-9.6, 4.6, -14], [-10.4, 4.4, -18.3]], fov: [38, 30], bloom: 0.95, fog: 1, into: "window" },
-  // 2. The truck head-on on a long lens (stacks the warehouse up behind it); straight into its headlights.
-  { from: 0.32, to: 0.62, pos: [[31.6, 2.6, -0.8], [21, 2.3, 2.4], [11.5, 1.95, 5.4]], look: [[10.55, 2.2, 5.67], [10.55, 2, 5.67], [10, 1.9, 5.85]], fov: [26, 19], bloom: 1.2, fog: 0.9, into: "headlight" },
-  // 3. The crane from in front, lifting the red container; then up past the hoist and over the port, out to
-  //    the open water and the moon (or the setting sun) over it.
-  { from: 0.62, to: 1, pos: [[12, 1.8, -2], [12.5, 12, -14], [11, 34, -30]], look: [[19, 9, -32], [17, 16, -40], [24, 36, -67]], fov: [40, 36], bloom: 1.2, fog: 1 },
-];
-/** The fly-through between shots: over `blur` (a path fraction) the frame is pulled into a radial zoom blur
-    up to `strength`, then over the last `out` it fills with what it flies into; the next shot comes out of
-    that colour over `in`, its blur settling over `settle`. */
-export const THROUGH = { blur: 0.09, strength: 0.32, out: 0.035, in: 0.04, settle: 0.06 } as const;
+/* ---------- The loading dock ---------- */
+/** Where the warehouse stands; its own axes are used for everything built onto it. */
+export const WAREHOUSE = { position: [-13, 0, -24] as Vec3, yaw: -Math.PI / 2 + 0.42 } as const;
+/** A point in the warehouse's axes (x across the dock wall, z into the hall), in world units. */
+export function inWarehouse(x: number, y: number, z: number): Vec3 {
+  const c = Math.cos(WAREHOUSE.yaw), s = Math.sin(WAREHOUSE.yaw), [px, py, pz] = WAREHOUSE.position;
+  return [px + x * c + z * s, py + y, pz - x * s + z * c];
+}
+/** The open dock door, in the warehouse's axes: x from..to, its height, the wall's z, and the hall floor.
+    `eye` is where the flight ends, just inside; `fov` is the lens of the aisle's first frame (20 mm on 36 mm,
+    16:9). That frame hangs `depth` metres ahead of the eye at exactly the size that fills the lens, so the
+    last yard frame is the first aisle frame and the cut is never seen. */
+export const DOCK = { x: [8, 13], top: 3.38, wall: -15.4, floor: 0.38, eye: [10.5, 2.62, -15.2] as Vec3, depth: 4.4, fov: 53.72, frame: "/video/aisle-wide/000.webp" } as const;
 
-/** How the camera moves through each shot, as an operator would: [shot fraction, path fraction, speed].
-    It lands out of the transition, slows to a drift while the subject and its caption read, then speeds up
-    into the next fly-through. Joined with cubic Hermite curves, so speed changes are smooth. */
-export const PACE: [number, number, number][] = [
-  [0, 0, 1.5],
-  [0.3, 0.33, 0.45],
-  [0.7, 0.5, 0.45],
-  [1, 1, 3.2],
+/* ---------- The flight ---------- */
+/** One continuous drone move, as [when (0..1), camera, aim, lens]: over the trailer, descending round the
+    corner of the warehouse while it keeps the dock in sight, then level and straight in through the door. A
+    smooth curve joins the keys (hero-3d-scene.tsx), at rest at both ends. */
+export type Key = { at: number; pos: Vec3; look: Vec3; fov: number };
+export const FLIGHT: Key[] = [
+  { at: 0, pos: [3, 9.5, 41], look: [3, 5.6, 0], fov: 38 },
+  { at: 0.17, pos: [8, 9, 26], look: [4, 4.4, -9], fov: 38 },
+  { at: 0.32, pos: [17.2, 7, 4], look: [5.5, 3, -18], fov: 38 },
+  { at: 0.47, pos: [18.4, 4.7, -11.5], look: [4.6, 2.5, -20.6], fov: 40 },
+  { at: 0.72, pos: inWarehouse(10.9, 3, -25.4), look: inWarehouse(10.4, 2.5, -13), fov: 45 },
+  { at: 1, pos: inWarehouse(...DOCK.eye), look: inWarehouse(DOCK.eye[0], DOCK.eye[1], -5), fov: DOCK.fov },
 ];
 
-/** When each scene's caption shows, as path fractions (warehouse, truck, crane, sky); the captions'
-    text is hero.chapters in i18n.ts, in the same order. Each fades in and out over CHAPTER_FADE. */
+/* ---------- The tour as played ---------- */
+/** What the scroll plays: the drone's flight over the yard and in through the loading dock, then the rack
+    aisle inside: in at floor level past a pallet, close on a barcode, up the racks, over the top, and out to
+    the side as the ordinary stock sinks away and the data rack is left standing as a bar chart. The aisle is
+    rendered in Blender (models-src/lorong/build_lorong.py) at 1600x900, one version for both themes and
+    shapes, into public/video/aisle-wide/.
+    `hold`: the scroll fraction where the camera arrives on the chart; the rest of the scroll holds it. */
+export const SEQUENCE = { yard: TOUR.frames, aisle: 160, scroll: "480svh", hold: 0.92 } as const;
+export const SEQUENCE_FRAMES = SEQUENCE.yard + SEQUENCE.aisle;
+/** Path fraction of an aisle frame (1-based, as rendered). */
+const aisle = (frame: number) => (SEQUENCE.yard + frame - 1) / (SEQUENCE_FRAMES - 1);
+
+/** When each scene's caption shows, as path fractions: the barcode (stock), down the aisle (orders and
+    schedules), over the racks (capacity), and the stock sinking away (data), gone before the chart's own
+    labels come in. The captions' text is hero.chapters in i18n.ts, in the same order. Each fades in and out
+    over CHAPTER_FADE. */
 export const CHAPTERS = [
-  { from: 0.07, to: 0.26 },
-  { from: 0.37, to: 0.56 },
-  { from: 0.66, to: 0.81 },
-  { from: 0.84, to: 0.97 },
+  { from: aisle(20), to: aisle(52) },
+  { from: aisle(58), to: aisle(88) },
+  { from: aisle(92), to: aisle(112) },
+  { from: aisle(116), to: aisle(137) },
 ] as const;
-export const CHAPTER_FADE = 0.03;
+export const CHAPTER_FADE = 0.025;
+
+/** Aisle frames over which, on portrait screens, the frame eases from cover to fitting the chart's width
+    (`span`, the fraction of the frame width the bars take, centred), so the whole chart shows; and over which
+    the chart's value labels fade in. */
+export const AISLE_FIT = { from: 116, to: 148, span: 0.66 } as const;
+export const AISLE_LABELS = { from: 138, to: 148 } as const;
 
 /** The dissolve into the About background, as fractions of the tour's scroll. */
-export const DISSOLVE = { from: 0.86, to: 1 } as const;
+export const DISSOLVE = { from: 0.965, to: 1 } as const;
 
 /* ---------- Look ---------- */
 export const LOOK = {

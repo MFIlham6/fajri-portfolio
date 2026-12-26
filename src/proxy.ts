@@ -22,6 +22,6 @@ export function proxy(request: NextRequest) {
 }
 
 export const config = {
-  // Skip Next internals, the local admin and its API, and any path with a file extension (public assets).
-  matcher: ["/((?!_next|api/|admin|.*\\..*).*)"],
+  // Skip Next internals, the local admin and its API, the local scene lab, and any path with a file extension (public assets).
+  matcher: ["/((?!_next|api/|admin|lab/|.*\\..*).*)"],
 };

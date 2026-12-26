@@ -8,10 +8,11 @@ import * as THREE from "three";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { MeshReflectorMaterial, useGLTF, useProgress } from "@react-three/drei";
 import { Bloom, EffectComposer, LUT, ToneMapping, Vignette } from "@react-three/postprocessing";
-import { Effect, EffectAttribute, LookupTexture, ToneMappingMode, type BloomEffect } from "postprocessing";
+import { LookupTexture, ToneMappingMode, type BloomEffect } from "postprocessing";
 import { Day, Daylight, Haze, Mode, NIGHT, WARM, glowTexture, lerp, normalise, seeded, shadows, snap, type SceneMode } from "./hero-3d-kit";
 import { Port, QUAY_Z } from "./hero-3d-port";
-import { LOOK, LOOP_SHOT, PACE, PORTRAIT, SHOTS, SWAY, THROUGH, type Direction, type Shot } from "./hero-3d-direction";
+import { Dock, useDockFrame } from "./hero-3d-dock";
+import { FLIGHT, LOOK, LOOP_SHOT, PORTRAIT, SWAY, TOUR, WAREHOUSE, type Direction } from "./hero-3d-direction";
 
 /* Logistics yard for the hero films, built from four supplied models (public/models, Draco + WebP copies of
    site-next/models-src). The models keep their geometry and materials; only scale and pivots are normalised
@@ -275,6 +276,10 @@ function Warehouse() {
   useLayoutEffect(() => {
     shadows(scene);
     normalise(scene);
+    // The dock's own half-closed shutter comes off; hero-3d-dock.tsx builds the open door in its place.
+    scene.traverse((o) => {
+      if (o.name.startsWith("MainGate001")) o.visible = false;
+    });
   }, [scene]);
 
   const pulsePeriod = loop ? loop / 2 : 7;
@@ -293,8 +298,9 @@ function Warehouse() {
   // The model's long window wall (x = +7.5 in its own axes) faces the camera after a -90° turn;
   // the main gate end (z = -15) then faces right, toward the truck and the crane.
   return (
-    <group position={[-13, 0, -24]} rotation-y={-Math.PI / 2 + 0.42}>
+    <group position={WAREHOUSE.position} rotation-y={WAREHOUSE.yaw}>
       <primitive object={scene} />
+      <Dock />
       <group ref={lights}>
         {/* inside the hall, behind the long window rows */}
         <pointLight position={[4, 4.6, -7]} color={WARM} distance={30} decay={2} userData={{ base: 160 }} intensity={0} />
@@ -308,9 +314,9 @@ function Warehouse() {
       </group>
       <primitive object={washTarget} position={[7.5, 3, -2]} />
       <Haze position={[3.2, 6.6, -16.6]} size={4} opacity={0.6} />
-      {/* DC-01 sign on the clean stretch of the gate wall, left of the gate */}
-      <mesh position={[-3.6, 4.4, -15.08]} rotation-y={Math.PI}>
-        <planeGeometry args={[4.2, 1.05]} />
+      {/* DC-01 sign on the gable over the loading dock */}
+      <mesh position={[7.7, 5.95, -15.75]} rotation-y={Math.PI}>
+        <planeGeometry args={[2.4, 0.6]} />
         <meshStandardMaterial ref={signMat} map={sign} emissive="#ffffff" emissiveMap={sign} emissiveIntensity={0} roughness={0.5} />
       </mesh>
     </group>
@@ -569,76 +575,58 @@ function GroundFog({ count }: { count: number }) {
 
 /* ---------- camera ---------- */
 
-/** Operator pacing through a shot (PACE): cubic Hermite through [shot fraction, path fraction, speed] keys. */
-function pace(k: number) {
-  const i = Math.max(0, PACE.findIndex((p, n) => n > 0 && k <= p[0]) - 1);
-  const [k0, u0, m0] = PACE[i], [k1, u1, m1] = PACE[i + 1];
-  const h = k1 - k0, t = (k - k0) / h, t2 = t * t, t3 = t2 * t;
-  return (2 * t3 - 3 * t2 + 1) * u0 + (t3 - 2 * t2 + t) * h * m0 + (-2 * t3 + 3 * t2) * u1 + (t3 - t2) * h * m1;
-}
-
-/** Radial zoom blur toward the frame centre, for the fly-throughs between shots. */
-class ZoomBlurEffect extends Effect {
-  constructor() {
-    super(
-      "ZoomBlur",
-      `uniform float strength;
-       void mainImage(const in vec4 inputColor, const in vec2 uv, out vec4 outputColor) {
-         if (strength < 0.001) { outputColor = inputColor; return; }
-         vec2 dir = uv - vec2(0.5);
-         vec4 acc = vec4(0.0);
-         float total = 0.0;
-         for (int i = 0; i < 24; i++) {
-           float t = float(i) / 23.0;
-           float w = 1.0 - 0.6 * t;
-           acc += texture2D(inputBuffer, uv - dir * strength * t) * w;
-           total += w;
-         }
-         outputColor = acc / total;
-       }`,
-      { attributes: EffectAttribute.CONVOLUTION, uniforms: new Map([["strength", new THREE.Uniform(0)]]) },
-    );
+/** A smooth curve through the flight's keys for one value: a cubic spline (continuous speed and acceleration)
+    that is at rest at both ends. */
+function spline(xs: number[], ys: number[]) {
+  const n = xs.length - 1;
+  const h = xs.slice(1).map((x, i) => x - xs[i]);
+  // Solve for the second derivatives (tridiagonal; first and last rows clamp the end speeds to 0).
+  const a: number[] = [], b: number[] = [], c: number[] = [], d: number[] = [];
+  for (let i = 0; i <= n; i++) {
+    a[i] = i ? h[i - 1] : 0;
+    c[i] = i < n ? h[i] : 0;
+    b[i] = 2 * (a[i] + c[i]);
+    d[i] = 6 * ((i < n ? (ys[i + 1] - ys[i]) / h[i] : 0) - (i ? (ys[i] - ys[i - 1]) / h[i - 1] : 0));
   }
+  for (let i = 1; i <= n; i++) {
+    const w = a[i] / b[i - 1];
+    b[i] -= w * c[i - 1];
+    d[i] -= w * d[i - 1];
+  }
+  const m: number[] = [];
+  m[n] = d[n] / b[n];
+  for (let i = n - 1; i >= 0; i--) m[i] = (d[i] - c[i] * m[i + 1]) / b[i];
+  return (x: number) => {
+    let i = 0;
+    while (i < n - 1 && x > xs[i + 1]) i++;
+    const p = xs[i + 1] - x, q = x - xs[i];
+    return (m[i] * p ** 3 + m[i + 1] * q ** 3) / (6 * h[i]) + (ys[i] / h[i] - (m[i] * h[i]) / 6) * p + (ys[i + 1] / h[i] - (m[i + 1] * h[i]) / 6) * q;
+  };
 }
 
-/** The shot for a path fraction, and how far through it the camera is (0..1). */
-function shotAt(s: number) {
-  const i = Math.max(0, SHOTS.findIndex((sh) => s <= sh.to));
-  const sh = SHOTS[i];
-  return { i, sh, t: Math.min(1, Math.max(0, (s - sh.from) / (sh.to - sh.from))) };
-}
-
-/** Tour shots + loop move + handheld sway; also the bloom, fog and the fly-through colour for this frame. */
-function Rig({ dir, bloom, zoom, fogBase }: { dir: Direction; bloom: React.MutableRefObject<number>; zoom: React.MutableRefObject<number>; fogBase: number }) {
+/** The flight + loop move + handheld sway; also the bloom and fog for this frame. */
+function Rig({ dir, bloom, fogBase }: { dir: Direction; bloom: React.MutableRefObject<number>; fogBase: number }) {
   const { camera, size, scene } = useThree();
   const day = useContext(Day);
-  const curves = useMemo(
-    () =>
-      SHOTS.map((sh) => ({
-        pos: new THREE.CatmullRomCurve3(sh.pos.map((p) => new THREE.Vector3(...p)), false, "centripetal"),
-        look: new THREE.CatmullRomCurve3(sh.look.map((p) => new THREE.Vector3(...p)), false, "centripetal"),
-      })),
-    [],
-  );
+  const path = useMemo(() => {
+    const xs = FLIGHT.map((key) => key.at);
+    const of = (value: (key: (typeof FLIGHT)[number]) => number) => spline(xs, FLIGHT.map(value));
+    return { pos: [0, 1, 2].map((a) => of((key) => key.pos[a])), look: [0, 1, 2].map((a) => of((key) => key.look[a])), fov: of((key) => key.fov) };
+  }, []);
   const pos = useMemo(() => new THREE.Vector3(), []);
   const look = useMemo(() => new THREE.Vector3(), []);
-  const veil = useRef<THREE.Mesh>(null);
-  const colors = useMemo(() => ({ dark: new THREE.Color("#05070d"), warm: new THREE.Color(1.6, 1.25, 0.8), glare: new THREE.Color(1.7, 1.62, 1.45), out: new THREE.Color() }), []);
   const { loop, tour } = useContext(Mode);
   useFrame(({ clock }) => {
     const cam = camera as THREE.PerspectiveCamera;
     const t = clock.elapsedTime;
-    const sc = dir.s;
-    const { i, sh, t: k } = shotAt(sc);
-    // Operator pacing: land, drift while the subject reads, then speed into the next shot.
-    const u = Math.min(1, Math.max(0, pace(k)));
-    curves[i].pos.getPoint(u, pos);
-    curves[i].look.getPoint(u, look);
+    const k = Math.min(1, Math.max(0, dir.s));
+    pos.set(path.pos[0](k), path.pos[1](k), path.pos[2](k));
+    look.set(path.look[0](k), path.look[1](k), path.look[2](k));
 
     // Portrait screens, at the start of the tour only: aim at the truck and the crane, with the yard up the frame.
     const aspect = size.width / size.height;
     const tall = Math.min(1, Math.max(0, (1.1 - aspect) / 0.6));
-    const portrait = i === 0 ? tall * Math.max(0, 1 - k / 0.35) : 0;
+    const portrait = tall * (1 - THREE.MathUtils.smoothstep(k, 0, 0.4));
     pos.x += PORTRAIT.x * portrait;
     look.x += PORTRAIT.x * portrait;
     look.y += PORTRAIT.lookY * portrait;
@@ -653,69 +641,36 @@ function Rig({ dir, bloom, zoom, fogBase }: { dir: Direction; bloom: React.Mutab
       pos.y += LOOP_SHOT.rise * Math.sin(2 * w);
       pos.sub(look).multiplyScalar(1 - (LOOP_SHOT.push * (1 - Math.cos(w))) / 2).add(look);
     }
-    // Tour: starts on the loop's framing, which eases out early in the first shot.
-    if (tour && i === 0) {
+    // Tour: starts on the loop's framing, which eases out early in the flight.
+    if (tour) {
       const off = (1 - tall) * (1 - THREE.MathUtils.smoothstep(k, 0, 0.45));
       pos.x -= LOOP_SHOT.shift * off;
       look.x -= LOOP_SHOT.shift * off;
     }
 
-    // Handheld: a tiny drift, then the camera aims, then sway as small rotations.
+    // Handheld: a tiny drift, then the camera aims, then sway as small rotations. Still by the end of the
+    // flight, where the picture has to line up with the aisle's first frame.
     const periods = loop ? [loop, loop / 2] : [9.3, 13.1];
-    pos.x += Math.sin((t / periods[0]) * Math.PI * 2) * SWAY.drift;
-    pos.y += Math.sin((t / periods[1]) * Math.PI * 2) * SWAY.drift;
+    const hand = 1 - THREE.MathUtils.smoothstep(k, 0.6, 0.95);
+    pos.x += Math.sin((t / periods[0]) * Math.PI * 2) * SWAY.drift * hand;
+    pos.y += Math.sin((t / periods[1]) * Math.PI * 2) * SWAY.drift * hand;
     cam.position.copy(pos);
     cam.lookAt(look);
-    const sway = (period: number) => THREE.MathUtils.degToRad(SWAY.deg) * Math.sin((t / period) * Math.PI * 2);
+    const sway = (period: number) => THREE.MathUtils.degToRad(SWAY.deg) * Math.sin((t / period) * Math.PI * 2) * hand;
     cam.rotateY(sway(periods[1]));
     cam.rotateX(sway(periods[0]));
 
-    const fov = lerp(sh.fov[0], sh.fov[1], u);
-    if (Math.abs(cam.fov - fov) > 0.01) {
+    const fov = path.fov(k);
+    if (Math.abs(cam.fov - fov) > 0.001) {
       cam.fov = fov;
       cam.updateProjectionMatrix();
     }
+    cam.updateMatrixWorld();
     // Lamps bloom; daylight barely does.
-    bloom.current = sh.bloom * (0.3 + 0.7 * day.lamps);
-    if (scene.fog instanceof THREE.FogExp2) scene.fog.density = fogBase * sh.fog * lerp(0.55, 1, day.night);
-
-    // Fly-through: zoom blur builds toward the cut and settles after it.
-    const prev = SHOTS[i - 1];
-    zoom.current = 0;
-    if (sh.into && sc > sh.to - THROUGH.blur) zoom.current = THROUGH.strength * Math.pow(THREE.MathUtils.smoothstep(sc, sh.to - THROUGH.blur, sh.to), 2);
-    else if (prev?.into && sc < sh.from + THROUGH.settle) zoom.current = THROUGH.strength * 0.8 * (1 - THREE.MathUtils.smoothstep(sc, sh.from, sh.from + THROUGH.settle));
-    // ...and the end of a shot fills with what it flies into, and the next shot comes out of it.
-    let amount = 0;
-    let into: Shot["into"];
-    if (sh.into && sc > sh.to - THROUGH.out) {
-      amount = THREE.MathUtils.smoothstep(sc, sh.to - THROUGH.out, sh.to);
-      into = sh.into;
-    } else if (prev?.into && sc < sh.from + THROUGH.in) {
-      amount = 1 - THREE.MathUtils.smoothstep(sc, sh.from, sh.from + THROUGH.in);
-      into = prev.into;
-    }
-    const v = veil.current;
-    if (v) {
-      v.visible = amount > 0.001;
-      const mat = v.material as THREE.MeshBasicMaterial;
-      // A window is dark by day and glows warm once the lamps are on; a headlight is a white glare.
-      if (into === "window") colors.out.copy(colors.dark).lerp(colors.warm, day.lamps);
-      else colors.out.copy(colors.glare);
-      mat.color.copy(colors.out);
-      mat.opacity = amount;
-      // Just in front of the lens, filling the frame.
-      const h = 2 * Math.tan(THREE.MathUtils.degToRad(cam.fov) / 2) * 0.6;
-      v.scale.set(h * aspect * 1.2, h * 1.2, 1);
-      v.position.copy(cam.position).add(cam.getWorldDirection(look).multiplyScalar(0.6));
-      v.quaternion.copy(cam.quaternion);
-    }
+    bloom.current = TOUR.bloom * (0.3 + 0.7 * day.lamps);
+    if (scene.fog instanceof THREE.FogExp2) scene.fog.density = fogBase * lerp(0.55, 1, day.night);
   });
-  return (
-    <mesh ref={veil} renderOrder={999} visible={false}>
-      <planeGeometry />
-      <meshBasicMaterial transparent depthTest={false} depthWrite={false} fog={false} toneMapped={false} />
-    </mesh>
-  );
+  return null;
 }
 
 /* ---------- lights and post ---------- */
@@ -783,29 +738,28 @@ function gradeLUT() {
   return new LookupTexture(data, n);
 }
 
-/** Post chain, kept sharp for the films: bloom on lights, ACES, grade, vignette. No blur, no grain. */
-function Post({ bloom, zoom }: { bloom: React.MutableRefObject<number>; zoom: React.MutableRefObject<number> }) {
+/** Post chain, kept sharp for the films: bloom on lights, ACES, grade, vignette, then the aisle seen through
+    the dock door, untouched by the grade. No blur, no grain. */
+function Post({ dir, bloom }: { dir: Direction; bloom: React.MutableRefObject<number> }) {
   const effect = useRef<BloomEffect>(null);
   const lut = useMemo(() => gradeLUT(), []);
-  const zoomBlur = useMemo(() => new ZoomBlurEffect(), []);
+  const dockFrame = useDockFrame(dir);
   useFrame(() => {
     if (effect.current) effect.current.intensity = bloom.current;
-    zoomBlur.uniforms.get("strength")!.value = zoom.current;
   });
   return (
     <EffectComposer multisampling={4}>
       <Bloom ref={effect} mipmapBlur luminanceThreshold={0.85} luminanceSmoothing={0.2} intensity={0.85} radius={0.7} />
       <ToneMapping mode={ToneMappingMode.ACES_FILMIC} />
       <LUT lut={lut} />
-      <primitive object={zoomBlur} />
       <Vignette offset={LOOK.vignetteOffset} darkness={LOOK.vignetteDarkness} />
+      <primitive object={dockFrame} />
     </EffectComposer>
   );
 }
 
 function Yard({ dir }: { dir: Direction }) {
-  const bloom = useRef(SHOTS[0].bloom);
-  const zoom = useRef(0);
+  const bloom = useRef<number>(TOUR.bloom);
   const fogBase = 0.0052;
   const day = useMemo(() => new Daylight(), []);
   return (
@@ -824,8 +778,8 @@ function Yard({ dir }: { dir: Direction }) {
       <Port />
       <Dust count={320} />
       <GroundFog count={7} />
-      <Rig dir={dir} bloom={bloom} zoom={zoom} fogBase={fogBase} />
-      <Post bloom={bloom} zoom={zoom} />
+      <Rig dir={dir} bloom={bloom} fogBase={fogBase} />
+      <Post dir={dir} bloom={bloom} />
     </Day.Provider>
   );
 }
@@ -852,7 +806,7 @@ export default function HeroScene({ dir, mode, onLoad }: { dir: Direction; mode:
       shadows
       flat
       frameloop="never"
-      camera={{ fov: SHOTS[0].fov[0], near: 0.3, far: 1500, position: SHOTS[0].pos[0] }}
+      camera={{ fov: FLIGHT[0].fov, near: 0.3, far: 1500, position: FLIGHT[0].pos }}
       gl={{ antialias: false, powerPreference: "high-performance", stencil: false, preserveDrawingBuffer: true }}
       aria-hidden="true"
     >

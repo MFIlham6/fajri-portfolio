@@ -343,6 +343,15 @@ button { cursor: pointer; }
 .hero-track > .hero { position: sticky; top: 0; height: 100svh; min-height: 0; }
 @media (prefers-reduced-motion: reduce) { .hero-track { height: auto; } .hero__tour { display: none; } }
 .hero__tour { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; pointer-events: none; }
+/* The chart the aisle ends on: a value over each bar, pinned to the frame by hero-tour.tsx, and a note with
+   what the bars count and where the numbers come from, top right (the lowest bars are on the right). */
+.hero__bars { position: absolute; inset: 0; z-index: 2; pointer-events: none; opacity: var(--show, 0); }
+.hero__bar { position: absolute; left: 0; top: 0; will-change: transform; }
+.hero__bar > span { position: absolute; left: 0; bottom: 10px; transform: translateX(-50%); font-family: var(--f-mono); font-size: clamp(.58rem, calc(.45rem + .4vw), .9rem); letter-spacing: 0; color: #efeaff; white-space: nowrap; text-shadow: 0 1px 8px rgba(10, 4, 30, .9); }
+.hero__bars-note { position: absolute; top: clamp(84px, 13vh, 140px); right: max(var(--gutter), calc((100% - var(--max)) / 2 + var(--gutter))); margin: 0; display: flex; flex-direction: column; align-items: flex-end; gap: 6px; text-align: right; }
+.hero__bars-note span:first-child { font-family: var(--f-display); font-size: clamp(1rem, calc(.85rem + .45vw), 1.35rem); letter-spacing: -.02em; color: #f4f6fb; }
+.hero__bars-note span:last-child { font-family: var(--f-mono); font-size: .7rem; letter-spacing: .08em; text-transform: uppercase; color: rgba(244, 246, 251, .6); }
+@media (prefers-reduced-motion: reduce) { .hero__bars { display: none; } }
 /* Film grain over the hero films: a small tile of noise that jitters a few times a second. It lives on the
    page, not in the frames, so the video and the tour frames stay small. */
 .hero__card::after { content: ""; position: absolute; inset: -50%; z-index: 1; pointer-events: none; opacity: .07; mix-blend-mode: overlay;

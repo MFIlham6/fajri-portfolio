@@ -1,11 +1,13 @@
 import { getUI, type Lang } from "@/content/i18n";
-import { TOUR } from "./hero-3d-direction";
+import { SEQUENCE } from "./hero-3d-direction";
+import { BAR_VALUES } from "./hero-aisle-bars";
 import { HeroTour } from "./hero-tour";
 import { HeroVideo } from "./hero-video";
 
 /* Hero: a looping film of a logistics yard (night in the dark theme, blue hour in the light one) with the
-   headline in the lower left and a cue to scroll. Scrolling plays the camera tour through the yard while the
-   hero stays pinned, then About slides up over it. */
+   headline in the lower left and a cue to scroll. Scrolling flies the camera over the yard and in through the
+   warehouse's loading dock, down a rack aisle that ends as a bar chart, while the hero stays pinned; then About slides up
+   over it. */
 
 /** Soft edge into the next section. */
 function Edge() {
@@ -18,8 +20,9 @@ function Edge() {
 
 export function Hero({ lang }: { lang: Lang }) {
   const h = getUI(lang).hero;
+  const num = new Intl.NumberFormat(lang === "id" ? "id-ID" : "en-US");
   return (
-    <div className="hero-track" style={{ ["--tour-scroll" as string]: TOUR.scroll }}>
+    <div className="hero-track" style={{ ["--tour-scroll" as string]: SEQUENCE.scroll }}>
       <section className="hero" id="top" aria-labelledby="hero-title" data-header-theme="dark">
         <div className="hero__card" data-hero-card>
           <HeroVideo />
@@ -51,6 +54,18 @@ export function Hero({ lang }: { lang: Lang }) {
               </li>
             ))}
           </ol>
+          {/* The chart the aisle ends on: one value over each bar (hero-tour.tsx pins them to the frame). */}
+          <div className="hero__bars" aria-hidden="true">
+            {BAR_VALUES.map((v, i) => (
+              <span className="hero__bar" key={i}>
+                <span>{num.format(v)}</span>
+              </span>
+            ))}
+            <p className="hero__bars-note">
+              <span>{h.chart.title}</span>
+              <span>{h.chart.source}</span>
+            </p>
+          </div>
           {/* The intro animation sits on the children: the tour fades the link itself out on scroll. */}
           <a className="hero__cue" href="#about">
             <span data-intro style={{ ["--i" as string]: 4 }}>
