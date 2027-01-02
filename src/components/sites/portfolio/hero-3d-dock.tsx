@@ -3,20 +3,15 @@
 import { useContext, useMemo, useRef } from "react";
 import * as THREE from "three";
 import { useFrame, useThree } from "@react-three/fiber";
-import { useTexture } from "@react-three/drei";
 import { Effect, EffectAttribute, EffectPass } from "postprocessing";
 import { Day, Haze, WARM } from "./hero-3d-kit";
-import { DOCK, inWarehouse, WAREHOUSE, type Direction } from "./hero-3d-direction";
+import { DOCK, WAREHOUSE, type Direction } from "./hero-3d-direction";
 
 /* The warehouse's loading dock, where the tour flies in: an open roll-up door with its frame, lamps, bumpers,
-   ramp and sign, and behind it the rack aisle, as a picture of the aisle's first frame that fills the lens
-   exactly when the camera arrives. Drawn in the warehouse's own axes (x across the wall, z into the hall). */
+   ramp and sign. What shows through it is the Blender hall, rendered from the same camera. Drawn in the warehouse's own axes (x across the wall, z into the hall). */
 
 const [X0, X1] = DOCK.x;
 const MID = (X0 + X1) / 2;
-/** The picture of the aisle: where it hangs and its size. */
-const CARD = { z: DOCK.eye[2] + DOCK.depth, h: 2 * DOCK.depth * Math.tan(THREE.MathUtils.degToRad(DOCK.fov) / 2), w: 0 };
-CARD.w = (CARD.h * 16) / 9;
 
 /** Yellow and black warning stripes. */
 function hazardTexture() {
@@ -57,15 +52,6 @@ function signTexture() {
   return t;
 }
 
-/** A flat four-cornered panel, seen from both sides. */
-function quad(points: [number, number, number][]) {
-  const g = new THREE.BufferGeometry();
-  g.setAttribute("position", new THREE.Float32BufferAttribute(points.flat(), 3));
-  g.setIndex([0, 1, 2, 0, 2, 3]);
-  g.computeVertexNormals();
-  return g;
-}
-
 export function Dock() {
   const day = useContext(Day);
   const hazard = useMemo(() => hazardTexture(), []);
@@ -74,16 +60,6 @@ export function Dock() {
   const strips = useRef<(THREE.MeshStandardMaterial | null)[]>([]);
   const lamp = useRef<THREE.SpotLight>(null);
   const target = useMemo(() => new THREE.Object3D(), []);
-  // Dark panels from the door's edges to past the picture's: nothing of the old hall shows around it.
-  const tunnel = useMemo(() => {
-    const z0 = DOCK.wall - 0.05, z1 = CARD.z + 0.25;
-    const l = MID - CARD.w / 2 - 0.05, r = MID + CARD.w / 2 + 0.05, top = DOCK.eye[1] + CARD.h / 2 + 0.05;
-    return [
-      quad([[X0, 0, z0], [X0, DOCK.top, z0], [l, top, z1], [l, 0, z1]]),
-      quad([[X1, 0, z0], [X1, DOCK.top, z0], [r, top, z1], [r, 0, z1]]),
-      quad([[X0, DOCK.top, z0], [X1, DOCK.top, z0], [r, top, z1], [l, top, z1]]),
-    ];
-  }, []);
   useFrame(() => {
     // The door's lamps burn by day too, dimmer; the forecourt light only comes on with the others.
     strips.current.forEach((m) => m && (m.emissiveIntensity = 1.1 + 2.4 * day.lamps));
@@ -140,46 +116,37 @@ export function Dock() {
       <spotLight ref={lamp} position={[MID, 5.4, DOCK.wall - 1.6]} target={target} color={WARM} angle={0.95} penumbra={0.9} distance={18} decay={2} intensity={0} />
       <primitive object={target} position={[MID, 0, DOCK.wall - 4.5]} />
       <Haze position={[MID, 5.3, DOCK.wall - 1.5]} size={2.2} opacity={0.35} />
-      {/* the picture's place in the depth of the scene; DockFrameEffect paints it */}
-      <mesh position={[MID, DOCK.eye[1], CARD.z]} rotation-y={Math.PI}>
-        <planeGeometry args={[CARD.w, CARD.h]} />
-        <meshBasicMaterial color="#0b0d11" />
-      </mesh>
-      {/* the hall's floor between the door and the picture, in the aisle's grey */}
-      <mesh rotation-x={-Math.PI / 2} position={[MID, DOCK.floor + 0.012, (DOCK.wall + CARD.z) / 2]} receiveShadow>
-        <planeGeometry args={[CARD.w + 0.1, CARD.z - DOCK.wall]} />
-        <meshStandardMaterial color="#50545b" roughness={0.7} />
-      </mesh>
-      {tunnel.map((g, i) => (
-        <mesh key={i} geometry={g}>
-          <meshStandardMaterial color="#1a1d22" roughness={0.9} side={THREE.DoubleSide} />
-        </mesh>
-      ))}
     </group>
   );
 }
 
-/** Paints the aisle's first frame over its card after the grade, so its colours are the aisle's own: where
-    the depth of a pixel lies on the card, it shows the picture at that point of the card. */
-class DockFrameEffect extends Effect {
+/** Paints the hall over everything that is seen through the open door, after the grade, so its colours are the
+    aisle's own. The hall was rendered from this camera, so each pixel takes the same pixel of that picture;
+    once the camera is through the door, that is all of them. */
+class HallEffect extends Effect {
   constructor() {
     super(
-      "DockFrame",
-      `uniform sampler2D picture; uniform mat4 toCard; uniform vec2 card; uniform vec3 gain;
-       vec3 onCard(vec2 uv, float d) { vec4 p = toCard * vec4(vec3(uv, d) * 2.0 - 1.0, 1.0); return p.xyz / p.w; }
+      "Hall",
+      `uniform sampler2D picture; uniform float has; uniform mat4 toDock; uniform vec3 eye; uniform vec4 door; uniform float wall; uniform vec3 gain;
        void mainImage(const in vec4 inputColor, const in vec2 uv, const in float depth, out vec4 outputColor) {
-         vec3 a = onCard(uv, 0.0), b = onCard(uv, 0.9), here = onCard(uv, depth);
-         vec2 at = mix(a, b, a.z / (a.z - b.z)).xy / card + 0.5;
-         vec3 seen = texture2D(picture, at).rgb * gain;
-         float on = step(abs(here.z), 0.08) * step(0.0, at.x) * step(at.x, 1.0) * step(0.0, at.y) * step(at.y, 1.0);
+         vec4 h = toDock * vec4(vec3(uv, depth) * 2.0 - 1.0, 1.0);
+         vec3 p = h.xyz / h.w;
+         vec2 q = mix(eye, p, (wall - eye.z) / (p.z - eye.z)).xy;
+         float through = step(wall + 0.02, p.z) * step(door.x, q.x) * step(q.x, door.y) * step(door.z, q.y) * step(q.y, door.w);
+         bool inside = eye.z > wall && eye.z < wall + 1.0 && eye.x > door.x && eye.x < door.y && eye.y < door.w;
+         float on = inside ? 1.0 : eye.z < wall ? through : 0.0;
+         vec3 seen = mix(vec3(0.02), texture2D(picture, uv).rgb * gain, has);
          outputColor = vec4(mix(inputColor.rgb, seen, on), inputColor.a);
        }`,
       {
         attributes: EffectAttribute.DEPTH,
         uniforms: new Map<string, THREE.Uniform>([
           ["picture", new THREE.Uniform(null)],
-          ["toCard", new THREE.Uniform(new THREE.Matrix4())],
-          ["card", new THREE.Uniform(new THREE.Vector2(CARD.w, CARD.h))],
+          ["has", new THREE.Uniform(0)],
+          ["toDock", new THREE.Uniform(new THREE.Matrix4())],
+          ["eye", new THREE.Uniform(new THREE.Vector3())],
+          ["door", new THREE.Uniform(new THREE.Vector4(X0, X1, DOCK.floor, DOCK.top))],
+          ["wall", new THREE.Uniform(DOCK.wall)],
           ["gain", new THREE.Uniform(new THREE.Vector3(1, 1, 1))],
         ]),
       },
@@ -187,29 +154,25 @@ class DockFrameEffect extends Effect {
   }
 }
 
-/** From outside at night the hall glows warm through the door; the glow settles as the camera reaches it. */
-const GLOW = new THREE.Vector3(3.2, 2.5, 1.75);
+/** World to the warehouse's axes. */
+export const TO_WAREHOUSE = new THREE.Matrix4().makeRotationY(WAREHOUSE.yaw).setPosition(...WAREHOUSE.position).invert();
+
+/** From outside at night the hall glows a little warmer through the door; that settles as the camera nears. */
+const GLOW = new THREE.Vector3(1.5, 1.3, 1.08);
 
 /** The pass that paints it. A pass of its own: merged with the grade, a depth effect is sorted to run first. */
-export function useDockFrame(dir: Direction) {
-  const picture = useTexture(DOCK.frame, (t) => {
-    t.colorSpace = THREE.SRGBColorSpace;
-    t.anisotropy = 8;
-    t.needsUpdate = true;
-  });
+export function useHall(dir: Direction) {
   const day = useContext(Day);
   const { camera } = useThree();
-  const effect = useMemo(() => new DockFrameEffect(), []);
+  const effect = useMemo(() => new HallEffect(), []);
   const pass = useMemo(() => new EffectPass(camera, effect), [camera, effect]);
-  const world = useMemo(() => {
-    const m = new THREE.Matrix4().makeRotationY(WAREHOUSE.yaw + Math.PI);
-    return m.setPosition(...inWarehouse(MID, DOCK.eye[1], CARD.z)).invert();
-  }, []);
   useFrame(() => {
     const u = effect.uniforms;
-    u.get("picture")!.value = picture;
-    (u.get("toCard")!.value as THREE.Matrix4).multiplyMatrices(world, camera.matrixWorld).multiply(camera.projectionMatrixInverse);
-    const glow = day.lamps * (1 - THREE.MathUtils.smoothstep(dir.s, 0.72, 0.97));
+    u.get("picture")!.value = dir.hall ?? null;
+    u.get("has")!.value = dir.hall ? 1 : 0;
+    (u.get("toDock")!.value as THREE.Matrix4).multiplyMatrices(TO_WAREHOUSE, camera.matrixWorld).multiply(camera.projectionMatrixInverse);
+    (u.get("eye")!.value as THREE.Vector3).setFromMatrixPosition(camera.matrixWorld).applyMatrix4(TO_WAREHOUSE);
+    const glow = day.lamps * (1 - THREE.MathUtils.smoothstep(dir.s, 0.66, 0.96));
     (u.get("gain")!.value as THREE.Vector3).set(1, 1, 1).lerp(GLOW, glow);
   });
   return pass;

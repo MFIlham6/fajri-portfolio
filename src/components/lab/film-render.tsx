@@ -1,7 +1,9 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
-import { advance } from "@react-three/fiber";
+import { useEffect, useMemo, useRef, useState } from "react";
+import * as THREE from "three";
+import { advance, type RootState } from "@react-three/fiber";
+import { TO_WAREHOUSE } from "@/components/sites/portfolio/hero-3d-dock";
 import HeroScene from "@/components/sites/portfolio/hero-3d-scene";
 import { FILM_SIZE, TOUR, type Direction } from "@/components/sites/portfolio/hero-3d-direction";
 
@@ -9,6 +11,9 @@ import { FILM_SIZE, TOUR, type Direction } from "@/components/sites/portfolio/he
    (or tall) while `npm run dev` runs, then from the console:
      await film.shot("night", 0.5, "preview", "a")          one frame at a path fraction
      await film.tour("night", 0, TOUR.frames - 1, "night-wide")   a run of numbered frames
+   The hall through the dock door comes from Blender, rendered from the same cameras. After changing the
+   flight, first run  await film.cameras()  (writes models-src/tour/cameras/<shape>.json), then the `door` shot
+   of models-src/lorong/build_lorong.py, which fills models-src/tour/door-<shape>/ for the frames here.
    Frames are drawn at the film size and saved at the size the site plays (OUT). */
 
 type Look = "day" | "night";
@@ -20,6 +25,7 @@ export default function FilmRender() {
   const [w, h] = FILM_SIZE[shape];
   const [loaded, setLoaded] = useState(0);
   const dir = useMemo<Direction>(() => ({ s: 0, night: 1 }), []);
+  const state = useRef<RootState>(null);
   const mode = useMemo(() => ({ tour: true }), []);
 
   useEffect(() => {
@@ -28,7 +34,35 @@ export default function FilmRender() {
     const ctx = out.getContext("2d")!;
     ctx.imageSmoothingQuality = "high";
     let warm = false;
+    const hall = new THREE.Texture();
+    hall.colorSpace = THREE.SRGBColorSpace;
+    hall.generateMipmaps = false;
+    hall.minFilter = THREE.LinearFilter;
+    const door = async (s: number) => {
+      const r = await fetch(`/lab/film/save?set=door-${shape}&name=${String(Math.round(s * (TOUR.frames - 1))).padStart(3, "0")}`);
+      dir.hall = undefined;
+      if (!r.ok) return;
+      hall.image = await createImageBitmap(await r.blob(), { imageOrientation: "flipY" });
+      hall.flipY = false;
+      hall.needsUpdate = true;
+      dir.hall = hall;
+    };
+    /** Every frame's camera in the warehouse's axes, for the Blender hall. */
+    const cameras = async () => {
+      const camera = state.current!.camera as THREE.PerspectiveCamera;
+      const frames = [];
+      for (let i = 0; i < TOUR.frames; i++) {
+        dir.s = i / (TOUR.frames - 1);
+        advance(dir.s * TOUR.seconds);
+        const m = new THREE.Matrix4().multiplyMatrices(TO_WAREHOUSE, camera.matrixWorld);
+        const e = m.elements;
+        frames.push({ pos: [e[12], e[13], e[14]], up: [e[4], e[5], e[6]], forward: [-e[8], -e[9], -e[10]], fov: camera.fov });
+      }
+      await fetch(`/lab/film/save?set=cameras&name=${shape}&type=json`, { method: "POST", body: JSON.stringify(frames) });
+      return frames;
+    };
     const shot = async (look: Look, s: number, set: string, name: string, scale = 1) => {
+      await door(s);
       dir.s = s;
       dir.night = look === "night" ? 1 : 0;
       const time = s * TOUR.seconds;
@@ -49,7 +83,7 @@ export default function FilmRender() {
       for (let i = from; i <= to; i += step) bytes += await shot(look, i / (TOUR.frames - 1), set, String(i).padStart(3, "0"), scale);
       return bytes;
     };
-    Object.assign(window, { film: { shot, tour, dir } });
+    Object.assign(window, { film: { shot, tour, cameras, dir } });
   }, [dir, shape]);
 
   return (
@@ -58,7 +92,7 @@ export default function FilmRender() {
         {shape} {w}x{h}, {Math.round(loaded)}%
       </p>
       <div id="film" style={{ width: w, height: h }}>
-        <HeroScene dir={dir} mode={mode} onLoad={setLoaded} />
+        <HeroScene dir={dir} mode={mode} onLoad={setLoaded} onState={(s) => void (state.current = s)} />
       </div>
     </>
   );

@@ -31,6 +31,8 @@ const N = SEQUENCE_FRAMES;
 /** Frames either side of the camera kept decoded, and the largest canvas worth drawing (the frames are
     1600x900 wide and 720x1280 tall). */
 const DECODED = 10;
+/** Frames decoded at the same time. */
+const LANES = 3;
 const MAX_CANVAS = { w: 1600, h: 1280 };
 const frameUrl = (look: Look, shape: Shape, i: number) =>
   i < SEQUENCE.yard
@@ -71,26 +73,57 @@ export function HeroTour() {
     let at = 0; // exact position on the sequence, in frames
     let current = 0; // nearest frame, which loading starts from
     let drawn = "";
+    let box = { w: cv.clientWidth, h: cv.clientHeight }; // read on resize only
     const ready = (i: number) => bitmaps.has(i);
     const drop = (i: number) => {
       bitmaps.get(i)?.close();
       bitmaps.delete(i);
     };
     // Decode the frames around the camera ahead of time (off the main thread); release the ones well behind.
+    // Only a few at once, and each pick is the most useful one now: near where the camera will be when it is
+    // done, sooner ahead than behind, and skipping frames when the scroll outruns the decoder. So a fast
+    // scroll on a slow device shows fewer frames, but never ones left behind.
+    let speed = 0; // frames per second, signed
+    let moved = 0; // when the camera last moved
+    let cost = 20; // what one decode takes, in ms (running average)
+    let settle = 0;
+    let rest: gsap.core.Tween | undefined;
+    const pick = () => {
+      const v = performance.now() - moved < 150 ? speed : 0;
+      const stride = Math.min(8, Math.max(1, Math.ceil((Math.abs(v) * cost) / 1000 / LANES)));
+      const aim = Math.min(N - 1, Math.max(0, at + (v * cost) / 1000));
+      let best = -1, rank = Infinity;
+      for (let i = Math.max(0, Math.floor(aim) - DECODED); i <= Math.min(N - 1, Math.ceil(aim) + DECODED); i++) {
+        if (i % stride || !files[i] || bitmaps.has(i) || decoding.has(i)) continue;
+        const d = i - aim;
+        const r = Math.abs(d) * (d * v < 0 ? 3 : 1);
+        if (r < rank) [best, rank] = [i, r];
+      }
+      return best;
+    };
     const decodeAround = () => {
       for (const i of [...bitmaps.keys()]) if (Math.abs(i - current) > DECODED + 4) drop(i);
-      for (let i = Math.max(0, current - DECODED); i <= Math.min(N - 1, current + DECODED); i++) {
-        const file = files[i];
-        if (!file || bitmaps.has(i) || decoding.has(i)) continue;
+      while (alive && decoding.size < LANES) {
+        const i = pick();
+        if (i < 0) return;
+        const file = files[i]!;
+        const t0 = performance.now();
         decoding.add(i);
         createImageBitmap(file)
           .then((bm) => {
             decoding.delete(i);
-            if (!alive || files[i] !== file || Math.abs(i - current) > DECODED + 4) return bm.close();
-            bitmaps.set(i, bm);
-            if (Math.abs(i - at) <= 1.5 || !drawn) draw(true);
+            cost += (Math.min(400, performance.now() - t0) - cost) * 0.2;
+            if (!alive || files[i] !== file || bitmaps.has(i) || Math.abs(i - current) > DECODED + 4) bm.close();
+            else {
+              bitmaps.set(i, bm);
+              draw();
+            }
           })
-          .catch(() => decoding.delete(i));
+          .catch(() => {
+            decoding.delete(i);
+            files[i] = undefined; // a broken file is not tried again
+          })
+          .finally(decodeAround);
       }
     };
     const nearest = (i: number) => {
@@ -124,9 +157,9 @@ export function HeroTour() {
       const sig = both ? `${lo}:${mix.toFixed(2)}` : `${a}`;
       if (sig === drawn && !force) return;
       drawn = sig;
-      const k = Math.min(devicePixelRatio, 2, MAX_CANVAS.w / cv.clientWidth, MAX_CANVAS.h / cv.clientHeight);
-      const w = Math.round(cv.clientWidth * k);
-      const h = Math.round(cv.clientHeight * k);
+      const k = Math.min(devicePixelRatio, 2, MAX_CANVAS.w / box.w, MAX_CANVAS.h / box.h);
+      const w = Math.round(box.w * k);
+      const h = Math.round(box.h * k);
       if (cv.width !== w || cv.height !== h) Object.assign(cv, { width: w, height: h });
       ctx.globalAlpha = 1;
       ctx.fillStyle = "#020306";
@@ -151,7 +184,7 @@ export function HeroTour() {
       if (show <= 0) return;
       const f = Math.min(ANCHORS.length - 1, Math.max(0, aisleAt() - ANCHORS_FROM));
       const r0 = ANCHORS[Math.floor(f)], r1 = ANCHORS[Math.min(ANCHORS.length - 1, Math.floor(f) + 1)], m = f - Math.floor(f);
-      const w = cv.clientWidth, h = cv.clientHeight;
+      const { w, h } = box;
       const p = place(1600, 900, w, h, true);
       barLabels.forEach((el, i) => {
         const x = r0[i][0] + (r1[i][0] - r0[i][0]) * m, y = r0[i][1] + (r1[i][1] - r0[i][1]) * m;
@@ -207,6 +240,7 @@ export function HeroTour() {
     mo.observe(root, { attributes: true, attributeFilter: ["data-theme"] });
     tall.addEventListener("change", load);
     const onResize = () => {
+      box = { w: cv.clientWidth, h: cv.clientHeight };
       draw(true);
       placeBars();
     };
@@ -226,17 +260,39 @@ export function HeroTour() {
       onUpdate: ({ progress: p }) => {
         // Linear up to the chart (each shot carries its own easing), then the chart holds.
         const path = Math.min(1, p / SEQUENCE.hold);
+        const now = performance.now(), from = at;
         at = path * (N - 1);
-        const was = current;
+        speed += ((at - from) / Math.max(4, now - moved) * 1000 - speed) * 0.35;
+        moved = now;
         current = Math.round(at);
-        if (current !== was) decodeAround();
+        decodeAround();
+        // Once the scroll rests, fill in the frames a fast pass skipped and glide onto a whole frame, so a
+        // still picture is sharp and not two frames blended.
+        window.clearTimeout(settle);
+        rest?.kill();
+        settle = window.setTimeout(() => {
+          decodeAround();
+          const pos = { at };
+          rest = gsap.to(pos, {
+            at: Math.round(at),
+            duration: 0.3,
+            ease: "power2.out",
+            onUpdate: () => {
+              at = pos.at;
+              draw();
+              placeBars();
+            },
+          });
+        }, 180);
         draw();
         placeBars();
         // Hand-over from the loop to the tour, and the headline out, over the first stretch of scroll.
         const hand = gsap.utils.clamp(0, 1, p / TOUR.handover);
         cv.style.opacity = String(hand);
+        hero.classList.toggle("is-touring", hand >= 1);
         if (film) {
           film.style.opacity = String(1 - hand);
+          film.style.visibility = hand >= 1 ? "hidden" : "";
           // The loop film is hidden once the tour has taken over: stop decoding it.
           film.querySelectorAll("video").forEach((v) => (hand >= 1 ? !v.paused && v.pause() : v.paused && void v.play().catch(() => {})));
         }
@@ -253,6 +309,9 @@ export function HeroTour() {
 
     return () => {
       alive = false;
+      window.clearTimeout(settle);
+      rest?.kill();
+      hero.classList.remove("is-touring");
       for (const i of [...bitmaps.keys()]) drop(i);
       trigger.kill();
       mo.disconnect();

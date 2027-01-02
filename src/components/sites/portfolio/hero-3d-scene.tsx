@@ -5,13 +5,13 @@
 
 import { useContext, useEffect, useLayoutEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
-import { Canvas, useFrame, useThree } from "@react-three/fiber";
+import { Canvas, useFrame, useThree, type RootState } from "@react-three/fiber";
 import { MeshReflectorMaterial, useGLTF, useProgress } from "@react-three/drei";
 import { Bloom, EffectComposer, LUT, ToneMapping, Vignette } from "@react-three/postprocessing";
 import { LookupTexture, ToneMappingMode, type BloomEffect } from "postprocessing";
 import { Day, Daylight, Haze, Mode, NIGHT, WARM, glowTexture, lerp, normalise, seeded, shadows, snap, type SceneMode } from "./hero-3d-kit";
 import { Port, QUAY_Z } from "./hero-3d-port";
-import { Dock, useDockFrame } from "./hero-3d-dock";
+import { Dock, useHall } from "./hero-3d-dock";
 import { FLIGHT, LOOK, LOOP_SHOT, PORTRAIT, SWAY, TOUR, WAREHOUSE, type Direction } from "./hero-3d-direction";
 
 /* Logistics yard for the hero films, built from four supplied models (public/models, Draco + WebP copies of
@@ -738,12 +738,12 @@ function gradeLUT() {
   return new LookupTexture(data, n);
 }
 
-/** Post chain, kept sharp for the films: bloom on lights, ACES, grade, vignette, then the aisle seen through
+/** Post chain, kept sharp for the films: bloom on lights, ACES, grade, vignette, then the hall seen through
     the dock door, untouched by the grade. No blur, no grain. */
 function Post({ dir, bloom }: { dir: Direction; bloom: React.MutableRefObject<number> }) {
   const effect = useRef<BloomEffect>(null);
   const lut = useMemo(() => gradeLUT(), []);
-  const dockFrame = useDockFrame(dir);
+  const hall = useHall(dir);
   useFrame(() => {
     if (effect.current) effect.current.intensity = bloom.current;
   });
@@ -753,7 +753,7 @@ function Post({ dir, bloom }: { dir: Direction; bloom: React.MutableRefObject<nu
       <ToneMapping mode={ToneMappingMode.ACES_FILMIC} />
       <LUT lut={lut} />
       <Vignette offset={LOOK.vignetteOffset} darkness={LOOK.vignetteDarkness} />
-      <primitive object={dockFrame} />
+      <primitive object={hall} />
     </EffectComposer>
   );
 }
@@ -796,7 +796,7 @@ class ImmediateResize {
 }
 
 /** The yard, drawn only when its owner calls advance(time) from @react-three/fiber: one frame per call. */
-export default function HeroScene({ dir, mode, onLoad }: { dir: Direction; mode: SceneMode; onLoad: (percent: number) => void }) {
+export default function HeroScene({ dir, mode, onLoad, onState }: { dir: Direction; mode: SceneMode; onLoad: (percent: number) => void; onState?: (state: RootState) => void }) {
   const { progress } = useProgress();
   useEffect(() => onLoad(progress), [progress, onLoad]);
   return (
@@ -806,6 +806,7 @@ export default function HeroScene({ dir, mode, onLoad }: { dir: Direction; mode:
       shadows
       flat
       frameloop="never"
+      onCreated={onState}
       camera={{ fov: FLIGHT[0].fov, near: 0.3, far: 1500, position: FLIGHT[0].pos }}
       gl={{ antialias: false, powerPreference: "high-performance", stencil: false, preserveDrawingBuffer: true }}
       aria-hidden="true"

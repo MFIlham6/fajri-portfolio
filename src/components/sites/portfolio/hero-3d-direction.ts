@@ -40,21 +40,21 @@ export function inWarehouse(x: number, y: number, z: number): Vec3 {
 }
 /** The open dock door, in the warehouse's axes: x from..to, its height, the wall's z, and the hall floor.
     `eye` is where the flight ends, just inside; `fov` is the lens of the aisle's first frame (20 mm on 36 mm,
-    16:9). That frame hangs `depth` metres ahead of the eye at exactly the size that fills the lens, so the
-    last yard frame is the first aisle frame and the cut is never seen. */
-export const DOCK = { x: [8, 13], top: 3.38, wall: -15.4, floor: 0.38, eye: [10.5, 2.62, -15.2] as Vec3, depth: 4.4, fov: 53.72, frame: "/video/aisle-wide/000.webp" } as const;
-
+    16:9). What shows through the door is the Blender hall (models-src/lorong), rendered from this very camera
+    frame by frame, so the hall has its true size from outside and the last yard frame is the first aisle
+    frame: the cut is never seen. */
+export const DOCK = { x: [8, 13], top: 3.38, wall: -15.4, floor: 0.38, eye: [10.5, 2.08, -15.2] as Vec3, fov: 53.72 } as const;
 /* ---------- The flight ---------- */
-/** One continuous drone move, as [when (0..1), camera, aim, lens]: over the trailer, descending round the
-    corner of the warehouse while it keeps the dock in sight, then level and straight in through the door. A
-    smooth curve joins the keys (hero-3d-scene.tsx), at rest at both ends. */
+/** One continuous drone move, as [when (0..1), camera, aim, lens]: down to the truck and past its nose, round
+    the corner of the warehouse with the dock in sight, then level and straight in through the door. A smooth
+    curve joins the keys (hero-3d-scene.tsx), at rest at both ends. */
 export type Key = { at: number; pos: Vec3; look: Vec3; fov: number };
 export const FLIGHT: Key[] = [
   { at: 0, pos: [3, 9.5, 41], look: [3, 5.6, 0], fov: 38 },
-  { at: 0.17, pos: [8, 9, 26], look: [4, 4.4, -9], fov: 38 },
-  { at: 0.32, pos: [17.2, 7, 4], look: [5.5, 3, -18], fov: 38 },
-  { at: 0.47, pos: [18.4, 4.7, -11.5], look: [4.6, 2.5, -20.6], fov: 40 },
-  { at: 0.72, pos: inWarehouse(10.9, 3, -25.4), look: inWarehouse(10.4, 2.5, -13), fov: 45 },
+  { at: 0.2, pos: [10, 5.6, 23], look: [7, 2.8, 2], fov: 38 },
+  { at: 0.38, pos: [18.6, 3.7, 7], look: [8.5, 2.6, -8], fov: 40 },
+  { at: 0.54, pos: [18.8, 3.5, -9.5], look: [4.8, 2.3, -20.6], fov: 42 },
+  { at: 0.76, pos: inWarehouse(10.8, 2.7, -25), look: inWarehouse(10.4, 2.2, -12), fov: 46 },
   { at: 1, pos: inWarehouse(...DOCK.eye), look: inWarehouse(DOCK.eye[0], DOCK.eye[1], -5), fov: DOCK.fov },
 ];
 
@@ -111,4 +111,6 @@ export type Direction = {
   s: number;
   /** Time of day: 0 day, 0.5 dusk, 1 night. Lamps come on through dusk. */
   night: number;
+  /** The hall through the dock door for this frame, seen from the scene's camera (film renders set it). */
+  hall?: import("three").Texture;
 };
